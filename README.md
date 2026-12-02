@@ -21,6 +21,9 @@ Custom progressions use chord symbols: `Dm7 G7 | Cmaj7 | % |` (`|` separates bar
 
 ## Extras
 
+- **Quick-start presets:** one click to set up, e.g. "Beginner: slow ii–V–I", "Jazz blues in F", "Odd-meter workout (7/8)", "Tempo builder" or "Internal time (gap trainer)".
+- **Built-in help:** a help screen (F1 or the Help button, shown on first launch), plus plain-English tooltips on every control.
+- **Tap tempo** (button or T), and volume sliders that show their level.
 - **Live display:** big current chord, the next three chords, a beat indicator grouped for odd meters, and the bar count.
 - **Chord tones and scales:** chord tones with correct spelling and degree labels, suggested scales, plus the whole progression in Roman numerals with the current chord highlighted.
 - **Target notes:** for each chord you get a note to land on as the chord changes, usually a 3rd or 7th.
@@ -40,6 +43,8 @@ Custom progressions use chord symbols: `Dm7 G7 | Cmaj7 | % |` (`|` separates bar
 | Space | Play / stop |
 | D | Deal (switches to Dealer's choice) |
 | C | New constraint card |
+| T | Tap tempo |
+| F1 | Help |
 | + / − | Tempo ±2 |
 
 Harmony changes take effect at the next chord. Tempo and mix changes take effect immediately. A meter change waits for the next chord, so bars stay intact.

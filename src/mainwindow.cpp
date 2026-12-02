@@ -1,6 +1,11 @@
 #include "mainwindow.h"
 
 #include <QApplication>
+#include <QButtonGroup>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QGridLayout>
+#include <QTextBrowser>
 #include <QCheckBox>
 #include <QCloseEvent>
 #include <QComboBox>
@@ -66,6 +71,102 @@ const char* const kConstraintCards[] = {
     "Each phrase must end on a chord tone that isn't the root.",
 };
 
+struct ModeInfo {
+    Mode mode;
+    const char* blurb;
+    const char* tooltip;
+};
+// Order matches the Mode enum.
+const ModeInfo kModeInfo[] = {
+    {Mode::FixedChord, "One chord. Go deep.",
+     "A single chord that never changes. Great for learning a scale or sound inside out."},
+    {Mode::CycledChord, "One chord, moving keys",
+     "The same type of chord, moving to a new root every few bars, e.g. round the circle of 4ths."},
+    {Mode::FixedProgression, "Loop a progression",
+     "A chord progression (ii–V–I, blues, rhythm changes…) repeating in one key."},
+    {Mode::CycledProgression, "Progression, all keys",
+     "A progression that moves to a new key after each time through. Builds fluency in every key."},
+    {Mode::RandomChord, "Anything can happen",
+     "Random chords from the types you allow. Trains quick reactions and your ears."},
+    {Mode::DealersChoice, "Surprise me",
+     "The app picks the mode, progression, key, time signature and tempo, often in odd meters like 5/8 or 7/8."},
+};
+
+struct PresetInfo {
+    const char* name;
+    const char* description;
+};
+// Applied in MainWindow::applyPreset(); order matters.
+const PresetInfo kPresets[] = {
+    {"Beginner: slow ii–V–I in C", "A gentle start: the most common jazz progression at 80 BPM with held chords."},
+    {"ii–V–I through all 12 keys", "Swung ii–V–Is moving round the circle of 4ths with walking bass."},
+    {"Jazz blues in F", "The 12-bar jazz blues, swung, with Charleston comping and walking bass."},
+    {"Modal vamp (D Dorian)", "One minor chord for as long as you like. Focus on sound and phrasing."},
+    {"Odd-meter workout (7/8)", "A Dorian vamp in 7/8 grouped 2+2+3, to get the feel into your body."},
+    {"Random chord reflexes", "Random major 7, minor 7, dominant 7 and half-diminished chords every 2 bars."},
+    {"Tempo builder", "ii–V–Is from 80 BPM, getting 4 BPM faster every 8 bars."},
+    {"Internal time (gap trainer)", "The band drops out for 2 bars out of every 4. Keep the time going yourself."},
+};
+
+const char* const kHelpHtml = R"(
+<h2>Welcome to Improv Toolkit</h2>
+<p>A practice partner for improvising on any instrument. It plays chords, bass and a click,
+shows you what's happening, and gives you things to aim for.</p>
+
+<h3>Getting started</h3>
+<ol>
+<li>Pick a <b>Quick start</b> preset, or choose a <b>practice mode</b>.</li>
+<li>Press <b>Play</b> (or <b>Space</b>). There's a one-bar count-in.</li>
+<li>Improvise! Watch the big chord name, aim for the <b>target note</b>, and try the <b>constraint card</b>.</li>
+</ol>
+
+<h3>Practice modes</h3>
+<ul>
+<li><b>Fixed chord</b>: one chord that never changes.</li>
+<li><b>Cycled chord</b>: one chord type whose root moves by an interval you choose.</li>
+<li><b>Fixed progression</b>: a progression looping in one key. Pick one or type your own (e.g. <code>Dm7 G7 | Cmaj7 |</code>).</li>
+<li><b>Cycled progression</b>: the progression moves to a new key every time round.</li>
+<li><b>Random chords</b>: random chords from the types you tick.</li>
+<li><b>Dealer's choice</b>: everything is chosen for you. Press <b>D</b> to deal again.</li>
+</ul>
+
+<h3>The main screen</h3>
+<ul>
+<li><b>Progression strip</b>: the whole progression in Roman numerals (ii = 2nd chord of the key, V = 5th…), with the current chord highlighted.</li>
+<li><b>Next</b>: in non-progression modes, the next chord appears during the last bar so you can get ready.</li>
+<li><b>Beat dots</b>: where you are in the bar. Bigger dots are accents. Orange means count-in, hollow means the gap trainer has gone silent.</li>
+<li><b>Chord tones</b>: the notes of the chord and their numbers. <b>Scales</b>: scales that fit, best first.</li>
+<li><b>Target</b>: a chord tone to land on right as the chord arrives.</li>
+</ul>
+
+<h3>Trainers</h3>
+<ul>
+<li><b>Tempo ramp</b>: speeds up gradually as you play.</li>
+<li><b>Gap trainer</b>: the music drops out for a few bars. Keep playing and see if you're still in time when it comes back.</li>
+<li><b>Stop after</b>: a practice timer.</li>
+</ul>
+
+<h3>A few terms</h3>
+<ul>
+<li><b>Comping</b>: how the chords are played behind you.</li>
+<li><b>Guide tones</b>: the 3rd and 7th of a chord. They define its sound, so they make great targets.</li>
+<li><b>Swing</b>: delaying the off-beat eighth notes to get the jazz lilt.</li>
+<li><b>Grouping</b>: how beats in odd meters are bunched, e.g. 7/8 as 2+2+3.</li>
+<li><b>Transposing instruments</b>: under <i>Display</i>, show chords in your written key (B♭, E♭ or F instruments).</li>
+</ul>
+
+<h3>Keyboard shortcuts</h3>
+<table cellpadding="3">
+<tr><td><b>Space</b></td><td>Play / stop</td></tr>
+<tr><td><b>D</b></td><td>Dealer's choice: deal a new setup</td></tr>
+<tr><td><b>C</b></td><td>New constraint card</td></tr>
+<tr><td><b>T</b></td><td>Tap tempo</td></tr>
+<tr><td><b>+ / −</b></td><td>Tempo up / down</td></tr>
+<tr><td><b>F1</b></td><td>This help</td></tr>
+</table>
+<p>Hover over any control for a short explanation. Your settings are remembered between sessions.</p>
+)";
+
 QSlider* makeSlider(int value, const QString& name)
 {
     auto* s = new QSlider(Qt::Horizontal);
@@ -105,11 +206,11 @@ MainWindow::MainWindow(QWidget* parent)
     scroll->setWidget(buildControls());
     scroll->setWidgetResizable(true);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    scroll->setMinimumWidth(360);
+    scroll->setMinimumWidth(410);
     splitter->addWidget(scroll);
     splitter->addWidget(buildDisplay());
     splitter->setStretchFactor(1, 1);
-    splitter->setSizes({380, 820});
+    splitter->setSizes({430, 850});
     setCentralWidget(splitter);
 
     statusBar()->showMessage(engine_->statusText());
@@ -133,6 +234,8 @@ MainWindow::MainWindow(QWidget* parent)
     addShortcut(QKeySequence(Qt::Key_Equal), [this] { bpmSpin_->stepBy(2); });
     addShortcut(QKeySequence(Qt::Key_Plus), [this] { bpmSpin_->stepBy(2); });
     addShortcut(QKeySequence(Qt::Key_Minus), [this] { bpmSpin_->stepBy(-2); });
+    addShortcut(QKeySequence(Qt::Key_T), &MainWindow::tapTempo);
+    addShortcut(QKeySequence(Qt::Key_F1), &MainWindow::showHelp);
 
     loadSettings();
     connectControls();
@@ -141,7 +244,14 @@ MainWindow::MainWindow(QWidget* parent)
     beatWidget_->reset(numSpin_->value(), defaultGrouping(numSpin_->value(), unitCombo_->currentData().toInt()));
     tempoLabel_->setText(QString("♩ = %1").arg(bpmSpin_->value()));
     drawCard();
-    resize(1240, 820);
+    resize(1280, 840);
+
+    // Show the help once, on the very first launch.
+    QSettings settings;
+    if (!settings.value("seenHelp", false).toBool()) {
+        settings.setValue("seenHelp", true);
+        QTimer::singleShot(300, this, &MainWindow::showHelp);
+    }
 }
 
 MainWindow::~MainWindow() = default;
@@ -183,19 +293,45 @@ QWidget* MainWindow::buildControls()
     auto* w = new QWidget;
     auto* v = new QVBoxLayout(w);
 
+    auto* quickBox = new QGroupBox("Quick start");
+    auto* quickLayout = new QVBoxLayout(quickBox);
+    presetCombo_ = new QComboBox;
+    presetCombo_->addItem("Choose a preset…");
+    for (const auto& p : kPresets) {
+        presetCombo_->addItem(QString::fromUtf8(p.name));
+        presetCombo_->setItemData(presetCombo_->count() - 1, QString::fromUtf8(p.description), Qt::ToolTipRole);
+    }
+    presetCombo_->setToolTip("Ready-made practice setups. Choosing one sets the controls below; tweak from there.");
+    quickLayout->addWidget(presetCombo_);
+    v->addWidget(quickBox);
+
     auto* modeBox = new QGroupBox("Practice mode");
-    auto* modeLayout = new QVBoxLayout(modeBox);
-    modeCombo_ = new QComboBox;
+    auto* modeGrid = new QGridLayout(modeBox);
+    modeGrid->setSpacing(6);
+    // The (hidden) combo box holds the selected mode so settings persistence stays generic;
+    // the buttons are the visible control.
+    modeCombo_ = new QComboBox(modeBox);
     modeCombo_->setObjectName("mode");
-    for (Mode m : {Mode::FixedChord, Mode::CycledChord, Mode::FixedProgression, Mode::CycledProgression,
-                   Mode::RandomChord, Mode::DealersChoice})
-        modeCombo_->addItem(modeName(m), int(m));
+    modeCombo_->hide();
+    modeButtons_ = new QButtonGroup(this);
+    modeButtons_->setExclusive(true);
+    for (int i = 0; i < int(std::size(kModeInfo)); ++i) {
+        const auto& info = kModeInfo[i];
+        modeCombo_->addItem(modeName(info.mode), int(info.mode));
+        auto* b = new QPushButton(QString("%1\n%2").arg(modeName(info.mode), QString::fromUtf8(info.blurb)));
+        b->setCheckable(true);
+        b->setFocusPolicy(Qt::NoFocus);
+        b->setToolTip(QString::fromUtf8(info.tooltip));
+        b->setMinimumHeight(54);
+        b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        b->setStyleSheet("QPushButton { text-align: left; padding: 6px 10px; border-radius: 6px;"
+                         "  background: #32363c; border: 1px solid #40454d; }"
+                         "QPushButton:hover { border-color: #4c9ae8; }"
+                         "QPushButton:checked { background: #4c9ae8; color: white; border-color: #6fb0f0; }");
+        modeButtons_->addButton(b, int(info.mode));
+        modeGrid->addWidget(b, i / 2, i % 2);
+    }
     modeCombo_->setCurrentIndex(int(Mode::FixedProgression));
-    modeHelp_ = new QLabel;
-    modeHelp_->setWordWrap(true);
-    modeHelp_->setStyleSheet("color: #9aa0a8;");
-    modeLayout->addWidget(modeCombo_);
-    modeLayout->addWidget(modeHelp_);
     v->addWidget(modeBox);
 
     v->addWidget(buildHarmonyGroup());
@@ -217,6 +353,7 @@ QGroupBox* MainWindow::buildHarmonyGroup()
     keyCombo_->setObjectName("key");
     for (int pc = 0; pc < 12; ++pc)
         keyCombo_->addItem(theory::noteName(pc), pc);
+    keyCombo_->setToolTip("The key of the progression, or the root of the chord.");
     harmonyForm_->addRow("Key / root", keyCombo_);
 
     qualityCombo_ = new QComboBox;
@@ -224,6 +361,7 @@ QGroupBox* MainWindow::buildHarmonyGroup()
     for (const auto& q : theory::qualities())
         qualityCombo_->addItem(QString("%1  (%2)").arg(q.displayName, q.symbol.isEmpty() ? "maj" : q.symbol));
     qualityCombo_->setCurrentIndex(theory::qualityIndex("m7"));
+    qualityCombo_->setToolTip("The type of chord: major 7, minor 7, dominant 7 and so on.\nEach comes with suggested scales on the main screen.");
     harmonyForm_->addRow("Chord quality", qualityCombo_);
 
     progressionCombo_ = new QComboBox;
@@ -231,6 +369,9 @@ QGroupBox* MainWindow::buildHarmonyGroup()
     for (int i = 0; i < progressionTemplates().size(); ++i)
         progressionCombo_->addItem(progressionTemplates()[i].name, i);
     progressionCombo_->addItem("Custom…", kCustomProgression);
+    for (int i = 0; i < progressionTemplates().size(); ++i)
+        progressionCombo_->setItemData(i, progressionTemplates()[i].romans, Qt::ToolTipRole);
+    progressionCombo_->setItemData(progressionCombo_->count() - 1, "Type your own chords.", Qt::ToolTipRole);
     harmonyForm_->addRow("Progression", progressionCombo_);
 
     romansLabel_ = new QLabel;
@@ -256,9 +397,11 @@ QGroupBox* MainWindow::buildHarmonyGroup()
     for (int s : {5, 7, 1, 11, 2, 10, 3, 9, 4, 8, 6})
         intervalCombo_->addItem(intervalName(s), s);
     intervalCombo_->addItem("Random interval", kRandomInterval);
+    intervalCombo_->setToolTip("How far the key (or chord) moves each time round.\nUp a 4th (the circle of 4ths) is the classic way to get through all 12 keys.");
     harmonyForm_->addRow("Cycle by", intervalCombo_);
 
     barsSpin_ = makeSpin(1, 16, 2, "barsPerChord", " bar(s)");
+    barsSpin_->setToolTip("How long each chord lasts before the next one.");
     harmonyForm_->addRow("Chord length", barsSpin_);
 
     randomQualities_ = new QListWidget;
@@ -272,6 +415,7 @@ QGroupBox* MainWindow::buildHarmonyGroup()
         randomQualities_->addItem(item);
     }
     randomQualities_->setFixedHeight(150);
+    randomQualities_->setToolTip("Tick the chord types random mode may use. Start with a few and add more as you get comfortable.");
     harmonyForm_->addRow("Allowed qualities", randomQualities_);
     return harmonyGroup_;
 }
@@ -286,9 +430,12 @@ QGroupBox* MainWindow::buildDealerGroup()
     range->addWidget(dealMin_);
     range->addWidget(new QLabel("to"));
     range->addWidget(dealMax_);
+    dealMin_->setToolTip("Slowest tempo the dealer may pick (in quarter notes).");
+    dealMax_->setToolTip("Fastest tempo the dealer may pick (in quarter notes).");
     f->addRow("Tempo range (♩)", range);
     redealMinutes_ = makeSpin(0, 60, 0, "redealMinutes", " min");
     redealMinutes_->setSpecialValueText("Never");
+    redealMinutes_->setToolTip("Automatically deal a new setup every few minutes while you play.");
     f->addRow("Re-deal every", redealMinutes_);
     auto* btn = new QPushButton("Deal now  (D)");
     connect(btn, &QPushButton::clicked, this, &MainWindow::deal);
@@ -306,8 +453,15 @@ QGroupBox* MainWindow::buildTimeGroup()
     bpmSlider_ = new QSlider(Qt::Horizontal);
     bpmSlider_->setRange(20, 400);
     bpmSlider_->setValue(120);
+    tapButton_ = new QPushButton("Tap");
+    tapButton_->setFocusPolicy(Qt::NoFocus);
+    tapButton_->setToolTip("Click in time (or press T) a few times to set the tempo.");
+    tapButton_->setFixedWidth(48);
+    connect(tapButton_, &QPushButton::clicked, this, &MainWindow::tapTempo);
     bpmRow->addWidget(bpmSpin_);
     bpmRow->addWidget(bpmSlider_, 1);
+    bpmRow->addWidget(tapButton_);
+    bpmSpin_->setToolTip("Beats per minute. In x/8 time this counts eighth notes. Shortcut: + / −");
     f->addRow("Tempo (BPM)", bpmRow);
 
     auto* meterRow = new QHBoxLayout;
@@ -321,12 +475,15 @@ QGroupBox* MainWindow::buildTimeGroup()
     meterRow->addWidget(new QLabel("/"));
     meterRow->addWidget(unitCombo_);
     meterRow->addStretch();
+    numSpin_->setToolTip("Beats in each bar (the top number of the time signature).");
+    unitCombo_->setToolTip("Which note gets the beat (the bottom number): 4 = quarter notes, 8 = eighth notes.");
     f->addRow("Time signature", meterRow);
 
     groupingEdit_ = new QLineEdit;
     groupingEdit_->setObjectName("grouping");
     groupingEdit_->setPlaceholderText("auto (e.g. 3+2+2)");
-    groupingEdit_->setToolTip("Accent grouping for the click, e.g. 2+2+3 for 7/8. Leave empty for the default.");
+    groupingEdit_->setToolTip("How the beats in a bar are grouped, which sets where the click accents fall.\n"
+                              "For 7/8, \"2+2+3\" and \"3+2+2\" feel very different. Leave empty for a sensible default.");
     f->addRow("Grouping", groupingEdit_);
 
     auto* swingRow = new QHBoxLayout;
@@ -338,10 +495,13 @@ QGroupBox* MainWindow::buildTimeGroup()
     swingLabel_->setMinimumWidth(64);
     swingRow->addWidget(swingSlider_, 1);
     swingRow->addWidget(swingLabel_);
+    swingSlider_->setToolTip("How much the off-beat eighth notes are delayed.\n"
+                             "Straight = even eighths (rock, Latin, pop). About 60–67% = typical jazz swing.");
     f->addRow("Swing", swingRow);
 
     countInSpin_ = makeSpin(0, 4, 1, "countIn", " bar(s)");
     countInSpin_->setSpecialValueText("None");
+    countInSpin_->setToolTip("Clicks before the music starts, so you can come in on time.");
     f->addRow("Count-in", countInSpin_);
     return timeGroup_;
 }
@@ -354,18 +514,49 @@ QGroupBox* MainWindow::buildSoundGroup()
     chordsSlider_ = makeSlider(70, "chordsVol");
     bassSlider_ = makeSlider(70, "bassVol");
     clickSlider_ = makeSlider(60, "clickVol");
-    f->addRow("Master", masterSlider_);
-    f->addRow("Chords", chordsSlider_);
-    f->addRow("Bass", bassSlider_);
-    f->addRow("Click", clickSlider_);
+    auto addVolume = [f](const QString& label, QSlider* slider) {
+        auto* row = new QHBoxLayout;
+        auto* value = new QLabel;
+        value->setMinimumWidth(40);
+        value->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+        auto show = [slider, value] { value->setText(slider->value() == 0 ? "Off" : QString("%1%").arg(slider->value())); };
+        QObject::connect(slider, &QSlider::valueChanged, value, show);
+        show();
+        row->addWidget(slider, 1);
+        row->addWidget(value);
+        f->addRow(label, row);
+    };
+    addVolume("Master", masterSlider_);
+    addVolume("Chords", chordsSlider_);
+    addVolume("Bass", bassSlider_);
+    addVolume("Click", clickSlider_);
+    clickSlider_->setToolTip("Metronome volume. The count-in is always audible, even at zero.");
 
     compCombo_ = new QComboBox;
     compCombo_->setObjectName("comp");
     compCombo_->addItems({"Sustained", "Quarter notes", "Charleston", "Random comping", "Off"});
+    const char* compTips[] = {
+        "Holds each chord: the calmest backing, easiest for hearing the harmony.",
+        "Plays the chord on every beat, like a strumming guitar.",
+        "The classic jazz rhythm: on beat 1 and the \"and\" of 2.",
+        "Unpredictable jazz-style hits, like a real pianist reacting to you.",
+        "No chords. Just bass and click, so you have to hear the harmony yourself.",
+    };
+    for (int i = 0; i < compCombo_->count(); ++i)
+        compCombo_->setItemData(i, QString::fromUtf8(compTips[i]), Qt::ToolTipRole);
+    compCombo_->setToolTip("\"Comping\" = how the chords are played behind you (from \"accompanying\").");
     f->addRow("Comping", compCombo_);
     bassCombo_ = new QComboBox;
     bassCombo_->setObjectName("bassStyle");
     bassCombo_->addItems({"Root", "Root & 5th", "Walking", "Off"});
+    const char* bassTips[] = {
+        "Plays the root of each chord once per bar.",
+        "Alternates between the root and the 5th, following the beat grouping in odd meters.",
+        "A walking jazz bass line: a note every beat, leading into each new chord by a half step.",
+        "No bass.",
+    };
+    for (int i = 0; i < bassCombo_->count(); ++i)
+        bassCombo_->setItemData(i, QString::fromUtf8(bassTips[i]), Qt::ToolTipRole);
     f->addRow("Bass line", bassCombo_);
     return g;
 }
@@ -388,6 +579,9 @@ QGroupBox* MainWindow::buildTrainerGroup()
     f->addRow(trainerCheck_, tr);
     trainerMax_ = makeSpin(40, 400, 240, "trainerMax", " BPM");
     trainerMax_->setPrefix("up to ");
+    trainerStep_->setToolTip("How much faster each step gets.");
+    trainerEvery_->setToolTip("How often the tempo goes up.");
+    trainerMax_->setToolTip("The tempo stops rising here.");
     f->addRow("", trainerMax_);
 
     gapCheck_ = new QCheckBox("Gap trainer");
@@ -398,15 +592,19 @@ QGroupBox* MainWindow::buildTrainerGroup()
     gapMute_ = makeSpin(1, 16, 1, "gapMute", " off");
     gr->addWidget(gapPlay_);
     gr->addWidget(gapMute_);
+    gapPlay_->setToolTip("Bars with music.");
+    gapMute_->setToolTip("Bars of silence. Keep playing through them!");
     f->addRow(gapCheck_, gr);
 
     targetCheck_ = new QCheckBox("Show a target note for each chord");
     targetCheck_->setObjectName("targets");
     targetCheck_->setChecked(true);
+    targetCheck_->setToolTip("Suggests a note to land on as each new chord arrives, usually the 3rd or 7th.\nThe 3rd and 7th are the \"guide tones\": they define the sound of a chord most clearly.");
     f->addRow(targetCheck_);
 
     sessionMinutes_ = makeSpin(0, 180, 0, "sessionMinutes", " min");
     sessionMinutes_->setSpecialValueText("No limit");
+    sessionMinutes_->setToolTip("Stops playback automatically after this long. Handy for timed practice.");
     f->addRow("Stop after", sessionMinutes_);
     return g;
 }
@@ -426,6 +624,7 @@ QGroupBox* MainWindow::buildDisplayGroup()
     f->addRow("Show chords for", transposeCombo_);
     sharpsCheck_ = new QCheckBox("Spell with sharps");
     sharpsCheck_->setObjectName("sharps");
+    sharpsCheck_->setToolTip("Show black-key notes as sharps (C♯, F♯) instead of flats (D♭, G♭).");
     f->addRow(sharpsCheck_);
     return g;
 }
@@ -531,6 +730,12 @@ QWidget* MainWindow::buildDisplay()
     elapsedLabel_->setStyleSheet("font-size: 18px; color: #9aa0a8;");
     transport->addWidget(playButton_, 2);
     transport->addWidget(dealButton_, 1);
+    auto* helpButton = new QPushButton("?  Help");
+    helpButton->setFocusPolicy(Qt::NoFocus);
+    helpButton->setMinimumHeight(44);
+    helpButton->setToolTip("How everything works, and keyboard shortcuts (F1)");
+    connect(helpButton, &QPushButton::clicked, this, &MainWindow::showHelp);
+    transport->addWidget(helpButton);
     transport->addSpacing(16);
     transport->addWidget(tempoLabel_);
     transport->addSpacing(16);
@@ -541,6 +746,13 @@ QWidget* MainWindow::buildDisplay()
 
 void MainWindow::connectControls()
 {
+    connect(modeButtons_, &QButtonGroup::idClicked, modeCombo_, &QComboBox::setCurrentIndex);
+    connect(presetCombo_, &QComboBox::activated, this, [this](int index) {
+        if (index > 0)
+            applyPreset(index - 1);
+        const QSignalBlocker block(presetCombo_);
+        presetCombo_->setCurrentIndex(0);
+    });
     connect(modeCombo_, &QComboBox::currentIndexChanged, this, [this] {
         updateVisibility();
         if (currentMode() == Mode::DealersChoice && !hasDeal_)
@@ -711,7 +923,7 @@ void MainWindow::updateVisibility()
     dealButton_->setVisible(dealer);
 
     // In dealer's choice the dealer picks tempo and meter.
-    for (QWidget* w : std::initializer_list<QWidget*>{bpmSpin_, bpmSlider_, numSpin_, unitCombo_, groupingEdit_})
+    for (QWidget* w : std::initializer_list<QWidget*>{bpmSpin_, bpmSlider_, tapButton_, numSpin_, unitCombo_, groupingEdit_})
         w->setEnabled(!dealer);
 
     if (!custom) {
@@ -726,15 +938,8 @@ void MainWindow::updateVisibility()
         romansLabel_->setText(parts.join("  "));
     }
 
-    static const char* help[] = {
-        "One chord that never changes. Explore it deeply.",
-        "One chord quality whose root moves by a fixed interval.",
-        "A progression that loops in one key.",
-        "A progression that moves to a new key after each pass.",
-        "Completely random chords from the qualities you allow.",
-        "The dealer picks a mode, progression, key, meter and tempo for you.",
-    };
-    modeHelp_->setText(help[int(m)]);
+    if (auto* b = modeButtons_->button(int(m)))
+        b->setChecked(true);
 }
 
 void MainWindow::validateCustom()
@@ -864,6 +1069,158 @@ void MainWindow::drawCard()
 {
     const int n = int(std::size(kConstraintCards));
     cardLabel_->setText(QString::fromUtf8(kConstraintCards[rng_.bounded(n)]));
+}
+
+void MainWindow::applyPreset(int index)
+{
+    if (index < 0 || index >= int(std::size(kPresets)))
+        return;
+
+    auto setMode = [this](Mode m) { modeCombo_->setCurrentIndex(int(m)); };
+    auto setProgression = [this](const QString& name) {
+        const int i = progressionCombo_->findText(name);
+        if (i >= 0)
+            progressionCombo_->setCurrentIndex(i);
+    };
+    auto setInterval = [this](int semitones) { intervalCombo_->setCurrentIndex(intervalCombo_->findData(semitones)); };
+    auto setMeter = [this](int beats, int unit, const QString& grouping) {
+        numSpin_->setValue(beats);
+        unitCombo_->setCurrentIndex(unitCombo_->findData(unit));
+        groupingEdit_->setText(grouping);
+    };
+    auto setBacking = [this](CompStyle comp, BassStyle bass, int swingPercent) {
+        compCombo_->setCurrentIndex(int(comp));
+        bassCombo_->setCurrentIndex(int(bass));
+        swingSlider_->setValue(swingPercent);
+    };
+
+    // Every preset starts from the same neutral trainer settings so leftovers don't surprise anyone.
+    trainerCheck_->setChecked(false);
+    gapCheck_->setChecked(false);
+    countInSpin_->setValue(qMax(1, countInSpin_->value()));
+    setMeter(4, 4, "");
+
+    switch (index) {
+    case 0: // Beginner ii–V–I
+        setMode(Mode::FixedProgression);
+        setProgression("Major ii–V–I");
+        keyCombo_->setCurrentIndex(0);
+        bpmSpin_->setValue(80);
+        setBacking(CompStyle::Sustain, BassStyle::Root, 50);
+        targetCheck_->setChecked(true);
+        break;
+    case 1: // ii–V–I all keys
+        setMode(Mode::CycledProgression);
+        setProgression("Major ii–V–I");
+        keyCombo_->setCurrentIndex(0);
+        setInterval(5);
+        bpmSpin_->setValue(120);
+        setBacking(CompStyle::Charleston, BassStyle::Walking, 62);
+        break;
+    case 2: // Jazz blues in F
+        setMode(Mode::FixedProgression);
+        setProgression("12-bar jazz blues");
+        keyCombo_->setCurrentIndex(5);
+        bpmSpin_->setValue(140);
+        setBacking(CompStyle::Charleston, BassStyle::Walking, 62);
+        break;
+    case 3: // Modal vamp
+        setMode(Mode::FixedChord);
+        keyCombo_->setCurrentIndex(2);
+        qualityCombo_->setCurrentIndex(theory::qualityIndex("m7"));
+        barsSpin_->setValue(4);
+        bpmSpin_->setValue(100);
+        setBacking(CompStyle::Sustain, BassStyle::RootFifth, 50);
+        break;
+    case 4: // Odd meter 7/8
+        setMode(Mode::FixedProgression);
+        setProgression("Dorian vamp");
+        keyCombo_->setCurrentIndex(2);
+        setMeter(7, 8, "2+2+3");
+        bpmSpin_->setValue(220);
+        setBacking(CompStyle::Quarters, BassStyle::RootFifth, 50);
+        break;
+    case 5: { // Random chord reflexes
+        setMode(Mode::RandomChord);
+        barsSpin_->setValue(2);
+        const QStringList ids{"maj7", "m7", "7", "m7b5"};
+        {
+            const QSignalBlocker block(randomQualities_); // one update instead of one per item
+            for (int i = 0; i < randomQualities_->count(); ++i) {
+                auto* item = randomQualities_->item(i);
+                item->setCheckState(ids.contains(item->data(Qt::UserRole).toString()) ? Qt::Checked : Qt::Unchecked);
+            }
+        }
+        onPracticeChanged();
+        bpmSpin_->setValue(100);
+        setBacking(CompStyle::Sustain, BassStyle::Root, 50);
+        break;
+    }
+    case 6: // Tempo builder
+        setMode(Mode::CycledProgression);
+        setProgression("Major ii–V–I");
+        keyCombo_->setCurrentIndex(0);
+        setInterval(5);
+        bpmSpin_->setValue(80);
+        setBacking(CompStyle::Charleston, BassStyle::Walking, 62);
+        trainerStep_->setValue(4);
+        trainerEvery_->setValue(8);
+        trainerMax_->setValue(200);
+        trainerCheck_->setChecked(true);
+        break;
+    case 7: // Gap trainer
+        setMode(Mode::FixedProgression);
+        setProgression("Turnaround I–vi–ii–V");
+        keyCombo_->setCurrentIndex(0);
+        bpmSpin_->setValue(100);
+        setBacking(CompStyle::Charleston, BassStyle::Walking, 60);
+        gapPlay_->setValue(2);
+        gapMute_->setValue(2);
+        gapCheck_->setChecked(true);
+        break;
+    }
+    statusBar()->showMessage(QString("Preset loaded: %1. Press Space to play.").arg(QString::fromUtf8(kPresets[index].name)), 5000);
+}
+
+void MainWindow::tapTempo()
+{
+    if (currentMode() == Mode::DealersChoice)
+        return; // the dealer owns the tempo
+    if (!tapClock_.isValid())
+        tapClock_.start();
+    const qint64 now = tapClock_.elapsed();
+    if (!tapTimes_.isEmpty() && now - tapTimes_.last() > 2000)
+        tapTimes_.clear(); // a long pause starts a new measurement
+    tapTimes_.push_back(now);
+    while (tapTimes_.size() > 6)
+        tapTimes_.removeFirst();
+    if (tapTimes_.size() < 2) {
+        statusBar()->showMessage("Keep tapping…", 1500);
+        return;
+    }
+    const double avgMs = double(tapTimes_.last() - tapTimes_.first()) / (tapTimes_.size() - 1);
+    if (avgMs > 0)
+        bpmSpin_->setValue(int(std::lround(60000.0 / avgMs)));
+}
+
+void MainWindow::showHelp()
+{
+    if (!helpDialog_) {
+        helpDialog_ = new QDialog(this);
+        helpDialog_->setWindowTitle("Improv Toolkit: Help");
+        auto* layout = new QVBoxLayout(helpDialog_);
+        auto* browser = new QTextBrowser;
+        browser->setHtml(QString::fromUtf8(kHelpHtml));
+        browser->setOpenExternalLinks(false);
+        layout->addWidget(browser);
+        auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close);
+        connect(buttons, &QDialogButtonBox::rejected, helpDialog_, &QDialog::close);
+        layout->addWidget(buttons);
+        helpDialog_->resize(680, 720);
+    }
+    helpDialog_->show(); // non-modal: you can keep it open while practising
+    helpDialog_->raise();
+    helpDialog_->activateWindow();
 }
 
 void MainWindow::onUiTick()

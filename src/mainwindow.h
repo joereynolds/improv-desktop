@@ -9,8 +9,10 @@
 
 class AudioEngine;
 class BeatWidget;
+class QButtonGroup;
 class QCheckBox;
 class QComboBox;
+class QDialog;
 class QFormLayout;
 class QGroupBox;
 class QLabel;
@@ -62,6 +64,9 @@ private:
     void stopPlayback(const QString& reason = {});
     void deal();
     void drawCard();
+    void applyPreset(int index);
+    void tapTempo();
+    void showHelp();
 
     void onBeat(const EngineEvent& ev);
     void onChordChanged(const EngineEvent& ev);
@@ -81,8 +86,13 @@ private:
     QRandomGenerator rng_;
 
     // Mode + harmony
-    QComboBox* modeCombo_ = nullptr;
-    QLabel* modeHelp_ = nullptr;
+    QComboBox* modeCombo_ = nullptr;       // hidden; holds the mode for persistence, driven by modeButtons_
+    QButtonGroup* modeButtons_ = nullptr;
+    QComboBox* presetCombo_ = nullptr;
+    QPushButton* tapButton_ = nullptr;
+    QVector<qint64> tapTimes_;
+    QElapsedTimer tapClock_;
+    QDialog* helpDialog_ = nullptr;
     QFormLayout* harmonyForm_ = nullptr;
     QComboBox* keyCombo_ = nullptr;
     QComboBox* qualityCombo_ = nullptr;
