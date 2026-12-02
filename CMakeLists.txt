@@ -32,8 +32,13 @@ add_library(improvui STATIC
   src/keycoveragewidget.cpp
   src/historydialog.cpp
   src/mainwindow.cpp
+  src/designs/session.cpp
+  src/designs/leadsheet.cpp
+  src/designs/routine.cpp
 )
 target_link_libraries(improvui PUBLIC improvcore Qt6::Widgets Qt6::Multimedia)
+qt_add_resources(improvui "ui_icons" PREFIX "/ui" BASE resources FILES
+  resources/arrow-up.png resources/arrow-down.png resources/arrow-up-off.png resources/arrow-down-off.png)
 
 add_executable(improv-toolkit src/main.cpp)
 target_link_libraries(improv-toolkit PRIVATE improvui)
@@ -62,4 +67,9 @@ if(IMPROV_BUILD_TESTS)
   target_link_libraries(test_ui PRIVATE improvui Qt6::Test)
   add_test(NAME test_ui COMMAND test_ui)
   set_tests_properties(test_ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+  add_executable(test_leadsheet tests/test_leadsheet.cpp)
+  target_link_libraries(test_leadsheet PRIVATE improvui Qt6::Test)
+  add_test(NAME test_leadsheet COMMAND test_leadsheet)
+  set_tests_properties(test_leadsheet PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()

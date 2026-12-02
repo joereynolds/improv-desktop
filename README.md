@@ -62,6 +62,16 @@ Mark sections with `A:` or `B:` (e.g. `A: Dm7 G7 | Cmaj7 |`), and **save** your 
 
 Harmony changes take effect at the next chord. Tempo and mix changes take effect immediately. A meter change waits for the next chord, so bars stay intact.
 
+## The lead sheet (default window)
+
+`make` opens the lead sheet, a fake-book page you practise from. The bar you’re in is highlighted, guide tones are pencilled under the chords, and you click any bar to rewrite it. Exercise modes write the chart as they go.
+
+- **Today’s routine** builds a 15-minute plan from your practice log, starting with your least-practised key. It runs on the page with a countdown card, and your own settings come back when it ends.
+- **⚙ Settings** has every option: mix, piano, bass and drum styles, swing, meter and grouping, count-in, trainers, random-chord qualities, writing a tune, and instrument transposition. Changes apply live and are saved between launches.
+- **Practice log** shows your history and key coverage.
+
+The original window with the settings sidebar is still there: `make classic` (or `improv-toolkit --classic`). It also has presets, tap tempo, rhythm prompts and constraint cards.
+
 ## Build
 
 Requires Qt ≥ 6.5 (Core, Gui, Widgets, Multimedia, and Test if you build the tests), CMake ≥ 3.21 and a C++17 compiler.
@@ -84,6 +94,7 @@ ctest --test-dir build --output-on-failure
 - `test_core`: chord parsing and spelling, progression parsing, generators and dealer.
 - `test_synth`: renders audio headless and checks beat and chord timing, odd meters, the gap and tempo trainers, and meter changes, then runs every mode and style combination looking for clipping or NaNs.
 - `test_ui`: drives the real window offscreen through every mode. Set `IMPROV_SCREENSHOT_DIR` to save screenshots.
+- `test_leadsheet`: plays the lead sheet, writes a chart from random chords, runs and skips through a routine, opens Settings, and checks settings persist.
 
 ## Layout
 
@@ -98,4 +109,7 @@ src/audioengine.*    audio thread, QAudioSink, latency-compensated UI events
 src/beatwidget.*, rhythmwidget.*, keycoveragewidget.*   display widgets
 src/historydialog.*  practice log window
 src/mainwindow.*     UI
+src/designs/session.*  UI-agnostic session: engine, live state, logging, saved settings
+src/designs/routine.*  daily routine builder
+src/designs/leadsheet.cpp  the lead-sheet window (default)
 ```

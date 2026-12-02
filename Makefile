@@ -3,10 +3,14 @@ BUILD_DIR ?= build
 BUILD_TYPE ?= Release
 GENERATOR := $(shell command -v ninja >/dev/null 2>&1 && echo "-G Ninja")
 
-.PHONY: run build configure test clean
+.PHONY: run build configure test clean classic
 
 run: build
 	./$(BUILD_DIR)/improv-toolkit
+
+# The original window with the settings sidebar.
+classic: build
+	./$(BUILD_DIR)/improv-toolkit --classic
 
 build: $(BUILD_DIR)/CMakeCache.txt
 	cmake --build $(BUILD_DIR) --target improv-toolkit
