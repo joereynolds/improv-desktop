@@ -25,6 +25,7 @@ struct PracticeSettings {
     int quality = 0;          // fixed/cycled chord quality
     int progression = 0;      // index into progressionTemplates(), or kCustomProgression
     QString customProgression = "Dm7 G7 | Cmaj7 | % |";
+    QString customName;       // display name for a saved custom progression
     int cycleInterval = 5;    // semitones (5 = up a 4th = circle of 4ths); kRandomInterval = random
     int barsPerChord = 2;     // fixed/cycled/random chord length
     QVector<int> randomQualities; // allowed qualities for random chords; empty = all

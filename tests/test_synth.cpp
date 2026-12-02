@@ -226,6 +226,107 @@ private slots:
         }
     }
 
+    void drumsPlayInEveryStyleAndMeter()
+    {
+        for (int style = int(DrumStyle::Swing); style <= int(DrumStyle::Funk); ++style) {
+            for (int bpb : {3, 4, 5, 7}) {
+                Fixture fx;
+                PracticeSettings p;
+                p.mode = Mode::FixedChord;
+                TimingSettings t;
+                t.bpm = 160;
+                t.beatsPerBar = bpb;
+                t.beatUnit = bpb >= 5 ? 8 : 4;
+                t.countInBars = 0;
+                MixSettings m;
+                m.comp = CompStyle::Off;
+                m.bassStyle = BassStyle::Off;
+                m.click = 0.0f;
+                m.drumStyle = DrumStyle(style);
+                fx.synth.startPlayback(p, t, m, TrainerSettings{});
+                Render r = render(fx.synth, 3.0);
+                for (float s : r.mono)
+                    QVERIFY(std::isfinite(s) && std::abs(s) <= 1.0f);
+                QVERIFY2(rms(r.mono, 0, r.mono.size()) > 0.005,
+                         qPrintable(QString("style %1 in %2 beats is silent").arg(style).arg(bpb)));
+            }
+        }
+    }
+
+    void newCompStylesPlay()
+    {
+        for (CompStyle c : {CompStyle::Bossa, CompStyle::Funk, CompStyle::Waltz}) {
+            Fixture fx;
+            PracticeSettings p;
+            p.mode = Mode::FixedChord;
+            TimingSettings t;
+            t.countInBars = 0;
+            t.beatsPerBar = c == CompStyle::Waltz ? 3 : 4;
+            MixSettings m;
+            m.comp = c;
+            m.bassStyle = BassStyle::Off;
+            m.click = 0.0f;
+            fx.synth.startPlayback(p, t, m, TrainerSettings{});
+            Render r = render(fx.synth, 4.0);
+            QVERIFY(rms(r.mono, 0, r.mono.size()) > 0.005);
+        }
+    }
+
+    void callAndResponseAlternates()
+    {
+        Fixture fx;
+        PracticeSettings p;
+        p.mode = Mode::FixedChord;
+        TimingSettings t;
+        t.bpm = 120; // 2 s per bar
+        t.countInBars = 0;
+        MixSettings m; // only the melody is audible
+        m.comp = CompStyle::Off;
+        m.bassStyle = BassStyle::Off;
+        m.click = 0.0f;
+        TrainerSettings tr;
+        tr.callResponse = true;
+        tr.callBars = 1;
+        fx.synth.startPlayback(p, t, m, tr);
+        Render r = render(fx.synth, 8.0);
+        QVector<int> phaseByBar(4, -1);
+        for (const auto& e : r.events)
+            if (e.type == EngineEventType::Beat && e.bar < 4)
+                phaseByBar[e.bar] = e.callPhase;
+        QCOMPARE(phaseByBar, (QVector<int>{1, 2, 1, 2}));
+        // Call bars have melody; response bars are (nearly) silent once the last note dies away.
+        QVERIFY(rms(r.mono, 0, 96000) > 0.005);
+        QVERIFY(rms(r.mono, 96000 + 30000, 192000) < 1e-3);
+    }
+
+    void guideTonesFollowTheLine()
+    {
+        Fixture fx;
+        PracticeSettings p;
+        p.mode = Mode::FixedProgression;
+        p.progression = 0; // ii–V–I
+        TimingSettings t;
+        t.countInBars = 0;
+        TrainerSettings tr;
+        tr.playGuideTones = true;
+        MixSettings m;
+        m.comp = CompStyle::Off;
+        m.bassStyle = BassStyle::Off;
+        m.click = 0.0f;
+        fx.synth.startPlayback(p, t, m, tr);
+        Render r = render(fx.synth, 7.5);
+        QVector<GuideTone> heard;
+        for (const auto& e : r.events)
+            if (e.type == EngineEventType::ChordChange && !e.preview)
+                heard << e.guideTone;
+        QCOMPARE(heard.size(), 3);
+        const auto& steps = progressionTemplates()[0].steps;
+        const QVector<GuideTone> line = guideToneLine(progressionChords(steps, 0));
+        for (int i = 0; i < 3; ++i)
+            QCOMPARE(heard[i].midi, line[i].midi);
+        QVERIFY(rms(r.mono, 0, r.mono.size()) > 0.005);
+    }
+
     void stopReleasesAndSilences()
     {
         Fixture fx;

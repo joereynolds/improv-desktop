@@ -1,6 +1,7 @@
 #include "generator.h"
 
 #include <QStringList>
+#include <algorithm>
 #include <cmath>
 
 using theory::Chord;
@@ -22,7 +23,7 @@ Generator::Generator(const PracticeSettings& settings, int beatsPerBar, quint32 
                 progressionName_ = templates.first().name;
             } else {
                 steps_ = parsed.steps;
-                progressionName_ = "Custom progression";
+                progressionName_ = s_.customName.isEmpty() ? QString("Custom progression") : s_.customName;
                 baseKey_ = 0; // custom chords are absolute
             }
         } else {
@@ -83,12 +84,14 @@ ChordEvent Generator::next()
         ev.progressionName = progressionName_;
         ev.progression = steps_;
         ev.step = stepIndex_;
+        const bool isForm = std::any_of(steps_.begin(), steps_.end(), [](const ProgressionStep& s) { return !s.section.isEmpty(); });
+        const QString passWord = isForm ? "Chorus" : "Pass";
         if (s_.mode == Mode::CycledProgression) {
-            ev.context = QString("Pass %1 · %2").arg(pass_).arg(intervalName(s_.cycleInterval));
+            ev.context = QString("%1 %2 · %3").arg(passWord).arg(pass_).arg(intervalName(s_.cycleInterval));
             if (custom && transpose_ % 12 != 0)
                 ev.context += QString(" · %1 semitones from written").arg(theory::mod12(transpose_));
         } else {
-            ev.context = QString("Pass %1").arg(pass_);
+            ev.context = QString("%1 %2").arg(passWord).arg(pass_);
         }
         barPos_ += step.bars;
         if (++stepIndex_ >= steps_.size()) {

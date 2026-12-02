@@ -52,3 +52,8 @@ namespace theory {
 // degreeLabel is one of QualityInfo::degreeLabels; falls back to noteName() if it can't be parsed.
 QString spellChordTone(int rootPc, int interval, const QString& degreeLabel, bool preferSharps = false);
 } // namespace theory
+
+namespace theory {
+// The 3rd and 7th define a chord's sound ("guide tones"); the 4th stands in for the 3rd on sus chords.
+bool isGuideToneLabel(const QString& degreeLabel);
+} // namespace theory

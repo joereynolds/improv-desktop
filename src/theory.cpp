@@ -205,3 +205,13 @@ QString spellChordTone(int rootPc, int interval, const QString& degreeLabel, boo
 }
 
 } // namespace theory
+
+namespace theory {
+
+bool isGuideToneLabel(const QString& label)
+{
+    static const QStringList guides = {"3", "♭3", "7", "♭7", "°7", "4"};
+    return guides.contains(label);
+}
+
+} // namespace theory

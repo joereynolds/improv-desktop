@@ -1,6 +1,8 @@
 #include <QtTest>
 
 #include "generator.h"
+#include "practicelog.h"
+#include "rhythm.h"
 #include "progressions.h"
 #include "theory.h"
 
@@ -211,6 +213,132 @@ private slots:
         QCOMPARE(b.step, 1);
         p.mode = Mode::FixedChord;
         QCOMPARE(Generator(p, 4, 1).next().step, -1);
+    }
+
+    void guideToneLineIsSmooth()
+    {
+        // ii–V–I in C: F (♭3 of Dm7) -> F (♭7 of G7) -> E (3 of Cmaj7), or the 7th-3rd-7th version.
+        QVector<Chord> chords{{2, qualityIndex("m7")}, {7, qualityIndex("7")}, {0, qualityIndex("maj7")}};
+        QVector<GuideTone> line = guideToneLine(chords, 64);
+        QCOMPARE(line.size(), 3);
+        for (int i = 0; i < line.size(); ++i) {
+            QVERIFY(line[i].midi >= 57 && line[i].midi <= 76);
+            const auto& q = theory::qualities()[chords[i].quality];
+            QVERIFY(theory::isGuideToneLabel(q.degreeLabels[line[i].intervalIndex]));
+            QCOMPARE(theory::mod12(line[i].midi), theory::mod12(chords[i].root + q.intervals[line[i].intervalIndex]));
+            if (i > 0)
+                QVERIFY(std::abs(line[i].midi - line[i - 1].midi) <= 2);
+        }
+        // ♭13 is not a guide tone; triads fall back to other chord tones.
+        QVERIFY(!theory::isGuideToneLabel("♭13"));
+        QVERIFY(nearestGuideTone({0, qualityIndex("maj")}, 64).midi > 0);
+        QVERIFY(nearestGuideTone({0, qualityIndex("7sus4")}, 64).midi > 0);
+    }
+
+    void sectionsInCustomProgressions()
+    {
+        ParseResult r = parseProgression("A: Dm7 G7 | Cmaj7 | B: % | Fmaj7 |");
+        QVERIFY2(r.error.isEmpty(), qPrintable(r.error));
+        QCOMPARE(r.steps.size(), 5); // Dm7 G7 | Cmaj7 | (Cmaj7) | Fmaj7
+        QCOMPARE(r.steps[0].section, QString("A"));
+        QCOMPARE(r.steps[1].section, QString());
+        QCOMPARE(r.steps[2].section, QString());
+        QCOMPARE(r.steps[3].section, QString("B"));
+        QCOMPARE(r.steps[3].quality, qualityIndex("maj7"));
+        ParseResult flat = parseProgression("A: C F B: G C");
+        QCOMPARE(flat.steps.size(), 4);
+        QCOMPARE(flat.steps[2].section, QString("B"));
+        QCOMPARE(flat.steps[2].bars, 1.0);
+    }
+
+    void formsAre32Bars()
+    {
+        for (const auto& t : progressionTemplates()) {
+            if (!t.name.startsWith("Form:"))
+                continue;
+            double bars = 0;
+            for (const auto& s : t.steps)
+                bars += s.bars;
+            QVERIFY2(bars == 32.0 || bars == 16.0, qPrintable(t.name));
+            QVERIFY(!t.steps.first().section.isEmpty());
+            PracticeSettings p;
+            p.mode = Mode::FixedProgression;
+            p.progression = int(&t - progressionTemplates().data());
+            QVERIFY(Generator(p, 4, 1).next().context.startsWith("Chorus 1"));
+        }
+    }
+
+    void savedProgressionName()
+    {
+        PracticeSettings p;
+        p.mode = Mode::FixedProgression;
+        p.progression = kCustomProgression;
+        p.customProgression = "C F";
+        p.customName = "My tune";
+        QCOMPARE(Generator(p, 4, 1).next().progressionName, QString("My tune"));
+    }
+
+    void rhythmsArePlayable()
+    {
+        QRandomGenerator rng(3);
+        for (int bpb : {2, 3, 4, 5, 7, 12}) {
+            for (int i = 0; i < 200; ++i) {
+                QVector<RhythmCell> r = randomRhythm(rng, bpb);
+                QCOMPARE(r.size(), bpb * 2);
+                QVERIFY(std::count(r.begin(), r.end(), RhythmCell::Attack) >= 2);
+                QVERIFY(r.first() != RhythmCell::Hold);
+                for (int k = 1; k < r.size(); ++k)
+                    if (r[k] == RhythmCell::Hold)
+                        QVERIFY(r[k - 1] != RhythmCell::Rest);
+            }
+        }
+    }
+
+    void practiceLogRoundTripAndSummary()
+    {
+        QTemporaryDir dir;
+        const QString path = dir.filePath("log.json");
+        const QDate today(2026, 12, 2);
+        {
+            PracticeLog log(path);
+            QVERIFY(log.sessions().isEmpty());
+            auto mk = [&](int daysAgo, int secs, QVector<int> keys) {
+                PracticeSession s;
+                s.start = QDateTime(today.addDays(-daysAgo), QTime(18, 0));
+                s.seconds = secs;
+                s.mode = "Fixed progression";
+                s.material = "Major ii–V–I";
+                s.keys = keys;
+                return s;
+            };
+            QVERIFY(log.add(mk(0, 600, {0, 5})));
+            QVERIFY(log.add(mk(1, 300, {7})));
+            QVERIFY(log.add(mk(2, 120, {})));
+            QVERIFY(log.add(mk(4, 60, {2})));  // breaks the streak (day 3 missing)
+            QVERIFY(log.add(mk(10, 900, {3}))); // outside the week
+        }
+        PracticeLog reloaded(path);
+        QCOMPARE(reloaded.sessions().size(), 5);
+        QCOMPARE(reloaded.sessions().first().keys, (QVector<int>{0, 5}));
+        QCOMPARE(reloaded.sessions().first().material, QString("Major ii–V–I"));
+
+        PracticeSummary s = summarize(reloaded.sessions(), today);
+        QCOMPARE(s.totalSeconds, 1980);
+        QCOMPARE(s.weekSeconds, 1080);
+        QCOMPARE(s.weekSessions, 4);
+        QCOMPARE(s.streakDays, 3);
+        QCOMPARE(s.weekKeySeconds[0], 300);
+        QCOMPARE(s.weekKeySeconds[7], 300);
+        QCOMPARE(s.weekKeySeconds[3], 0);
+        // No practice yet today: the streak still counts from yesterday.
+        QCOMPARE(summarize(reloaded.sessions(), today.addDays(1)).streakDays, 3);
+        QCOMPARE(summarize(reloaded.sessions(), today.addDays(2)).streakDays, 0);
+
+        QVERIFY(reloaded.clear());
+        QVERIFY(PracticeLog(path).sessions().isEmpty());
+        QCOMPARE(formatDuration(45), QString("45s"));
+        QCOMPARE(formatDuration(720), QString("12m"));
+        QCOMPARE(formatDuration(3900), QString("1h 05m"));
     }
 
     void groupings()

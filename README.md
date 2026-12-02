@@ -16,14 +16,24 @@ Written in C++17 with Qt 6 (Widgets + Multimedia). The audio runs on its own rea
 | **Random chords** | Random roots, with chord qualities picked from the ones you allow. |
 | **Dealer's choice** | Picks a mode, progression, key, meter (5/8, 7/8, 11/8, 5/4 …), grouping and tempo for you, plus a constraint card. Can re-deal automatically every N minutes. |
 
+Song forms are included too: 32-bar AABA rhythm changes, a 32-bar AABA standard and a 16-bar minor AB form. Sections are labelled and a chorus counter shows where you are.
+
 Custom progressions use chord symbols: `Dm7 G7 | Cmaj7 | % |` (`|` separates bars, chords in a bar share it,
 `%` repeats a bar). Common spellings work: `C-7`, `F#ø`, `B♭maj7`, `G7alt`, `Ebmaj7/G` …
+Mark sections with `A:` or `B:` (e.g. `A: Dm7 G7 | Cmaj7 |`), and **save** your progressions by name so they appear in the list.
 
 ## Extras
 
 - **Quick-start presets:** one click to set up, e.g. "Beginner: slow ii–V–I", "Jazz blues in F", "Odd-meter workout (7/8)", "Tempo builder" or "Internal time (gap trainer)".
 - **Built-in help:** a help screen (F1 or the Help button, shown on first launch), plus plain-English tooltips on every control.
 - **Tap tempo** (button or T), and volume sliders that show their level.
+- **Call and response:** the app plays a short melodic phrase (1–4 bars), then leaves the same space for your answer, with a "Listen… / Your turn!" banner.
+- **Guide-tone lines:** a smooth line through the 3rds and 7ths, shown under the progression. It can also be played as long notes.
+- **Rhythm prompts:** a one-bar rhythm on an eighth-note grid to improvise with, changing every N bars or when you press R.
+- **Drums and more feels:** swing ride, straight 8ths, bossa nova and funk grooves, which follow the beat grouping in odd meters. Bossa, funk and waltz comping too.
+- **Practice log:** sessions over 30 s are logged automatically, with weekly time, a streak, and a 12-key map showing what you practised and avoided (press L).
+- **Key coverage:** in cycled modes, keys turn green as you complete them.
+- **Full screen (F11):** just the progression, chord and beat, big enough to read across the room.
 - **Live display:** big current chord, the next three chords, a beat indicator grouped for odd meters, and the bar count.
 - **Chord tones and scales:** chord tones with correct spelling and degree labels, suggested scales, plus the whole progression in Roman numerals with the current chord highlighted.
 - **Target notes:** for each chord you get a note to land on as the chord changes, usually a 3rd or 7th.
@@ -44,6 +54,9 @@ Custom progressions use chord symbols: `Dm7 G7 | Cmaj7 | % |` (`|` separates bar
 | D | Deal (switches to Dealer's choice) |
 | C | New constraint card |
 | T | Tap tempo |
+| R | New rhythm prompt |
+| L | Practice log |
+| F11 / Esc | Full screen on / off |
 | F1 | Help |
 | + / − | Tempo ±2 |
 
@@ -78,8 +91,11 @@ ctest --test-dir build --output-on-failure
 src/theory.*         notes, chord qualities, scales, chord-symbol parser, spelling
 src/progressions.*   progression templates + custom progression parser
 src/generator.*      chord stream for each mode, meter groupings, dealer's choice
+src/rhythm.*         rhythm prompt generator
+src/practicelog.*    practice history (JSON in the app data folder) and weekly summary
 src/synth.*          real-time sequencer + FM electric piano / bass / click synth (QIODevice)
 src/audioengine.*    audio thread, QAudioSink, latency-compensated UI events
-src/beatwidget.*     beat indicator
+src/beatwidget.*, rhythmwidget.*, keycoveragewidget.*   display widgets
+src/historydialog.*  practice log window
 src/mainwindow.*     UI
 ```

@@ -24,14 +24,18 @@ struct TimingSettings {
     int countInBars = 1;
 };
 
-enum class CompStyle { Sustain = 0, Quarters, Charleston, Random, Off };
+enum class CompStyle { Sustain = 0, Quarters, Charleston, Random, Off, Bossa, Funk, Waltz };
 enum class BassStyle { Root = 0, RootFifth, Walking, Off };
+enum class DrumStyle { Off = 0, Swing, Straight, Bossa, Funk };
 
 struct MixSettings {
     float master = 0.8f;
     float chords = 0.7f;
     float bass = 0.7f;
     float click = 0.6f;
+    float drums = 0.6f;
+    float melody = 0.6f;   // call-and-response phrases and guide tones
+    DrumStyle drumStyle = DrumStyle::Off;
     CompStyle comp = CompStyle::Sustain;
     BassStyle bassStyle = BassStyle::Root;
     bool gapEnabled = false; // gap trainer: play N bars, then silence M bars
@@ -44,6 +48,9 @@ struct TrainerSettings {
     int everyBars = 8;
     int step = 4;
     int maxBpm = 240;
+    bool callResponse = false; // the app plays a phrase for callBars, then you answer for callBars
+    int callBars = 2;
+    bool playGuideTones = false;
 };
 
 enum class EngineEventType { Beat, ChordChange, Tempo, Stopped };
@@ -58,11 +65,13 @@ struct EngineEvent {
     QVector<int> grouping;
     bool countIn = false;
     bool muted = false;   // gap trainer silence
+    int callPhase = 0;    // call-and-response: 0 off, 1 the app is playing (listen), 2 your turn
     // ChordChange
     bool preview = false; // count-in: only "upcoming" is filled
     ChordEvent current;
     QVector<ChordEvent> upcoming;
     QString generatorError;
+    GuideTone guideTone;  // guide tone for the current chord
     // Tempo
     double bpm = 0.0;
 };
@@ -97,7 +106,7 @@ protected:
     qint64 writeData(const char*, qint64) override { return -1; }
 
 private:
-    enum class VoiceKind { Piano, Bass, Click };
+    enum class VoiceKind { Piano, Bass, Click, Lead, Guide, Kick, Snare, Hat, Ride, Rim };
     struct Voice {
         bool active = false;
         VoiceKind kind = VoiceKind::Piano;
@@ -108,6 +117,7 @@ private:
         double releaseT = -1.0;    // seconds at which release started, -1 = held
         double holdSeconds = -1.0; // auto-release after this long, -1 = until told
         float velocity = 1.0f;
+        double filter = 0.0;       // one-pole filter state for noise-based drums
     };
 
     void tick(int frameOffset);
@@ -119,6 +129,9 @@ private:
     void playClick(int beatInBar, bool countIn);
     void playBass(int frameOffset);
     void playComp(bool onBeatTick);
+    void playDrums(bool onBeatTick);
+    void playLead(bool onBeatTick);
+    void playGuideTone();
     void noteOn(VoiceKind kind, int midi, float velocity, double holdSeconds);
     void releaseKind(VoiceKind kind);
     float renderSample();
@@ -162,6 +175,12 @@ private:
     ChordEvent current_;
     bool hasCurrent_ = false;
     int lastBassMidi_ = 40;
+    int leadMidi_ = 72;
+    int leadDirection_ = 1;
+    int callPhase_ = 0;
+    int lastGuideMidi_ = 64;
+    GuideTone currentGuide_;
+    float noise();
     quint32 rngState_ = 0x9e3779b9u;
     quint32 nextRandom();
     double random01() { return (nextRandom() >> 8) * (1.0 / 16777216.0); }

@@ -5,10 +5,16 @@
 #include <QRandomGenerator>
 
 #include "generator.h"
+#include "practicelog.h"
 #include "synth.h"
 
 class AudioEngine;
 class BeatWidget;
+class HistoryDialog;
+class KeyCoverageWidget;
+class RhythmWidget;
+class QFrame;
+class QScrollArea;
 class QButtonGroup;
 class QCheckBox;
 class QComboBox;
@@ -67,6 +73,22 @@ private:
     void applyPreset(int index);
     void tapTempo();
     void showHelp();
+    void showHistory();
+    void toggleFullscreen();
+    void newRhythm();
+    void logSession();
+    void updateKeyCoverage();
+    QString progressionStripHtml() const;
+
+    // Saved custom progressions
+    void loadSavedProgressions();
+    void storeSavedProgressions() const;
+    void rebuildProgressionCombo(int selectData);
+    void onProgressionSelected();
+    void saveProgressionAs();
+    void updateSavedProgression();
+    void deleteSavedProgression();
+    int savedIndex() const; // -1 unless a saved progression is selected
 
     void onBeat(const EngineEvent& ev);
     void onChordChanged(const EngineEvent& ev);
@@ -100,6 +122,12 @@ private:
     QLabel* romansLabel_ = nullptr;
     QPlainTextEdit* customEdit_ = nullptr;
     QLabel* customError_ = nullptr;
+    QPushButton* saveProgButton_ = nullptr;
+    QPushButton* updateProgButton_ = nullptr;
+    QPushButton* deleteProgButton_ = nullptr;
+    QVector<QPair<QString, QString>> savedProgs_; // name, chords
+    QString customScratch_;                    // text of the unsaved "Custom…" entry
+    int lastProgData_ = 0;
     QComboBox* intervalCombo_ = nullptr;
     QSpinBox* barsSpin_ = nullptr;
     QListWidget* randomQualities_ = nullptr;
@@ -123,6 +151,9 @@ private:
     QSlider* clickSlider_ = nullptr;
     QComboBox* compCombo_ = nullptr;
     QComboBox* bassCombo_ = nullptr;
+    QComboBox* drumCombo_ = nullptr;
+    QSlider* drumsSlider_ = nullptr;
+    QSlider* melodySlider_ = nullptr;
 
     // Trainers
     QCheckBox* trainerCheck_ = nullptr;
@@ -134,6 +165,11 @@ private:
     QSpinBox* gapMute_ = nullptr;
     QCheckBox* targetCheck_ = nullptr;
     QSpinBox* sessionMinutes_ = nullptr;
+    QCheckBox* callCheck_ = nullptr;
+    QSpinBox* callBars_ = nullptr;
+    QComboBox* guideCombo_ = nullptr; // 0 off, 1 show, 2 show & play
+    QCheckBox* rhythmCheck_ = nullptr;
+    QSpinBox* rhythmEvery_ = nullptr;
 
     // Display options
     QComboBox* transposeCombo_ = nullptr;
@@ -156,6 +192,15 @@ private:
     QLabel* tonesLabel_ = nullptr;
     QLabel* scalesLabel_ = nullptr;
     QLabel* targetLabel_ = nullptr;
+    QLabel* guideLabel_ = nullptr;
+    QLabel* callLabel_ = nullptr;
+    KeyCoverageWidget* keyCoverage_ = nullptr;
+    QLabel* keyCoverageLabel_ = nullptr;
+    QFrame* rhythmFrame_ = nullptr;
+    QFrame* infoFrame_ = nullptr;
+    QFrame* cardFrame_ = nullptr;
+    RhythmWidget* rhythmWidget_ = nullptr;
+    QScrollArea* sidebar_ = nullptr;
     QLabel* cardLabel_ = nullptr;
     QPushButton* playButton_ = nullptr;
     QPushButton* dealButton_ = nullptr;
@@ -177,5 +222,15 @@ private:
     int beatsIntoChord_ = 0; // beats of the current chord heard so far
     int beatsPerBar_ = 4;
     double liveBpm_ = 0.0;
+    GuideTone currentGuide_;
+    int barsSinceRhythm_ = 0;
+    bool wasMaximized_ = false;
+    // Practice log
+    PracticeLog log_;
+    HistoryDialog* historyDialog_ = nullptr;
+    int sessionStartBpm_ = 0;
+    QVector<bool> keysTouched_ = QVector<bool>(12, false);
+    QVector<bool> keysDone_ = QVector<bool>(12, false);
+    int currentKey_ = -1;
     bool loading_ = false;
 };

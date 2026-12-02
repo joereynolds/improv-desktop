@@ -71,6 +71,11 @@ void SynthDevice::startPlayback(const PracticeSettings& practice, const TimingSe
         beatInChord_ = 0;
         muted_ = false;
         lastBassMidi_ = 40;
+        leadMidi_ = 72;
+        leadDirection_ = 1;
+        callPhase_ = 0;
+        lastGuideMidi_ = 64;
+        currentGuide_ = {};
         playing_ = true;
     }
     QMutexLocker elock(&eventMutex_);
@@ -85,6 +90,8 @@ void SynthDevice::stopPlayback()
         muted_ = false;
         releaseKind(VoiceKind::Piano);
         releaseKind(VoiceKind::Bass);
+        releaseKind(VoiceKind::Lead);
+        releaseKind(VoiceKind::Guide);
     }
     QMutexLocker elock(&eventMutex_);
     events_.clear();
@@ -241,6 +248,16 @@ void SynthDevice::startNextChord(int frameOffset)
     ev.current = current_;
     for (int i = 0; i < 4 && i < int(queue_.size()); ++i)
         ev.upcoming.push_back(queue_[i]);
+    // Guide tones: progressions use the same smooth line the display draws; other modes continue
+    // from the previous guide tone.
+    if (!current_.progression.isEmpty() && current_.step >= 0)
+        currentGuide_ = guideToneLine(progressionChords(current_.progression, current_.keyRoot)).value(current_.step);
+    else
+        currentGuide_ = nearestGuideTone(current_.chord, lastGuideMidi_);
+    if (currentGuide_.midi > 0)
+        lastGuideMidi_ = currentGuide_.midi;
+    playGuideTone();
+    ev.guideTone = currentGuide_;
     ev.generatorError = generator_->error();
     postEvent(std::move(ev), frameOffset);
 }
@@ -292,11 +309,19 @@ void SynthDevice::onBeat(int frameOffset)
             t.bpm = timing_.bpm;
             postEvent(std::move(t), frameOffset);
         }
+        const int newPhase = trainer_.callResponse
+                                 ? ((barIndex_ % (2 * std::max(1, trainer_.callBars))) < std::max(1, trainer_.callBars) ? 1 : 2)
+                                 : 0;
+        if (newPhase != 1)
+            releaseKind(VoiceKind::Lead);
+        callPhase_ = newPhase;
     }
 
     playClick(beatInBar_, false);
     playBass(frameOffset);
     playComp(true);
+    playDrums(true);
+    playLead(true);
 
     EngineEvent ev;
     ev.type = EngineEventType::Beat;
@@ -305,6 +330,7 @@ void SynthDevice::onBeat(int frameOffset)
     ev.beatsPerBar = timing_.beatsPerBar;
     ev.grouping = grouping_;
     ev.muted = muted_;
+    ev.callPhase = callPhase_;
     postEvent(std::move(ev), frameOffset);
 
     ++beatInChord_;
@@ -320,6 +346,8 @@ void SynthDevice::onOffbeat(int)
     if (countInBeatsLeft_ > 0 || !hasCurrent_)
         return;
     playComp(false);
+    playDrums(false);
+    playLead(false);
 }
 
 void SynthDevice::playClick(int beatInBar, bool countIn)
@@ -451,6 +479,42 @@ void SynthDevice::playComp(bool onBeatTick)
             vel = float(0.55 + random01() * 0.3);
         }
         break;
+    case CompStyle::Bossa: {
+        // Two-bar bossa guitar figure on the eighth-note grid; other meters accent the group starts.
+        static const bool barA[8] = {true, false, false, true, false, false, true, false};
+        static const bool barB[8] = {false, false, true, false, false, true, false, false};
+        const int slot = beatOfTick * 2 + (onBeatTick ? 0 : 1);
+        const int barOfTick = (!onBeatTick && beatInBar_ == 0) ? barIndex_ - 1 : barIndex_;
+        if (timing_.beatsPerBar == 4)
+            hit = chordStart || (barOfTick % 2 == 0 ? barA : barB)[slot];
+        else
+            hit = chordStart || (onBeatTick && isGroupStart(beatOfTick)) || (!onBeatTick && beatOfTick % 2 == 1);
+        hold = beatSec * 0.45;
+        vel = 0.7f;
+        break;
+    }
+    case CompStyle::Funk: {
+        // Short, percussive stabs with a syncopated "and of 2".
+        static const bool stabs[8] = {true, false, false, true, false, false, true, true};
+        const int slot = beatOfTick * 2 + (onBeatTick ? 0 : 1);
+        if (timing_.beatsPerBar == 4)
+            hit = chordStart || stabs[slot];
+        else
+            hit = chordStart || (!onBeatTick && isGroupStart(beatOfTick));
+        hold = beatSec * 0.18;
+        vel = slot == 0 ? 0.85f : 0.7f;
+        break;
+    }
+    case CompStyle::Waltz:
+        // "Oom-pah-pah": the bass takes beat 1, chords on the other beats.
+        if (chordStart && beatOfTick != 0) {
+            hit = true;
+        } else if (onBeatTick && beatOfTick != 0) {
+            hit = true;
+        }
+        hold = beatSec * 0.55;
+        vel = 0.6f;
+        break;
     case CompStyle::Off:
         break;
     }
@@ -469,10 +533,146 @@ void SynthDevice::playComp(bool onBeatTick)
     }
 }
 
+void SynthDevice::playDrums(bool onBeatTick)
+{
+    if (mix_.drumStyle == DrumStyle::Off || mix_.drums <= 0.001f || !hasCurrent_)
+        return;
+    const int bpb = timing_.beatsPerBar;
+    const int beatOfTick = onBeatTick ? beatInBar_ : (beatInBar_ + bpb - 1) % bpb;
+    const int barOfTick = (!onBeatTick && beatInBar_ == 0) ? barIndex_ - 1 : barIndex_;
+    const int slot = beatOfTick * 2 + (onBeatTick ? 0 : 1);
+    const bool fourFour = bpb == 4;
+    const bool groupStart = onBeatTick && isGroupStart(beatOfTick);
+    // Backbeat: beats 2 and 4 in 4/4; elsewhere the start of the last group, or every other beat.
+    const bool backbeat = onBeatTick && (grouping_.size() > 1 ? (beatOfTick != 0 && groupStart && beatOfTick ==
+                                                                     bpb - grouping_.last())
+                                                               : beatOfTick % 2 == 1);
+    auto hit = [this](VoiceKind k, float vel) { noteOn(k, 60, vel, -1.0); };
+
+    switch (mix_.drumStyle) {
+    case DrumStyle::Swing: {
+        // Ride "ding, ding-a ding": every beat, plus the swung "and" after beats 2 and 4.
+        const bool skip = !onBeatTick && (fourFour ? beatOfTick % 2 == 1
+                                                   : (beatOfTick + 1 < bpb && isGroupStart(beatOfTick + 1)) ||
+                                                         beatOfTick == bpb - 1);
+        if (onBeatTick)
+            hit(VoiceKind::Ride, beatOfTick == 0 ? 0.8f : 0.65f);
+        else if (skip)
+            hit(VoiceKind::Ride, 0.45f);
+        if (backbeat)
+            hit(VoiceKind::Hat, 0.55f); // hi-hat foot
+        if (onBeatTick)
+            hit(VoiceKind::Kick, 0.22f); // feathered bass drum
+        break;
+    }
+    case DrumStyle::Straight:
+        hit(VoiceKind::Hat, onBeatTick ? 0.6f : 0.4f);
+        if (fourFour ? (slot == 0 || slot == 4 || slot == 5) : groupStart && !backbeat)
+            hit(VoiceKind::Kick, slot == 5 ? 0.6f : 0.9f);
+        if (backbeat)
+            hit(VoiceKind::Snare, 0.8f);
+        break;
+    case DrumStyle::Bossa: {
+        hit(VoiceKind::Hat, onBeatTick ? 0.35f : 0.25f);
+        static const bool kick[8] = {true, false, false, true, true, false, false, true};
+        if (fourFour ? kick[slot] : groupStart)
+            hit(VoiceKind::Kick, (slot == 0 || slot == 4) ? 0.75f : 0.5f);
+        // 3-2 bossa clave on the cross-stick, over two bars.
+        static const bool claveA[8] = {true, false, false, true, false, false, true, false};
+        static const bool claveB[8] = {false, false, true, false, true, false, false, false};
+        if (fourFour ? (barOfTick % 2 == 0 ? claveA : claveB)[slot] : (onBeatTick && !groupStart))
+            hit(VoiceKind::Rim, 0.7f);
+        break;
+    }
+    case DrumStyle::Funk: {
+        hit(VoiceKind::Hat, onBeatTick ? 0.6f : 0.45f);
+        static const bool kick[8] = {true, false, false, true, false, true, false, false};
+        if (fourFour ? kick[slot] : groupStart)
+            hit(VoiceKind::Kick, 0.9f);
+        if (backbeat)
+            hit(VoiceKind::Snare, 0.85f);
+        else if (!onBeatTick && random01() < 0.15)
+            hit(VoiceKind::Snare, 0.18f); // ghost note
+        break;
+    }
+    case DrumStyle::Off:
+        break;
+    }
+}
+
+void SynthDevice::playLead(bool onBeatTick)
+{
+    if (callPhase_ != 1 || !hasCurrent_)
+        return;
+    const int bpb = timing_.beatsPerBar;
+    const int beatOfTick = onBeatTick ? beatInBar_ : (beatInBar_ + bpb - 1) % bpb;
+    const int barOfTick = (!onBeatTick && beatInBar_ == 0) ? barIndex_ - 1 : barIndex_;
+    const int callBars = std::max(1, trainer_.callBars);
+    const int barInCall = barOfTick % (2 * callBars);
+    const bool phraseStart = onBeatTick && barInCall == 0 && beatOfTick == 0;
+
+    // Leave the last beat of the call empty so the phrase has a clear ending before your turn.
+    if (barInCall == callBars - 1 && beatOfTick == bpb - 1) {
+        releaseKind(VoiceKind::Lead);
+        return;
+    }
+    if (!phraseStart && random01() >= (onBeatTick ? 0.6 : 0.42))
+        return;
+
+    const auto& q = theory::qualities()[current_.chord.quality];
+    const int root = current_.chord.root;
+    QVector<int> scalePcs;
+    for (int iv : (q.scales.isEmpty() ? q.intervals : q.scales.first().intervals))
+        scalePcs.push_back(theory::mod12(root + iv));
+    const QVector<int> chordPcs = theory::chordPitchClasses(current_.chord);
+
+    if (leadMidi_ > 82)
+        leadDirection_ = -1;
+    else if (leadMidi_ < 64)
+        leadDirection_ = 1;
+    else if (random01() < 0.25)
+        leadDirection_ = -leadDirection_;
+
+    int midi;
+    if (phraseStart || (onBeatTick && random01() < 0.5)) {
+        // Strong beats: land on a chord tone near where the line is heading.
+        const int aim = leadMidi_ + leadDirection_ * 2;
+        midi = -1;
+        for (int m = 60; m <= 86; ++m)
+            if (chordPcs.contains(theory::mod12(m)) && (midi < 0 || std::abs(m - aim) < std::abs(midi - aim)))
+                midi = m;
+    } else {
+        // Otherwise step (or skip) through the scale.
+        const int steps = random01() < 0.75 ? 1 : 2;
+        midi = leadMidi_;
+        for (int s = 0; s < steps; ++s) {
+            do {
+                midi += leadDirection_;
+            } while (!scalePcs.contains(theory::mod12(midi)) && midi > 50 && midi < 96);
+        }
+    }
+    leadMidi_ = midi;
+    const double beat = secondsPerBeat();
+    const double hold = onBeatTick ? beat * (random01() < 0.3 ? 1.6 : 0.85) : beat * 0.45;
+    noteOn(VoiceKind::Lead, midi, onBeatTick ? 0.85f : 0.7f, hold);
+}
+
+void SynthDevice::playGuideTone()
+{
+    releaseKind(VoiceKind::Guide);
+    if (trainer_.playGuideTones && currentGuide_.midi > 0)
+        noteOn(VoiceKind::Guide, currentGuide_.midi, 0.8f, -1.0);
+}
+
+float SynthDevice::noise()
+{
+    return float((nextRandom() >> 8) * (2.0 / 16777216.0) - 1.0);
+}
+
 void SynthDevice::noteOn(VoiceKind kind, int midi, float velocity, double holdSeconds)
 {
-    if (kind == VoiceKind::Bass)
-        releaseKind(VoiceKind::Bass); // monophonic
+    if (kind == VoiceKind::Bass || kind == VoiceKind::Lead || kind == VoiceKind::Guide)
+        releaseKind(kind); // monophonic
     Voice* slot = nullptr;
     for (auto& v : voices_) {
         if (!v.active) {
@@ -550,6 +750,72 @@ float SynthDevice::renderSample()
             if (v.t > 0.12)
                 v.active = false;
             break;
+        case VoiceKind::Lead:
+        case VoiceKind::Guide: {
+            // A soft, flute-like voice with delayed vibrato. Guide tones are mellower and quieter.
+            const bool lead = v.kind == VoiceKind::Lead;
+            const double attackTime = lead ? 0.015 : 0.06;
+            const double attack = v.t < attackTime ? v.t / attackTime : 1.0;
+            env = attack * (0.75 + 0.25 * std::exp(-v.t * 3.0));
+            const double vibrato = 0.5 * std::min(1.0, v.t * 2.0) * std::sin(kTwoPi * 5.0 * v.t);
+            s = std::sin(ph + vibrato) + (lead ? 0.15 : 0.06) * std::sin(2 * ph) + (lead ? 0.05 : 0.0) * std::sin(3 * ph);
+            s *= mix_.melody * (lead ? 0.24 : 0.17);
+            if (v.releaseT >= 0)
+                env *= std::exp(-(v.t - v.releaseT) * (lead ? 14.0 : 8.0));
+            if (v.t > 30.0 || (v.releaseT >= 0 && v.t - v.releaseT > 0.6))
+                v.active = false;
+            break;
+        }
+        case VoiceKind::Kick:
+            v.freq = 45.0 + 95.0 * std::exp(-v.t * 30.0); // pitch drop gives the thump
+            env = std::exp(-v.t * 9.0);
+            s = std::sin(ph) * mix_.drums * 0.9;
+            if (v.t > 0.5)
+                v.active = false;
+            break;
+        case VoiceKind::Snare: {
+            const double n = noise();
+            v.filter += 0.3 * (n - v.filter);
+            env = 1.0;
+            s = (0.55 * (n - v.filter) * std::exp(-v.t * 22.0) +
+                 0.35 * std::sin(kTwoPi * 185.0 * v.t) * std::exp(-v.t * 35.0)) *
+                mix_.drums * 0.5;
+            if (v.t > 0.35)
+                v.active = false;
+            break;
+        }
+        case VoiceKind::Hat: {
+            const double n = noise();
+            v.filter += 0.6 * (n - v.filter);
+            env = std::exp(-v.t * 70.0);
+            s = (n - v.filter) * mix_.drums * 0.22;
+            if (v.t > 0.12)
+                v.active = false;
+            break;
+        }
+        case VoiceKind::Ride: {
+            const double n = noise();
+            v.filter += 0.5 * (n - v.filter);
+            env = 1.0;
+            s = (0.3 * (n - v.filter) * std::exp(-v.t * 6.0) +
+                 0.12 * (std::sin(kTwoPi * 3170.0 * v.t) + std::sin(kTwoPi * 4920.0 * v.t)) * std::exp(-v.t * 5.0) +
+                 0.1 * std::sin(kTwoPi * 820.0 * v.t) * std::exp(-v.t * 12.0)) *
+                mix_.drums * 0.25;
+            if (v.t > 1.2)
+                v.active = false;
+            break;
+        }
+        case VoiceKind::Rim: {
+            const double n = noise();
+            v.filter += 0.5 * (n - v.filter);
+            env = 1.0;
+            s = (0.6 * std::sin(kTwoPi * 1650.0 * v.t) * std::exp(-v.t * 90.0) +
+                 0.4 * (n - v.filter) * std::exp(-v.t * 120.0)) *
+                mix_.drums * 0.45;
+            if (v.t > 0.08)
+                v.active = false;
+            break;
+        }
         }
         out += s * env * v.velocity;
 

@@ -18,6 +18,8 @@ add_library(improvcore STATIC
   src/progressions.cpp
   src/generator.cpp
   src/synth.cpp
+  src/rhythm.cpp
+  src/practicelog.cpp
 )
 target_include_directories(improvcore PUBLIC src)
 target_link_libraries(improvcore PUBLIC Qt6::Core Qt6::Multimedia)
@@ -26,6 +28,9 @@ target_link_libraries(improvcore PUBLIC Qt6::Core Qt6::Multimedia)
 add_library(improvui STATIC
   src/audioengine.cpp
   src/beatwidget.cpp
+  src/rhythmwidget.cpp
+  src/keycoveragewidget.cpp
+  src/historydialog.cpp
   src/mainwindow.cpp
 )
 target_link_libraries(improvui PUBLIC improvcore Qt6::Widgets Qt6::Multimedia)
