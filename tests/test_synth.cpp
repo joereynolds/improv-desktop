@@ -1,0 +1,243 @@
+#include <QtTest>
+
+#include <cmath>
+
+#include "synth.h"
+
+namespace {
+
+constexpr int kRate = 48000;
+
+struct Render {
+    std::vector<float> mono; // left channel
+    std::vector<EngineEvent> events;
+};
+
+QAudioFormat floatStereo()
+{
+    QAudioFormat f;
+    f.setSampleRate(kRate);
+    f.setChannelCount(2);
+    f.setSampleFormat(QAudioFormat::Float);
+    return f;
+}
+
+Render render(SynthDevice& synth, double seconds)
+{
+    Render r;
+    const qint64 totalFrames = qint64(seconds * kRate);
+    std::vector<float> buf(1024 * 2);
+    for (qint64 done = 0; done < totalFrames;) {
+        const qint64 frames = std::min<qint64>(1024, totalFrames - done);
+        const qint64 got = synth.read(reinterpret_cast<char*>(buf.data()), frames * 2 * sizeof(float));
+        Q_ASSERT(got == frames * 2 * qint64(sizeof(float)));
+        for (qint64 i = 0; i < frames; ++i)
+            r.mono.push_back(buf[size_t(i * 2)]);
+        done += frames;
+    }
+    r.events = synth.takeDueEvents(std::chrono::steady_clock::time_point::max());
+    return r;
+}
+
+double rms(const std::vector<float>& v, size_t from, size_t to)
+{
+    double sum = 0;
+    for (size_t i = from; i < to; ++i)
+        sum += double(v[i]) * v[i];
+    return std::sqrt(sum / double(to - from));
+}
+
+struct Fixture {
+    SynthDevice synth;
+    Fixture()
+    {
+        synth.configure(floatStereo(), 0);
+        synth.open(QIODevice::ReadOnly);
+    }
+};
+
+} // namespace
+
+class TestSynth : public QObject {
+    Q_OBJECT
+private slots:
+    void beatsAndChordsLineUp()
+    {
+        Fixture fx;
+        PracticeSettings p;
+        p.mode = Mode::FixedProgression;
+        p.progression = 0; // Dm7 G7 Cmaj7(2 bars)
+        TimingSettings t;
+        t.bpm = 120;
+        t.countInBars = 1;
+        fx.synth.startPlayback(p, t, MixSettings{}, TrainerSettings{});
+        Render r = render(fx.synth, 9.75); // beats at 0, 0.5 .. 9.5 s -> 20 beats
+
+        int countIn = 0, beats = 0;
+        QStringList chords;
+        bool sawPreview = false;
+        for (const auto& e : r.events) {
+            if (e.type == EngineEventType::Beat)
+                (e.countIn ? countIn : beats)++;
+            if (e.type == EngineEventType::ChordChange) {
+                if (e.preview) {
+                    sawPreview = true;
+                    QCOMPARE(theory::chordName(e.upcoming.first().chord), QString("Dm7"));
+                } else {
+                    chords << theory::chordName(e.current.chord);
+                }
+            }
+        }
+        QCOMPARE(countIn, 4);
+        QCOMPARE(beats, 16);
+        QVERIFY(sawPreview);
+        QCOMPARE(chords, (QStringList{"Dm7", "G7", "Cmaj7"}));
+
+        float peak = 0;
+        for (float s : r.mono) {
+            QVERIFY(std::isfinite(s));
+            peak = std::max(peak, std::abs(s));
+        }
+        QVERIFY(peak > 0.05f);
+        QVERIFY(peak <= 1.0f);
+    }
+
+    void oddMeterGrouping()
+    {
+        Fixture fx;
+        PracticeSettings p;
+        p.mode = Mode::FixedChord;
+        TimingSettings t;
+        t.bpm = 240;
+        t.beatsPerBar = 5;
+        t.beatUnit = 8;
+        t.countInBars = 0;
+        fx.synth.startPlayback(p, t, MixSettings{}, TrainerSettings{});
+        Render r = render(fx.synth, 5.0);
+        int expected = 0;
+        for (const auto& e : r.events) {
+            if (e.type != EngineEventType::Beat)
+                continue;
+            QCOMPARE(e.beat, expected);
+            QCOMPARE(e.grouping, (QVector<int>{3, 2}));
+            expected = (expected + 1) % 5;
+        }
+    }
+
+    void gapTrainerSilencesBars()
+    {
+        Fixture fx;
+        PracticeSettings p;
+        p.mode = Mode::FixedChord;
+        TimingSettings t;
+        t.bpm = 120; // one bar = 2 s = 96000 frames
+        t.countInBars = 0;
+        MixSettings m;
+        m.gapEnabled = true;
+        m.gapPlayBars = 1;
+        m.gapMuteBars = 1;
+        fx.synth.startPlayback(p, t, m, TrainerSettings{});
+        Render r = render(fx.synth, 6.0);
+        QVector<bool> mutedByBar(3, false);
+        for (const auto& e : r.events)
+            if (e.type == EngineEventType::Beat && e.bar < 3)
+                mutedByBar[e.bar] = e.muted;
+        QCOMPARE(mutedByBar, (QVector<bool>{false, true, false}));
+        QVERIFY(rms(r.mono, 0, 90000) > 0.01);
+        QVERIFY(rms(r.mono, 104000, 190000) < 1e-6); // after the ~10 ms fade
+        QVERIFY(rms(r.mono, 192000, 280000) > 0.01);
+    }
+
+    void tempoTrainerRampsAndCaps()
+    {
+        Fixture fx;
+        PracticeSettings p;
+        p.mode = Mode::FixedChord;
+        TimingSettings t;
+        t.bpm = 120;
+        t.countInBars = 0;
+        TrainerSettings tr;
+        tr.enabled = true;
+        tr.everyBars = 1;
+        tr.step = 10;
+        tr.maxBpm = 150;
+        fx.synth.startPlayback(p, t, MixSettings{}, tr);
+        Render r = render(fx.synth, 12.0);
+        QVector<double> tempos;
+        for (const auto& e : r.events)
+            if (e.type == EngineEventType::Tempo)
+                tempos << e.bpm;
+        QCOMPARE(tempos, (QVector<double>{130, 140, 150}));
+    }
+
+    void meterChangeAppliesAtChordBoundary()
+    {
+        Fixture fx;
+        PracticeSettings p;
+        p.mode = Mode::FixedChord;
+        p.barsPerChord = 1;
+        TimingSettings t;
+        t.bpm = 240;
+        t.countInBars = 0;
+        fx.synth.startPlayback(p, t, MixSettings{}, TrainerSettings{});
+        render(fx.synth, 0.6); // into the first bar
+        TimingSettings t2 = t;
+        t2.beatsPerBar = 3;
+        fx.synth.setTiming(t2);
+        Render r = render(fx.synth, 4.0);
+        // The rest of the 4/4 bar finishes before 3/4 kicks in.
+        QVector<int> beats;
+        for (const auto& e : r.events)
+            if (e.type == EngineEventType::Beat)
+                beats << e.beatsPerBar;
+        QVERIFY(beats.size() > 6);
+        QCOMPARE(beats.first(), 4);
+        QCOMPARE(beats.last(), 3);
+        const int switchAt = beats.indexOf(3);
+        for (int i = switchAt; i < beats.size(); ++i)
+            QCOMPARE(beats[i], 3);
+    }
+
+    void everyModeAndStyleRenders()
+    {
+        for (int mode = 0; mode <= int(Mode::RandomChord); ++mode) {
+            for (int comp = 0; comp <= int(CompStyle::Off); ++comp) {
+                for (int bass = 0; bass <= int(BassStyle::Off); ++bass) {
+                    Fixture fx;
+                    PracticeSettings p;
+                    p.mode = Mode(mode);
+                    p.progression = 9; // jazz blues: half-bar chords
+                    TimingSettings t;
+                    t.bpm = 300;
+                    t.beatsPerBar = 7;
+                    t.beatUnit = 8;
+                    t.swing = 0.66;
+                    MixSettings m;
+                    m.comp = CompStyle(comp);
+                    m.bassStyle = BassStyle(bass);
+                    fx.synth.startPlayback(p, t, m, TrainerSettings{});
+                    Render r = render(fx.synth, 4.0);
+                    for (float s : r.mono)
+                        QVERIFY(std::isfinite(s) && std::abs(s) <= 1.0f);
+                    if (comp != int(CompStyle::Off) || bass != int(BassStyle::Off))
+                        QVERIFY(rms(r.mono, 0, r.mono.size()) > 0.005);
+                }
+            }
+        }
+    }
+
+    void stopReleasesAndSilences()
+    {
+        Fixture fx;
+        fx.synth.startPlayback(PracticeSettings{}, TimingSettings{}, MixSettings{}, TrainerSettings{});
+        render(fx.synth, 3.0);
+        fx.synth.stopPlayback();
+        QVERIFY(!fx.synth.isPlaying());
+        Render r = render(fx.synth, 2.0);
+        QVERIFY(rms(r.mono, r.mono.size() - 20000, r.mono.size()) < 1e-4);
+        QVERIFY(r.events.empty());
+    }
+};
+
+QTEST_GUILESS_MAIN(TestSynth)
+#include "test_synth.moc"

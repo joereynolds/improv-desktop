@@ -1,0 +1,60 @@
+cmake_minimum_required(VERSION 3.21)
+project(ImprovToolkit VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Multimedia)
+
+# Music logic + synth/sequencer: no widgets or audio device, so it can be unit tested headless.
+add_library(improvcore STATIC
+  src/theory.cpp
+  src/progressions.cpp
+  src/generator.cpp
+  src/synth.cpp
+)
+target_include_directories(improvcore PUBLIC src)
+target_link_libraries(improvcore PUBLIC Qt6::Core Qt6::Multimedia)
+
+# Everything except main() so the UI can be smoke-tested.
+add_library(improvui STATIC
+  src/audioengine.cpp
+  src/beatwidget.cpp
+  src/mainwindow.cpp
+)
+target_link_libraries(improvui PUBLIC improvcore Qt6::Widgets Qt6::Multimedia)
+
+add_executable(improv-toolkit src/main.cpp)
+target_link_libraries(improv-toolkit PRIVATE improvui)
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(improvcore PRIVATE -Wall -Wextra)
+  target_compile_options(improvui PRIVATE -Wall -Wextra)
+endif()
+
+include(GNUInstallDirs)
+install(TARGETS improv-toolkit RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+option(IMPROV_BUILD_TESTS "Build unit tests" ON)
+if(IMPROV_BUILD_TESTS)
+  enable_testing()
+  find_package(Qt6 REQUIRED COMPONENTS Test)
+  add_executable(test_core tests/test_core.cpp)
+  target_link_libraries(test_core PRIVATE improvcore Qt6::Test)
+  add_test(NAME test_core COMMAND test_core)
+
+  add_executable(test_synth tests/test_synth.cpp)
+  target_link_libraries(test_synth PRIVATE improvcore Qt6::Test)
+  add_test(NAME test_synth COMMAND test_synth)
+
+  add_executable(test_ui tests/test_ui.cpp)
+  target_link_libraries(test_ui PRIVATE improvui Qt6::Test)
+  add_test(NAME test_ui COMMAND test_ui)
+  set_tests_properties(test_ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
