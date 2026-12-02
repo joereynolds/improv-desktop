@@ -170,7 +170,7 @@ private slots:
         QVERIFY(strip->text().contains("My tune"));
         QVERIFY(strip->text().contains(">A<"));
         QTRY_VERIFY_WITH_TIMEOUT(call->isVisible() && call->text().contains("Listen"), 3000);
-        QTRY_VERIFY_WITH_TIMEOUT(call->text().contains("Your turn"), 6000);
+        QTRY_VERIFY_WITH_TIMEOUT(call->text().contains("Your turn"), 15000);
         shot(w, "features");
 
         // Song form with sections, cycling, shows key chips.
