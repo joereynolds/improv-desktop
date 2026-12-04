@@ -87,7 +87,7 @@ Debian/Ubuntu: `apt install qt6-base-dev qt6-multimedia-dev cmake ninja-build`.
 
 ### Releases
 
-Pushing a tag such as `v0.2.0` runs `.github/workflows/release.yml`. It builds a Linux AppImage, a macOS `.dmg` (universal, unsigned) and a Windows `.zip`, then publishes them as a GitHub release. Running the workflow by hand builds the files without releasing them. `packaging/` holds the Linux desktop entry and icon.
+Run `make release`. It shows what changed since the last release and asks for the next version (patch, minor, major or your own). Then it bumps `CMakeLists.txt`, commits, tags and pushes. The pushed tag runs `.github/workflows/release.yml`. It builds a Linux AppImage, a macOS `.dmg` (universal, unsigned) and a Windows `.zip`, then publishes them as a GitHub release. Running the workflow by hand builds the files without releasing them. `packaging/` holds the Linux desktop entry and icon.
 
 ### Tests
 

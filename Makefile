@@ -3,7 +3,7 @@ BUILD_DIR ?= build
 BUILD_TYPE ?= Release
 GENERATOR := $(shell command -v ninja >/dev/null 2>&1 && echo "-G Ninja")
 
-.PHONY: run build configure test clean classic
+.PHONY: run build configure test clean classic release
 
 run: build
 	./$(BUILD_DIR)/improv-toolkit
@@ -27,3 +27,7 @@ test: $(BUILD_DIR)/CMakeCache.txt
 
 clean:
 	rm -rf $(BUILD_DIR)
+
+# Asks for the next version, then bumps, commits, tags and pushes it; the tag triggers the release build.
+release:
+	@./scripts/release.sh
