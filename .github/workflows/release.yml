@@ -1,4 +1,4 @@
-# Builds Improv Toolkit for Linux, macOS and Windows and attaches the downloads to a GitHub release.
+# Builds Improv Toolkit for Linux and Windows and attaches the downloads to a GitHub release.
 #
 #   Push a tag such as v0.2.0  → builds and publishes the release for that tag.
 #   Run it by hand (Actions → Release → Run workflow) → builds only; the files are on the run's page.
@@ -26,9 +26,6 @@ jobs:
           - name: Linux
             os: ubuntu-22.04 # oldest supported glibc, so the AppImage runs on more distros
             qt_arch: linux_gcc_64
-          - name: macOS
-            os: macos-14
-            qt_arch: clang_64
           - name: Windows
             os: windows-2022
             qt_arch: win64_msvc2022_64
@@ -66,7 +63,6 @@ jobs:
         shell: bash
         run: |
           extra=""
-          if [[ "$RUNNER_OS" == "macOS" ]]; then extra='-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0'; fi
           if [[ "$RUNNER_OS" == "Linux" ]]; then extra="-G Ninja"; fi
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DIMPROV_BUILD_TESTS=OFF $extra
 
@@ -93,13 +89,6 @@ jobs:
             --icon-file packaging/improv-toolkit.png \
             --plugin qt --output appimage
           mkdir dist && mv "$OUTPUT" dist/
-
-      - name: Package (macOS .dmg)
-        if: runner.os == 'macOS'
-        run: |
-          macdeployqt build/improv-toolkit.app -dmg
-          mkdir dist
-          mv build/improv-toolkit.dmg "dist/improv-toolkit-${VERSION}-macos.dmg"
 
       - name: Package (Windows .zip)
         if: runner.os == 'Windows'

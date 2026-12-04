@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Interactive release: picks the next version, bumps it in CMakeLists.txt, commits, tags and pushes.
-# The pushed tag starts .github/workflows/release.yml, which builds Linux, macOS and Windows downloads.
+# The pushed tag starts .github/workflows/release.yml, which builds Linux and Windows downloads.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
