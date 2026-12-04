@@ -750,38 +750,100 @@ private:
 
 // ------------------------------------------------------------------ today's routine
 
-// The plan, as an index card: what you'll do today and why.
+// The plan, as an index card: what you'll do today and why. Pick a length from 5 minutes to 2 hours.
 class RoutineDialog : public QDialog {
 public:
     RoutineDialog(Session* s, QWidget* parent) : QDialog(parent), s_(s)
     {
         setWindowTitle("Today's routine");
         setStyleSheet(QString(kDialogCss) + kSelectionCss);
-        layout_ = new QVBoxLayout(this);
-        layout_->setContentsMargins(28, 22, 28, 22);
+        auto* outer = new QVBoxLayout(this);
+        outer->setContentsMargins(28, 22, 28, 22);
+
+        auto* head = new QHBoxLayout;
+        auto* title = new QLabel("Today's routine");
+        title->setFont(serif(30, true));
+        head->addWidget(title);
+        head->addStretch(1);
+        auto* lengthLabel = new QLabel("Length");
+        lengthLabel->setFont(serif(14, false, true));
+        head->addWidget(lengthLabel);
+        length_ = new QSpinBox;
+        length_->setObjectName("routineLength");
+        length_->setRange(kMinRoutineMinutes, kMaxRoutineMinutes);
+        length_->setSingleStep(5);
+        length_->setSuffix(" min");
+        length_->setToolTip("How long today's routine lasts: 5 minutes to 2 hours. Longer routines get more exercises.");
+        length_->setValue(QSettings().value("leadsheet/routineMinutes", 15).toInt());
+        connect(length_, &QSpinBox::valueChanged, this, [this](int v) {
+            QSettings().setValue("leadsheet/routineMinutes", v);
+            build();
+        });
+        head->addWidget(length_);
+        outer->addLayout(head);
+
+        sub_ = new QLabel;
+        sub_->setFont(serif(14, false, true));
+        sub_->setWordWrap(true);
+        outer->addWidget(sub_);
+        outer->addSpacing(8);
+
+        // Long routines have up to 12 exercises, so the list scrolls.
+        auto* scroll = new QScrollArea;
+        scroll->setWidgetResizable(true);
+        scroll->setFrameShape(QFrame::NoFrame);
+        scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        auto* listHost = new QWidget;
+        listHost->setObjectName("routineList");
+        listHost->setStyleSheet("#routineList { background: transparent; }");
+        scroll->viewport()->setStyleSheet("background: transparent;");
+        list_ = new QVBoxLayout(listHost);
+        list_->setContentsMargins(0, 0, 6, 0);
+        scroll->setWidget(listHost);
+        outer->addWidget(scroll, 1);
+
+        auto* h = new QHBoxLayout;
+        auto* shuffle = new QPushButton("↻ Shuffle");
+        shuffle->setProperty("flat", "1");
+        connect(shuffle, &QPushButton::clicked, this, [this] {
+            seed_ = QRandomGenerator::global()->generate();
+            build();
+        });
+        h->addWidget(shuffle);
+        h->addStretch(1);
+        auto* cancel = new QPushButton("Not now");
+        cancel->setProperty("flat", "1");
+        connect(cancel, &QPushButton::clicked, this, &QDialog::reject);
+        h->addWidget(cancel);
+        start_ = new QPushButton;
+        start_->setObjectName("startRoutine");
+        connect(start_, &QPushButton::clicked, this, &QDialog::accept);
+        h->addWidget(start_);
+        outer->addLayout(h);
+
         build();
-        resize(560, 420);
+        resize(600, 520);
     }
 
     QVector<Exercise> plan;
 
 private:
+    // Rebuilds the plan for the current length. The same seed gives the same choices, so changing the
+    // length keeps the plan recognisable; Shuffle picks a new seed.
     void build()
     {
-        while (auto* item = layout_->takeAt(0)) {
+        while (auto* item = list_->takeAt(0)) {
             if (item->widget())
-                item->widget()->deleteLater();
+                delete item->widget();
             delete item;
         }
         const PracticeSummary sum = summarize(s_->log().sessions(), QDate::currentDate());
-        plan = buildRoutine(sum, rng_);
+        QRandomGenerator rng(seed_);
+        plan = buildRoutine(sum, rng, length_->value());
         int total = 0;
         for (const auto& e : plan)
             total += e.minutes;
 
-        auto* title = new QLabel("Today's routine");
-        title->setFont(serif(30, true));
-        layout_->addWidget(title);
         int keys = 0;
         for (int k : sum.weekKeySeconds)
             keys += k > 0;
@@ -789,14 +851,10 @@ private:
         stats << (sum.streakDays > 0 ? QString("%1-day streak").arg(sum.streakDays) : QString("No streak yet"));
         stats << QString("%1 this week").arg(formatDuration(sum.weekSeconds));
         stats << QString("%1 of 12 keys").arg(keys);
-        auto* sub = new QLabel(QString("%1 minutes around %2, your least-practised key.   %3")
-                                   .arg(total)
-                                   .arg(s_->note(plan.first().practice.key))
-                                   .arg(stats.join(" · ")));
-        sub->setFont(serif(14, false, true));
-        sub->setWordWrap(true);
-        layout_->addWidget(sub);
-        layout_->addSpacing(8);
+        sub_->setText(QString("%1 of practice around %2, your least-practised key.   %3")
+                          .arg(formatMinutes(total))
+                          .arg(s_->note(plan.first().practice.key))
+                          .arg(stats.join(" · ")));
 
         for (int i = 0; i < plan.size(); ++i) {
             auto* row = new QLabel(QString("<table width='100%'><tr><td width='34' valign='top' style='font-size:22px;"
@@ -808,31 +866,18 @@ private:
                                        .arg(plan[i].minutes));
             row->setWordWrap(true);
             row->setStyleSheet("border-top: 1px solid #d8ceb4; padding: 8px 0;");
-            layout_->addWidget(row);
+            list_->addWidget(row);
         }
-        layout_->addStretch(1);
-        auto* h = new QHBoxLayout;
-        auto* shuffle = new QPushButton("↻ Shuffle");
-        shuffle->setProperty("flat", "1");
-        connect(shuffle, &QPushButton::clicked, this, [this] { build(); });
-        h->addWidget(shuffle);
-        h->addStretch(1);
-        auto* cancel = new QPushButton("Not now");
-        cancel->setProperty("flat", "1");
-        connect(cancel, &QPushButton::clicked, this, &QDialog::reject);
-        h->addWidget(cancel);
-        auto* start = new QPushButton(QString("Start  (%1 min)").arg(total));
-        start->setObjectName("startRoutine");
-        connect(start, &QPushButton::clicked, this, &QDialog::accept);
-        h->addWidget(start);
-        auto* hw = new QWidget;
-        hw->setLayout(h);
-        layout_->addWidget(hw);
+        list_->addStretch(1);
+        start_->setText(QString("Start  (%1)").arg(formatMinutes(total)));
     }
 
     Session* s_;
-    QVBoxLayout* layout_;
-    QRandomGenerator rng_{QRandomGenerator::securelySeeded()};
+    QSpinBox* length_;
+    QLabel* sub_;
+    QVBoxLayout* list_;
+    QPushButton* start_;
+    quint32 seed_ = QRandomGenerator::global()->generate();
 };
 
 // ------------------------------------------------------------------ window
@@ -1050,7 +1095,7 @@ private:
         auto* routine = new QPushButton("☰  Today's routine");
         routine->setObjectName("routineButton");
         routine->setFocusPolicy(Qt::NoFocus);
-        routine->setToolTip("A 15-minute plan built from your practice log");
+        routine->setToolTip("A practice plan from 5 minutes to 2 hours, built from your practice log");
         routine->setStyleSheet("background: #b83228;");
         connect(routine, &QPushButton::clicked, this, &LeadSheetWindow::openRoutine);
         tb->addWidget(routine);

@@ -12,6 +12,11 @@ endif()
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Multimedia)
 
+# Sources contain UTF-8 text (♭, ♯, –) in string literals.
+if(MSVC)
+  add_compile_options(/utf-8)
+endif()
+
 # Music logic + synth/sequencer: no widgets or audio device, so it can be unit tested headless.
 add_library(improvcore STATIC
   src/theory.cpp
@@ -42,6 +47,14 @@ qt_add_resources(improvui "ui_icons" PREFIX "/ui" BASE resources FILES
 
 add_executable(improv-toolkit src/main.cpp)
 target_link_libraries(improv-toolkit PRIVATE improvui)
+# A proper app on each platform: no console window on Windows, an .app bundle on macOS.
+set_target_properties(improv-toolkit PROPERTIES
+  WIN32_EXECUTABLE TRUE
+  MACOSX_BUNDLE TRUE
+  MACOSX_BUNDLE_BUNDLE_NAME "Improv Toolkit"
+  MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.improv-toolkit"
+  MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+  MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}")
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   target_compile_options(improvcore PRIVATE -Wall -Wextra)
@@ -49,7 +62,9 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 
 include(GNUInstallDirs)
-install(TARGETS improv-toolkit RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS improv-toolkit
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+  BUNDLE DESTINATION .)
 
 option(IMPROV_BUILD_TESTS "Build unit tests" ON)
 if(IMPROV_BUILD_TESTS)

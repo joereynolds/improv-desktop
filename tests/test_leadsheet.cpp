@@ -5,12 +5,16 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QAbstractSpinBox>
+#include <QLabel>
 #include <QListWidget>
 #include <QTabWidget>
 #include <QLineEdit>
 #include <QPushButton>
+#include <QScopeGuard>
+#include <QSpinBox>
 
 #include "designs/designs.h"
+#include "designs/routine.h"
 #include "designs/session.h"
 
 class TestLeadSheet : public QObject {
@@ -121,6 +125,54 @@ private slots:
                 }
             }
         }
+    }
+
+    // Every length from 5 minutes to 2 hours adds up exactly, with more exercises for longer routines.
+    void routineLengths()
+    {
+        QRandomGenerator rng(7);
+        const PracticeSummary sum{};
+        for (int len = designs::kMinRoutineMinutes; len <= designs::kMaxRoutineMinutes; ++len) {
+            const auto plan = designs::buildRoutine(sum, rng, len);
+            int total = 0;
+            for (const auto& e : plan) {
+                QVERIFY(e.minutes >= 1);
+                total += e.minutes;
+            }
+            QCOMPARE(total, len);
+            QVERIFY(plan.size() >= 2 && plan.size() <= 12);
+            QVERIFY(plan[0].guideTones);
+            QCOMPARE(plan[1].practice.mode, Mode::CycledProgression);
+        }
+        QCOMPARE(designs::buildRoutine(sum, rng, 5).size(), 2);
+        QCOMPARE(designs::buildRoutine(sum, rng, 15).size(), 3);
+        QCOMPARE(designs::buildRoutine(sum, rng, 120).size(), 12);
+        QCOMPARE(designs::formatMinutes(90), QString("1 h 30 min"));
+        QCOMPARE(designs::formatMinutes(120), QString("2 h"));
+
+        // The dialog's length box rebuilds the plan and is remembered.
+        QSettings().clear();
+        QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+        w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        QTimer::singleShot(300, this, [this] {
+            for (auto* top : QApplication::topLevelWidgets()) {
+                auto* len = top->findChild<QSpinBox*>("routineLength");
+                if (!len || !len->isVisible())
+                    continue;
+                const auto close = qScopeGuard([len] { len->window()->close(); }); // even if a check fails
+                QCOMPARE(len->value(), 15);
+                len->setValue(60);
+                auto* start = len->window()->findChild<QPushButton*>("startRoutine");
+                QCOMPARE(start->text(), QString("Start  (1 h)"));
+                QTest::qWait(100);
+                QCOMPARE(len->window()->findChildren<QLabel*>().size() >= 10 + 3, true);
+                shot(len->window(), "routine-60");
+                return;
+            }
+        });
+        w->findChild<QPushButton*>("routineButton")->click();
+        QCOMPARE(QSettings().value("leadsheet/routineMinutes").toInt(), 60);
     }
 
     void leadSheetRoutineAndSettings()

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Improv Toolkit
+Comment=Practice improvising over chords, progressions and odd meters
+Exec=improv-toolkit
+Icon=improv-toolkit
+Categories=AudioVideo;Audio;Music;Education;
+Terminal=false

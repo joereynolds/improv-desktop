@@ -1,0 +1,138 @@
+# Builds Improv Toolkit for Linux, macOS and Windows and attaches the downloads to a GitHub release.
+#
+#   Push a tag such as v0.2.0  → builds and publishes the release for that tag.
+#   Run it by hand (Actions → Release → Run workflow) → builds only; the files are on the run's page.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  QT_VERSION: "6.8.3"
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-22.04 # oldest supported glibc, so the AppImage runs on more distros
+            qt_arch: linux_gcc_64
+          - name: macOS
+            os: macos-14
+            qt_arch: clang_64
+          - name: Windows
+            os: windows-2022
+            qt_arch: win64_msvc2022_64
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version name
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then v="${GITHUB_REF_NAME}"; else v="dev-${GITHUB_SHA::7}"; fi
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: ${{ matrix.qt_arch }}
+          modules: qtmultimedia
+          cache: true
+
+      - name: Linux build tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgl1-mesa-dev libxkbcommon-dev libxkbcommon-x11-0 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libpulse0 libfuse2
+
+      - name: MSVC environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure
+        shell: bash
+        run: |
+          extra=""
+          if [[ "$RUNNER_OS" == "macOS" ]]; then extra='-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0'; fi
+          if [[ "$RUNNER_OS" == "Linux" ]]; then extra="-G Ninja"; fi
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DIMPROV_BUILD_TESTS=OFF $extra
+
+      - name: Build
+        run: cmake --build build --config Release --target improv-toolkit --parallel
+
+      # ---------------------------------------------------------------- packaging
+
+      - name: Package (Linux AppImage)
+        if: runner.os == 'Linux'
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+          QMAKE: ${{ env.QT_ROOT_DIR }}/bin/qmake
+          EXTRA_QT_MODULES: "multimedia"
+          OUTPUT: improv-toolkit-${{ env.VERSION }}-linux-x86_64.AppImage
+        run: |
+          base=https://github.com/linuxdeploy
+          wget -q $base/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          wget -q $base/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          chmod +x linuxdeploy*.AppImage
+          ./linuxdeploy-x86_64.AppImage --appdir AppDir \
+            --executable build/improv-toolkit \
+            --desktop-file packaging/improv-toolkit.desktop \
+            --icon-file packaging/improv-toolkit.png \
+            --plugin qt --output appimage
+          mkdir dist && mv "$OUTPUT" dist/
+
+      - name: Package (macOS .dmg)
+        if: runner.os == 'macOS'
+        run: |
+          macdeployqt build/improv-toolkit.app -dmg
+          mkdir dist
+          mv build/improv-toolkit.dmg "dist/improv-toolkit-${VERSION}-macos.dmg"
+
+      - name: Package (Windows .zip)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $out = "improv-toolkit"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Copy-Item build/Release/improv-toolkit.exe $out
+          windeployqt --release --no-translations --compiler-runtime "$out/improv-toolkit.exe"
+          # Ship the Visual C++ runtime so it starts on machines that don't have it installed.
+          foreach ($dll in "msvcp140.dll", "msvcp140_1.dll", "vcruntime140.dll", "vcruntime140_1.dll") {
+            Copy-Item "C:/Windows/System32/$dll" $out -ErrorAction SilentlyContinue
+          }
+          Remove-Item "$out/vc_redist*.exe" -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path $out -DestinationPath "dist/improv-toolkit-$env:VERSION-windows-x64.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: improv-toolkit-${{ matrix.name }}
+          path: dist/*
+
+  release:
+    name: Publish release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

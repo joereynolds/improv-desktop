@@ -1,6 +1,8 @@
 #include "routine.h"
 
+#include <algorithm>
 #include <climits>
+#include <functional>
 
 #include "common.h"
 
@@ -36,8 +38,164 @@ int weakestKey(const PracticeSummary& sum, QRandomGenerator& rng)
 
 QString randomGoal(QRandomGenerator& rng) { return QString::fromUtf8(kGoals[rng.bounded(int(std::size(kGoals)))]); }
 
-QVector<Exercise> buildRoutine(const PracticeSummary& sum, QRandomGenerator& rng)
+namespace {
+
+int templateIndex(const QString& name, int fallback)
 {
+    const auto& t = progressionTemplates();
+    for (int i = 0; i < t.size(); ++i)
+        if (t[i].name == name)
+            return i;
+    return fallback;
+}
+
+// The exercises that fill the rest of a routine, in no particular order. Each is built for the
+// weakest key (or a key near it, so a long routine doesn't stay in one place).
+using Builder = std::function<Exercise(int key, QRandomGenerator& rng)>;
+
+QVector<Builder> extraExercises()
+{
+    QVector<Builder> b;
+    b << [](int, QRandomGenerator&) {
+        Exercise e;
+        e.title = "Trade twos on random chords";
+        e.goal = "Listen to the phrase, then answer it: same rhythm, your notes.";
+        e.practice.mode = Mode::RandomChord;
+        e.practice.barsPerChord = 2;
+        e.callResponse = true;
+        e.bpm = 100;
+        e.feel = 2;
+        return e;
+    };
+    b << [](int key, QRandomGenerator&) {
+        Exercise e;
+        e.title = "Odd meter: 7/8 vamp";
+        e.goal = "Feel it as 2+2+3. Keep going through the silent bars.";
+        e.practice.mode = Mode::FixedChord;
+        e.practice.key = theory::mod12(key + 2);
+        e.practice.quality = std::max(0, theory::qualityIndex("m7"));
+        e.beatsPerBar = 7;
+        e.beatUnit = 8;
+        e.bpm = 140;
+        e.feel = 4;
+        e.gap = true;
+        return e;
+    };
+    b << [](int key, QRandomGenerator& rng) {
+        Exercise e;
+        e.title = "Jazz blues";
+        e.goal = randomGoal(rng);
+        e.practice.mode = Mode::FixedProgression;
+        e.practice.progression = templateIndex("12-bar jazz blues", 0);
+        e.practice.key = theory::mod12(key + 5);
+        e.bpm = 130;
+        e.feel = 0;
+        return e;
+    };
+    b << [](int key, QRandomGenerator&) {
+        Exercise e;
+        e.title = "Minor ii–V–i, slowly";
+        e.goal = "Find the ♭9 on the V chord and resolve it down by a half step.";
+        e.practice.mode = Mode::FixedProgression;
+        e.practice.progression = templateIndex("Minor ii–V–i", 1);
+        e.practice.key = theory::mod12(key + 9);
+        e.bpm = 80;
+        e.feel = 1;
+        return e;
+    };
+    b << [](int, QRandomGenerator&) {
+        Exercise e;
+        e.title = "Chromatic dominants";
+        e.goal = "A 7th chord that slides up a half step. Find the nearest 3rd each time.";
+        e.practice.mode = Mode::CycledChord;
+        e.practice.quality = std::max(0, theory::qualityIndex("7"));
+        e.practice.cycleInterval = 1;
+        e.practice.barsPerChord = 2;
+        e.bpm = 120;
+        e.feel = 3;
+        return e;
+    };
+    b << [](int key, QRandomGenerator&) {
+        Exercise e;
+        e.title = "Internal time: ii–V–I with gaps";
+        e.goal = "The band drops out. Keep the form going and come back in on beat one.";
+        e.practice.mode = Mode::FixedProgression;
+        e.practice.progression = 0;
+        e.practice.key = theory::mod12(key + 7);
+        e.bpm = 110;
+        e.feel = 0;
+        e.gap = true;
+        return e;
+    };
+    b << [](int key, QRandomGenerator&) {
+        Exercise e;
+        e.title = "Rhythm changes";
+        e.goal = "Keep it simple on the A sections. Guide tones carry you through the bridge.";
+        e.practice.mode = Mode::FixedProgression;
+        e.practice.progression = templateIndex("Form: Rhythm changes (AABA, 32 bars)", 0);
+        e.practice.key = theory::mod12(key + 10);
+        e.bpm = 150;
+        e.feel = 0;
+        return e;
+    };
+    b << [](int key, QRandomGenerator&) {
+        Exercise e;
+        e.title = "Waltz: turnaround in 3/4";
+        e.goal = "Phrase across the bar line: let a line start on beat 3.";
+        e.practice.mode = Mode::FixedProgression;
+        e.practice.progression = templateIndex("Turnaround I–vi–ii–V", 0);
+        e.practice.key = theory::mod12(key + 3);
+        e.beatsPerBar = 3;
+        e.bpm = 140;
+        e.feel = 5;
+        return e;
+    };
+    b << [](int key, QRandomGenerator& rng) {
+        Exercise e;
+        e.title = "Dorian vamp, funk feel";
+        e.goal = randomGoal(rng);
+        e.practice.mode = Mode::FixedProgression;
+        e.practice.progression = templateIndex("Dorian vamp", 0);
+        e.practice.key = theory::mod12(key + 4);
+        e.bpm = 100;
+        e.feel = 3;
+        return e;
+    };
+    b << [](int, QRandomGenerator&) {
+        Exercise e;
+        e.title = "ii–V–Is a half step apart";
+        e.goal = "Move the same idea down a half step each time the key changes.";
+        e.practice.mode = Mode::CycledProgression;
+        e.practice.progression = 0;
+        e.practice.cycleInterval = 11;
+        e.bpm = 120;
+        e.feel = 2;
+        return e;
+    };
+    b << [](int, QRandomGenerator&) {
+        Exercise e;
+        e.title = "Dealer's choice";
+        e.goal = "Whatever comes up, play it. Read the meter before the count-in ends.";
+        e.practice.mode = Mode::DealersChoice;
+        e.bpm = 120;
+        return e;
+    };
+    return b;
+}
+
+} // namespace
+
+QString formatMinutes(int minutes)
+{
+    if (minutes < 60)
+        return QString("%1 min").arg(minutes);
+    const int h = minutes / 60, m = minutes % 60;
+    return m ? QString("%1 h %2 min").arg(h).arg(m) : QString("%1 h").arg(h);
+}
+
+QVector<Exercise> buildRoutine(const PracticeSummary& sum, QRandomGenerator& rng, int totalMinutes)
+{
+    totalMinutes = std::clamp(totalMinutes, kMinRoutineMinutes, kMaxRoutineMinutes);
     QVector<Exercise> r;
     const int key = weakestKey(sum, rng);
 
@@ -49,7 +207,6 @@ QVector<Exercise> buildRoutine(const PracticeSummary& sum, QRandomGenerator& rng
     warm.practice.key = key;
     warm.bpm = 90;
     warm.feel = 1;
-    warm.minutes = 4;
     warm.guideTones = true;
     r << warm;
 
@@ -63,33 +220,32 @@ QVector<Exercise> buildRoutine(const PracticeSummary& sum, QRandomGenerator& rng
     main.practice.cycleInterval = 5;
     main.bpm = 110;
     main.feel = 0;
-    main.minutes = 6;
     main.ramp = true;
     r << main;
 
-    Exercise last;
-    if (rng.bounded(2) == 0) {
-        last.title = "Trade twos on random chords";
-        last.goal = "Listen to the phrase, then answer it: same rhythm, your notes.";
-        last.practice.mode = Mode::RandomChord;
-        last.practice.barsPerChord = 2;
-        last.callResponse = true;
-        last.bpm = 100;
-        last.feel = 2;
-    } else {
-        last.title = "Odd meter: 7/8 vamp";
-        last.goal = "Feel it as 2+2+3. Keep going through the silent bars.";
-        last.practice.mode = Mode::FixedChord;
-        last.practice.key = theory::mod12(key + 2);
-        last.practice.quality = std::max(0, theory::qualityIndex("m7"));
-        last.beatsPerBar = 7;
-        last.beatUnit = 8;
-        last.bpm = 140;
-        last.feel = 4;
-        last.gap = true;
+    // One exercise per ~6 minutes: 5 min → 2, 15 min → 3, 1 h → 10, 2 h → 12.
+    const int count = std::clamp((totalMinutes + 3) / 6, 2, 12);
+    QVector<Builder> pool = extraExercises();
+    for (int i = pool.size() - 1; i > 0; --i) // shuffle
+        std::swap(pool[i], pool[int(rng.bounded(i + 1))]);
+    for (int i = 0; r.size() < count; ++i)
+        r << pool[i % pool.size()](key, rng);
+
+    // Share out the time: the warm-up is short, round the keys is long, the rest are equal.
+    QVector<double> weight(r.size(), 5.0);
+    weight[0] = 4;
+    weight[1] = 6;
+    double totalWeight = 0;
+    for (double w : weight)
+        totalWeight += w;
+    int given = 0;
+    for (int i = 0; i < r.size(); ++i) {
+        r[i].minutes = std::max(1, int(totalMinutes * weight[i] / totalWeight));
+        given += r[i].minutes;
     }
-    last.minutes = 5;
-    r << last;
+    // Rounding leftovers go to round the keys first, then the rest in turn, so the plan adds up exactly.
+    for (int i = 1; given < totalMinutes; i = (i + 1) % r.size(), ++given)
+        ++r[i].minutes;
     return r;
 }
 
@@ -111,6 +267,5 @@ void loadExercise(Session& session, const Exercise& e)
     if (e.practice.mode == Mode::DealersChoice)
         session.deal(80, 200);
 }
-
 
 } // namespace designs

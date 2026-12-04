@@ -66,7 +66,7 @@ Harmony changes take effect at the next chord. Tempo and mix changes take effect
 
 `make` opens the lead sheet, a fake-book page you practise from. The bar you’re in is highlighted, guide tones are pencilled under the chords, and you click any bar to rewrite it. Exercise modes write the chart as they go.
 
-- **Today’s routine** builds a 15-minute plan from your practice log, starting with your least-practised key. It runs on the page with a countdown card, and your own settings come back when it ends.
+- **Today’s routine** builds a plan from your practice log, starting with your least-practised key. Choose its length, from 5 minutes to 2 hours (remembered between launches). Longer routines get more exercises: about one per 6 minutes, up to 12. It runs on the page with a countdown card, and your own settings come back when it ends.
 - **⚙ Settings** has every option: mix, piano, bass and drum styles, swing, meter and grouping, count-in, trainers, random-chord qualities, writing a tune, and instrument transposition. Changes apply live and are saved between launches.
 - **Practice log** shows your history and key coverage.
 
@@ -84,6 +84,10 @@ cmake --build build
 
 Arch/Manjaro: `pacman -S qt6-base qt6-multimedia cmake ninja`.
 Debian/Ubuntu: `apt install qt6-base-dev qt6-multimedia-dev cmake ninja-build`.
+
+### Releases
+
+Pushing a tag such as `v0.2.0` runs `.github/workflows/release.yml`. It builds a Linux AppImage, a macOS `.dmg` (universal, unsigned) and a Windows `.zip`, then publishes them as a GitHub release. Running the workflow by hand builds the files without releasing them. `packaging/` holds the Linux desktop entry and icon.
 
 ### Tests
 
@@ -110,6 +114,6 @@ src/beatwidget.*, rhythmwidget.*, keycoveragewidget.*   display widgets
 src/historydialog.*  practice log window
 src/mainwindow.*     UI
 src/designs/session.*  UI-agnostic session: engine, live state, logging, saved settings
-src/designs/routine.*  daily routine builder
+src/designs/routine.*  daily routine builder (5 min – 2 h)
 src/designs/leadsheet.cpp  the lead-sheet window (default)
 ```
