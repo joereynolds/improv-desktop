@@ -3,6 +3,7 @@
 #include "generator.h"
 #include "practicelog.h"
 #include "rhythm.h"
+#include "setlist.h"
 #include "songs.h"
 #include "progressions.h"
 #include "theory.h"
@@ -354,6 +355,30 @@ private slots:
         QVERIFY(parseGrouping("a+b", 5).isEmpty());
     }
 
+    // The setlist: add/remove, reorder, and it survives a save and load.
+    void setlist()
+    {
+        Setlist s;
+        QVERIFY(s.toggle("autumn-leaves"));
+        QVERIFY(s.toggle("giant-steps"));
+        QVERIFY(s.toggle("inner-urge"));
+        QVERIFY(!s.toggle("giant-steps")); // second time takes it out
+        QCOMPARE(s.songs, (QStringList{"autumn-leaves", "inner-urge"}));
+        s.move(1, 0);
+        QCOMPARE(s.songs, (QStringList{"inner-urge", "autumn-leaves"}));
+        s.move(0, 99); // clamped
+        QCOMPARE(s.songs, (QStringList{"autumn-leaves", "inner-urge"}));
+        s.choruses = 3;
+
+        QTemporaryDir dir;
+        const QString path = dir.filePath("sub/setlist.json");
+        QVERIFY(saveSetlist(s, path));
+        const Setlist back = loadSetlist(path);
+        QCOMPARE(back.songs, s.songs);
+        QCOMPARE(back.choruses, 3);
+        QVERIFY(loadSetlist(dir.filePath("missing.json")).songs.isEmpty());
+    }
+
     // Every file in songs/ must load: a typo in a contributed song fails the build's tests.
     void builtInSongsLoad()
     {
@@ -383,7 +408,7 @@ private slots:
         for (int i = 1; i < songLibrary().size(); ++i)
             QVERIFY2(QString::localeAwareCompare(sortKey(songLibrary()[i - 1].title), sortKey(songLibrary()[i].title)) <= 0,
                      qPrintable(songLibrary()[i].title));
-        QVERIFY(songLibrary().size() >= 66);
+        QVERIFY(songLibrary().size() >= 67);
     }
 
     void songFormat()

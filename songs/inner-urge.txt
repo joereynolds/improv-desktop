@@ -1,0 +1,11 @@
+title: Inner Urge
+composer: Joe Henderson
+key: G
+tempo: 250
+feel: Swing
+
+# 16 + 8. Lydian (maj7#11) chords a whole step apart, then one chord per bar,
+# ending on G. The second half is often written as slash chords (E/D, C/Bb …).
+A: F#m7b5 | % | % | % | Fmaj7#11 | % | % | % |
+   Ebmaj7#11 | % | % | % | Dbmaj7#11 | % | % | % |
+B: Emaj7 | Cmaj7 | Dmaj7 | Bbmaj7 | Cmaj7 | Abmaj7 | Bbmaj7 | Gmaj7 |

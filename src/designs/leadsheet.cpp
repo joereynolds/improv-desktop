@@ -16,6 +16,7 @@
 #include <QPainterPath>
 #include <QPushButton>
 #include <QScrollArea>
+#include <QScrollBar>
 #include <QSpinBox>
 #include <QStyleFactory>
 #include <QStyleHints>
@@ -43,6 +44,7 @@
 #include "common.h"
 #include "historydialog.h"
 #include "routine.h"
+#include "setlist.h"
 #include "songs.h"
 
 namespace designs {
@@ -1058,10 +1060,13 @@ struct TuneEntry {
     QPoint data;
 };
 
-const char* const kTuneCategories[] = {"Songs", "Progressions", "Exercises"};
+const char* const kTuneCategories[] = {"Songs", "Setlist", "Progressions", "Exercises"};
+constexpr int kCatSongs = 0, kCatSetlist = 1, kCatProgressions = 2, kCatExercises = 3, kCatCount = 4;
 constexpr int kRoleHeading = Qt::UserRole + 1;
 constexpr int kRoleDetail = Qt::UserRole + 2;
 constexpr int kRoleData = Qt::UserRole + 3;
+constexpr int kRoleMark = Qt::UserRole + 4; // "＋", "✓" or "×" at the right edge: setlist add \/ in \/ remove
+constexpr int kMarkWidth = 34;
 
 // Rows: title on the left, a pencilled detail (composer, key, Roman numerals…) on the right.
 class TuneDelegate : public QStyledItemDelegate {
@@ -1076,7 +1081,8 @@ public:
     void paint(QPainter* p, const QStyleOptionViewItem& opt, const QModelIndex& i) const override
     {
         p->save();
-        const QRect r = opt.rect.adjusted(14, 0, -14, 0);
+        const QString mark = i.data(kRoleMark).toString();
+        const QRect r = opt.rect.adjusted(14, 0, mark.isEmpty() ? -14 : -14 - kMarkWidth, 0);
         if (i.data(kRoleHeading).toBool()) {
             QFont f = serif(12, true);
             f.setCapitalization(QFont::AllUppercase);
@@ -1105,6 +1111,13 @@ public:
         p->setPen(selected ? kSelDetail : kPencil);
         const QRect dr(r.left() + titleW + 16, r.top(), r.width() - titleW - 16, r.height());
         p->drawText(dr, Qt::AlignRight | Qt::AlignVCenter, p->fontMetrics().elidedText(detail, Qt::ElideRight, dr.width()));
+        if (!mark.isEmpty()) {
+            const QRect mr(opt.rect.right() - kMarkWidth - 6, opt.rect.top(), kMarkWidth, opt.rect.height());
+            QFont mf = serif(18, true);
+            p->setFont(mf);
+            p->setPen(mark == "✓" ? (selected ? kPaper : kRed) : (selected ? kSelDetail : kPencil));
+            p->drawText(mr, Qt::AlignCenter, mark);
+        }
         p->restore();
     }
 };
@@ -1133,6 +1146,9 @@ class TunePicker : public QFrame {
 public:
     std::function<void(QPoint)> picked;
     std::function<void()> openFolder, reload, writeOwn;
+    std::function<void()> practiseSetlist;
+    std::function<void()> setlistChanged; // after the picker edits *setlist (save it)
+    Setlist* setlist = nullptr;
 
     explicit TunePicker(QWidget* parent) : QFrame(parent, Qt::Popup)
     {
@@ -1163,9 +1179,10 @@ public:
         tabs->setSpacing(4);
         group_ = new QButtonGroup(this);
         group_->setExclusive(false); // while searching no tab is selected
-        for (int c = 0; c < 3; ++c) {
+        for (int c = 0; c < kCatCount; ++c) {
             auto* b = new QPushButton;
             b->setProperty("tab", "1");
+            b->setObjectName(QString("tab-") + kTuneCategories[c]);
             b->setCheckable(true);
             b->setFocusPolicy(Qt::NoFocus);
             b->setCursor(Qt::PointingHandCursor);
@@ -1187,7 +1204,9 @@ public:
         list_->setMouseTracking(true);
         list_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         list_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
-        connect(list_, &QListWidget::itemClicked, this, [this](QListWidgetItem* it) { choose(it); });
+        list_->viewport()->installEventFilter(this); // clicks: the mark toggles the setlist, the rest picks
+        list_->setDragDropMode(QAbstractItemView::NoDragDrop);
+        connect(list_->model(), &QAbstractItemModel::rowsMoved, this, [this] { readSetlistOrder(); });
         v->addWidget(list_, 1);
 
         footer_ = new QHBoxLayout;
@@ -1204,10 +1223,43 @@ public:
             footer_->addWidget(b);
             return b;
         };
-        link("✎ Write my own tune", &writeOwn);
+        writeLink_ = link("✎ Write my own tune", &writeOwn);
         footer_->addStretch(1);
         folderLink_ = link("Open my songs folder…", &openFolder);
         reloadLink_ = link("Reload songs", &reload);
+
+        // Setlist tab: how many choruses of each song, and play it through.
+        chorusLabel_ = new QLabel("Play each song");
+        chorusLabel_->setStyleSheet("color: #6a6253; font-style: italic;");
+        footer_->insertWidget(0, chorusLabel_);
+        choruses_ = new QSpinBox;
+        choruses_->setObjectName("setlistChoruses");
+        choruses_->setRange(1, 16);
+        choruses_->setSuffix(" ×");
+        choruses_->setFocusPolicy(Qt::ClickFocus);
+        connect(choruses_, &QSpinBox::valueChanged, this, [this](int v) {
+            if (setlist && setlist->choruses != v) {
+                setlist->choruses = v;
+                if (setlistChanged)
+                    setlistChanged();
+            }
+        });
+        footer_->insertWidget(1, choruses_);
+        clearLink_ = new QPushButton("Clear");
+        clearLink_->setProperty("link", "1");
+        clearLink_->setFocusPolicy(Qt::NoFocus);
+        connect(clearLink_, &QPushButton::clicked, this, [this] {
+            if (!setlist || setlist->songs.isEmpty())
+                return;
+            setlist->songs.clear();
+            if (setlistChanged)
+                setlistChanged();
+            fill();
+        });
+        footer_->addWidget(clearLink_);
+        practiseLink_ = link("▶ Practise setlist", &practiseSetlist);
+        practiseLink_->setObjectName("practiseSetlist");
+        practiseLink_->setStyleSheet("font-weight: bold;");
         v->addLayout(footer_);
         resize(560, 520);
     }
@@ -1215,11 +1267,6 @@ public:
     void setEntries(QVector<TuneEntry> entries)
     {
         entries_ = std::move(entries);
-        int counts[3] = {0, 0, 0};
-        for (const auto& e : entries_)
-            ++counts[e.category];
-        for (int c = 0; c < 3; ++c)
-            group_->button(c)->setText(QString("%1  %2").arg(kTuneCategories[c]).arg(counts[c]));
     }
 
     // Opens under `anchor` on the tab holding `current`, with it selected.
@@ -1248,16 +1295,37 @@ protected:
         if (o == search_ && e->type() == QEvent::KeyPress) {
             auto* k = static_cast<QKeyEvent*>(e);
             switch (k->key()) {
-            case Qt::Key_Down: step(1); return true;
-            case Qt::Key_Up: step(-1); return true;
+            case Qt::Key_Down:
+            case Qt::Key_Up: {
+                const int dir = k->key() == Qt::Key_Down ? 1 : -1;
+                // Ctrl+arrows reorder the setlist.
+                if ((k->modifiers() & Qt::ControlModifier) && category_ == kCatSetlist && search_->text().isEmpty()) {
+                    moveInSetlist(list_->currentRow(), list_->currentRow() + dir);
+                    return true;
+                }
+                step(dir);
+                return true;
+            }
             case Qt::Key_PageDown: step(8); return true;
             case Qt::Key_PageUp: step(-8); return true;
             case Qt::Key_Return:
-            case Qt::Key_Enter: choose(list_->currentItem()); return true;
+            case Qt::Key_Enter:
+                // Ctrl+Enter adds the selected song to the setlist (or takes it out).
+                if (k->modifiers() & Qt::ControlModifier)
+                    toggleMark(list_->currentItem());
+                else
+                    choose(list_->currentItem());
+                return true;
+            case Qt::Key_Delete:
+                if (category_ == kCatSetlist && search_->text().isEmpty()) {
+                    toggleMark(list_->currentItem());
+                    return true;
+                }
+                break;
             case Qt::Key_Tab:
             case Qt::Key_Backtab: {
                 // Tab moves between categories.
-                category_ = (category_ + (k->key() == Qt::Key_Tab ? 1 : 2)) % 3;
+                category_ = (category_ + (k->key() == Qt::Key_Tab ? 1 : kCatCount - 1)) % kCatCount;
                 search_->clear();
                 fill();
                 return true;
@@ -1265,26 +1333,115 @@ protected:
             default: break;
             }
         }
+        if (list_ && o == list_->viewport() && e->type() == QEvent::MouseButtonRelease) {
+            auto* m = static_cast<QMouseEvent*>(e);
+            if (m->button() == Qt::LeftButton) {
+                QListWidgetItem* it = list_->itemAt(m->position().toPoint());
+                if (it && !it->data(kRoleMark).toString().isEmpty()
+                    && m->position().x() > list_->viewport()->width() - kMarkWidth - 12)
+                    toggleMark(it);
+                else
+                    choose(it);
+                return true;
+            }
+        }
         return QFrame::eventFilter(o, e);
     }
 
 private:
+    static QString songId(QPoint d) { return d.x() == SongTune ? songLibrary().value(d.y()).id : QString(); }
+
+    // ＋ adds to the setlist, ✓ and × take it out.
+    void toggleMark(QListWidgetItem* it)
+    {
+        if (!it || !setlist)
+            return;
+        const QString id = songId(it->data(kRoleData).toPoint());
+        if (id.isEmpty())
+            return;
+        const int row = list_->currentRow();
+        const int scroll = list_->verticalScrollBar()->value();
+        setlist->toggle(id);
+        if (setlistChanged)
+            setlistChanged();
+        fill();
+        list_->verticalScrollBar()->setValue(scroll);
+        if (row >= 0)
+            list_->setCurrentRow(std::min(row, list_->count() - 1));
+    }
+
+    void moveInSetlist(int from, int to)
+    {
+        if (!setlist || to < 0 || to >= setlist->songs.size())
+            return;
+        setlist->move(from, to);
+        if (setlistChanged)
+            setlistChanged();
+        fill();
+        list_->setCurrentRow(to);
+    }
+
+    // After a drag on the Setlist tab: the list's order is the new setlist order.
+    void readSetlistOrder()
+    {
+        if (!setlist || category_ != kCatSetlist || filling_)
+            return;
+        QStringList order;
+        for (int i = 0; i < list_->count(); ++i)
+            if (const QString id = songId(list_->item(i)->data(kRoleData).toPoint()); !id.isEmpty())
+                order << id;
+        if (order.size() == setlist->songs.size() && order != setlist->songs) {
+            setlist->songs = order;
+            if (setlistChanged)
+                setlistChanged();
+        }
+    }
+
     void fill()
     {
         const QString q = search_->text().trimmed();
         const bool searching = !q.isEmpty();
-        for (int c = 0; c < 3; ++c)
+        filling_ = true;
+        const bool onSetlist = !searching && category_ == kCatSetlist;
+        for (int c = 0; c < kCatCount; ++c) {
             group_->button(c)->setChecked(!searching && c == category_);
-        folderLink_->setVisible(searching || category_ == 0);
-        reloadLink_->setVisible(searching || category_ == 0);
+            int n = 0;
+            for (const auto& e : entries_)
+                n += e.category == c;
+            if (c == kCatSetlist)
+                n = setlist ? int(setlist->songs.size()) : 0;
+            group_->button(c)->setText(QString("%1  %2").arg(kTuneCategories[c]).arg(n));
+        }
+        folderLink_->setVisible(searching || category_ == kCatSongs);
+        reloadLink_->setVisible(searching || category_ == kCatSongs);
+        writeLink_->setVisible(!onSetlist);
+        for (QWidget* w : {static_cast<QWidget*>(chorusLabel_), static_cast<QWidget*>(choruses_), static_cast<QWidget*>(clearLink_),
+                           static_cast<QWidget*>(practiseLink_)})
+            w->setVisible(onSetlist);
+        if (setlist) {
+            const QSignalBlocker b(choruses_);
+            choruses_->setValue(setlist->choruses);
+        }
+        // Drag to reorder, on the Setlist tab only.
+        list_->setDragDropMode(onSetlist ? QAbstractItemView::InternalMove : QAbstractItemView::NoDragDrop);
+
+        // The Setlist tab lists the setlist's songs, in order.
+        QVector<TuneEntry> shown = entries_;
+        if (setlist)
+            for (const QString& id : setlist->songs)
+                for (const auto& e : entries_)
+                    if (e.category == kCatSongs && songId(e.data) == id)
+                        shown.push_back({e.title, e.detail, kCatSetlist, e.data});
 
         list_->clear();
         QListWidgetItem* select = nullptr;
-        for (int c = 0; c < 3; ++c) {
+        for (int c = 0; c < kCatCount; ++c) {
             if (!searching && c != category_)
                 continue;
+            if (searching && c == kCatSetlist)
+                continue; // songs already show, with their setlist mark
             bool headed = false;
-            for (const auto& e : entries_) {
+            for (const auto& e : shown) {
                 if (e.category != c)
                     continue;
                 if (searching && !e.title.contains(q, Qt::CaseInsensitive) && !e.detail.contains(q, Qt::CaseInsensitive))
@@ -1301,13 +1458,20 @@ private:
                 it->setData(kRoleData, e.data);
                 it->setData(Qt::UserRole, e.data == current_); // bold: what's loaded now
                 it->setToolTip(e.detail);
+                if (setlist && e.category == kCatSongs)
+                    it->setData(kRoleMark, setlist->contains(songId(e.data)) ? "✓" : "＋");
+                else if (e.category == kCatSetlist)
+                    it->setData(kRoleMark, "×");
+                if (onSetlist)
+                    it->setFlags(it->flags() | Qt::ItemIsDragEnabled);
                 list_->addItem(it);
                 if (e.data == current_ || (searching && !select))
                     select = it;
             }
         }
         if (list_->count() == 0) {
-            auto* none = new QListWidgetItem(QString("Nothing matches “%1”").arg(q));
+            auto* none = new QListWidgetItem(onSetlist ? QString("Empty. Add songs with ＋ on the Songs tab (or Ctrl+Enter).")
+                                                       : QString("Nothing matches “%1”").arg(q));
             none->setData(kRoleHeading, true);
             none->setFlags(Qt::NoItemFlags);
             list_->addItem(none);
@@ -1320,6 +1484,7 @@ private:
             list_->setCurrentItem(select);
             list_->scrollToItem(select, QAbstractItemView::PositionAtCenter);
         }
+        filling_ = false;
     }
 
     void step(int by)
@@ -1350,9 +1515,12 @@ private:
 
     QLineEdit* search_;
     QButtonGroup* group_;
-    QListWidget* list_;
+    QListWidget* list_ = nullptr;
     QHBoxLayout* footer_;
-    QPushButton *folderLink_, *reloadLink_;
+    QPushButton *folderLink_, *reloadLink_, *writeLink_, *clearLink_, *practiseLink_;
+    QLabel* chorusLabel_;
+    QSpinBox* choruses_;
+    bool filling_ = false;
     QVector<TuneEntry> entries_;
     int category_ = 0;
     QPoint current_;
@@ -1408,6 +1576,7 @@ public:
         buildToolbar();
 
         connect(s_, &Session::chordChanged, this, &LeadSheetWindow::refreshTitle);
+        connect(s_, &Session::chordChanged, this, &LeadSheetWindow::countChorus);
         connect(s_, &Session::tempoChanged, this, [this](double bpm) {
             const QSignalBlocker b(tempo_);
             tempo_->setValue(int(bpm));
@@ -1448,7 +1617,7 @@ protected:
     void closeEvent(QCloseEvent* e) override
     {
         s_->stop();
-        if (inRoutine())
+        if (inRoutine() || inSetlist())
             restoreAfterRoutine();
         QSettings st;
         st.beginGroup("leadsheet");
@@ -1503,6 +1672,10 @@ private:
             statusLabel_->setText("Click any bar to rewrite it, or type the whole tune in ⚙ Settings → Harmony.");
         };
         picker_->setEntries(tuneEntries());
+        setlist_ = loadSetlist();
+        picker_->setlist = &setlist_;
+        picker_->setlistChanged = [this] { saveSetlist(setlist_); };
+        picker_->practiseSetlist = [this] { startSetlist(); };
 
         quality_ = new QComboBox;
         for (const auto& q : theory::qualities())
@@ -1744,17 +1917,17 @@ private:
             d << theory::noteName(s.key) + (s.minor ? " minor" : "");
             if (s.beatsPerBar != 4 || s.beatUnit != 4)
                 d << QString("%1/%2").arg(s.beatsPerBar).arg(s.beatUnit);
-            out.push_back({s.title, d.join(" · "), 0, QPoint(SongTune, i)});
+            out.push_back({s.title, d.join(" · "), kCatSongs, QPoint(SongTune, i)});
         }
         const auto& t = progressionTemplates();
         for (int i = 0; i < t.size(); ++i)
-            out.push_back({t[i].name, t[i].romans, 1, QPoint(Progression, i)});
-        out.push_back({"My Tune", "your own changes: click bars on the page to write them", 1,
+            out.push_back({t[i].name, t[i].romans, kCatProgressions, QPoint(Progression, i)});
+        out.push_back({"My Tune", "your own changes: click bars on the page to write them", kCatProgressions,
                        QPoint(Progression, kCustomProgression)});
-        out.push_back({"Vamp on one chord", "one chord, as long as you like", 2, QPoint(OneChord, 0)});
-        out.push_back({"One chord round the keys", "a chord quality moving by 4ths, 5ths…", 2, QPoint(MovingChord, 0)});
-        out.push_back({"Random changes", "a new random chord every few bars", 2, QPoint(RandomChanges, 0)});
-        out.push_back({"Dealer's choice", "the app picks the tune, key, meter and tempo", 2, QPoint(Dealer, 0)});
+        out.push_back({"Vamp on one chord", "one chord, as long as you like", kCatExercises, QPoint(OneChord, 0)});
+        out.push_back({"One chord round the keys", "a chord quality moving by 4ths, 5ths…", kCatExercises, QPoint(MovingChord, 0)});
+        out.push_back({"Random changes", "a new random chord every few bars", kCatExercises, QPoint(RandomChanges, 0)});
+        out.push_back({"Dealer's choice", "the app picks the tune, key, meter and tempo", kCatExercises, QPoint(Dealer, 0)});
         return out;
     }
 
@@ -1892,6 +2065,7 @@ private:
         h->setContentsMargins(70, 12, 70, 12);
         auto* text = new QVBoxLayout;
         bannerTitle_ = new QLabel;
+        bannerTitle_->setObjectName("bannerTitle");
         bannerTitle_->setFont(serif(18, true));
         text->addWidget(bannerTitle_);
         bannerGoal_ = new QLabel;
@@ -1909,14 +2083,23 @@ private:
         connect(bannerPause_, &QPushButton::clicked, s_, &Session::toggle);
         h->addWidget(bannerPause_);
         bannerSkip_ = new QPushButton("Skip →");
+        bannerSkip_->setObjectName("bannerSkip");
         bannerSkip_->setFocusPolicy(Qt::NoFocus);
-        connect(bannerSkip_, &QPushButton::clicked, this, &LeadSheetWindow::nextExercise);
+        connect(bannerSkip_, &QPushButton::clicked, this, [this] {
+            if (inSetlist())
+                nextSetlistSong();
+            else
+                nextExercise();
+        });
         h->addWidget(bannerSkip_);
         bannerEnd_ = new QPushButton("End");
+        bannerEnd_->setObjectName("bannerEnd");
         bannerEnd_->setFocusPolicy(Qt::NoFocus);
         connect(bannerEnd_, &QPushButton::clicked, this, [this] {
             if (inRoutine())
                 finishRoutine();
+            else if (inSetlist())
+                finishSetlist();
             else
                 banner_->hide();
         });
@@ -1927,10 +2110,111 @@ private:
 
     bool inRoutine() const { return index_ >= 0 && index_ < plan_.size(); }
 
-    void openRoutine()
+    // ---- setlist: each song in turn, for N choruses, on the same page with the banner on top.
+
+    bool inSetlist() const { return setlistIndex_ >= 0 && setlistIndex_ < setlistRun_.size(); }
+
+    void startSetlist()
     {
         if (inRoutine()) {
-            statusLabel_->setText("A routine is already running.");
+            statusLabel_->setText("End the routine first.");
+            return;
+        }
+        setlistRun_.clear();
+        for (const QString& id : setlist_.songs)
+            if (findSong(id))
+                setlistRun_ << id;
+        if (setlistRun_.isEmpty()) {
+            statusLabel_->setText("The setlist is empty. Add songs with ＋ in the tune picker.");
+            return;
+        }
+        if (!inSetlist())
+            saved_ = {s_->practice, s_->timing, s_->mix, s_->trainer};
+        s_->stop();
+        setlistIndex_ = -1;
+        done_.clear();
+        routineClock_.start();
+        nextSetlistSong();
+    }
+
+    void nextSetlistSong()
+    {
+        if (setlistIndex_ >= 0 && chorus_ > 0)
+            done_ << findSong(setlistRun_[setlistIndex_])->title;
+        s_->stop();
+        if (++setlistIndex_ >= setlistRun_.size()) {
+            finishSetlist();
+            return;
+        }
+        const Song* song = findSong(setlistRun_[setlistIndex_]);
+        loadSong(song->id);
+        s_->practice.mode = Mode::FixedProgression; // songs as written: no moving key
+        chorus_ = 0;
+        lastSerial_ = -1;
+        bannerPause_->show();
+        bannerSkip_->show();
+        bannerEnd_->setText("End");
+        banner_->show();
+        refreshSetlistBanner();
+        changed();
+        s_->start();
+    }
+
+    void refreshSetlistBanner()
+    {
+        if (!inSetlist())
+            return;
+        const Song* song = findSong(setlistRun_[setlistIndex_]);
+        bannerTitle_->setText(QString("Setlist %1 of %2:  %3").arg(setlistIndex_ + 1).arg(setlistRun_.size()).arg(song->title));
+        const QString next = setlistIndex_ + 1 < setlistRun_.size()
+                                 ? QString("Next: %1.").arg(findSong(setlistRun_[setlistIndex_ + 1])->title)
+                                 : QString("Last song.");
+        bannerGoal_->setText(QString("%1 · %2").arg(song->composer.isEmpty() ? QString("Play it through") : song->composer, next));
+        bannerClock_->setText(QString("%1/%2").arg(std::max(1, chorus_)).arg(setlist_.choruses));
+    }
+
+    // A chorus starts each time the song comes back round to its first chord. After the last chorus
+    // the next song starts.
+    void countChorus()
+    {
+        if (!inSetlist() || !s_->hasChord() || s_->chordSerial() == lastSerial_)
+            return;
+        lastSerial_ = s_->chordSerial();
+        if (s_->current().step != 0)
+            return;
+        if (++chorus_ > setlist_.choruses) {
+            // Defer: we're inside the session's signal.
+            QTimer::singleShot(0, this, [this] {
+                if (inSetlist())
+                    nextSetlistSong();
+            });
+            return;
+        }
+        refreshSetlistBanner();
+    }
+
+    void finishSetlist()
+    {
+        if (inSetlist() && chorus_ > 0 && s_->isPlaying())
+            done_ << findSong(setlistRun_[setlistIndex_])->title;
+        s_->stop();
+        setlistIndex_ = -1;
+        restoreAfterRoutine();
+        const int secs = int(routineClock_.elapsed() / 1000);
+        bannerTitle_->setText(done_.isEmpty() ? "Setlist ended." : "Setlist done. Nice gig.");
+        bannerGoal_->setText(done_.isEmpty() ? QString("Nothing played this time.")
+                                             : QString("%1 · %2").arg(formatDuration(secs), done_.join(" · ")));
+        bannerClock_->setText("✓");
+        bannerPause_->hide();
+        bannerSkip_->hide();
+        bannerEnd_->setText("Close");
+        changed();
+    }
+
+    void openRoutine()
+    {
+        if (inRoutine() || inSetlist()) {
+            statusLabel_->setText(inRoutine() ? "A routine is already running." : "End the setlist first.");
             return;
         }
         RoutineDialog dlg(s_, this);
@@ -2047,6 +2331,9 @@ private:
     QLabel *bannerTitle_, *bannerGoal_, *bannerClock_;
     QPushButton *bannerPause_, *bannerSkip_, *bannerEnd_;
     QVector<Exercise> plan_;
+    Setlist setlist_;
+    QStringList setlistRun_;
+    int setlistIndex_ = -1, chorus_ = 0, lastSerial_ = -1;
     QStringList done_;
     int index_ = -1;
     qint64 remainingMs_ = 0;

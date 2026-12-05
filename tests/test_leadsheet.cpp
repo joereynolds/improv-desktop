@@ -20,6 +20,7 @@
 #include "designs/routine.h"
 #include "designs/session.h"
 #include "generator.h"
+#include "setlist.h"
 
 class TestLeadSheet : public QObject {
     Q_OBJECT
@@ -137,6 +138,78 @@ private slots:
                 }
             }
         }
+    }
+
+    // Setlist: add songs from the picker, reorder them, then practise it: each song in turn for N choruses.
+    void setlist()
+    {
+        QSettings().clear();
+        QFile::remove(setlistPath());
+        QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+        w->resize(1300, 900);
+        w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        auto* s = w->findChild<Session*>();
+        auto* picker = w->findChild<QFrame*>("tunePicker");
+        auto* box = picker->findChild<QLineEdit*>("tuneSearch");
+        auto* list = picker->findChild<QListWidget*>("tuneList");
+
+        // Ctrl+Enter adds the selected song; search for each.
+        QTest::keyClick(w.get(), Qt::Key_Slash);
+        QTRY_VERIFY(picker->isVisible());
+        for (const char* title : {"inner urge", "blue bossa"}) {
+            box->clear();
+            QTest::keyClicks(box, title);
+            QTest::keyClick(box, Qt::Key_Return, Qt::ControlModifier);
+        }
+        QVERIFY(picker->isVisible()); // adding doesn't close it
+        QCOMPARE(loadSetlist().songs, (QStringList{"inner-urge", "blue-bossa"}));
+
+        // A click on the mark adds one too.
+        box->clear();
+        QTest::keyClicks(box, "autumn leaves");
+        QListWidgetItem* row = list->currentItem();
+        QCOMPARE(row->text(), QString("Autumn Leaves"));
+        const QRect r = list->visualItemRect(row);
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, QPoint(list->viewport()->width() - 20, r.center().y()));
+        QCOMPARE(loadSetlist().songs.size(), 3);
+        QCOMPARE(list->currentItem()->data(Qt::UserRole + 4).toString(), QString("✓"));
+
+        // The Setlist tab lists them in order; Ctrl+Up moves Blue Bossa to the top.
+        box->clear();
+        picker->findChild<QPushButton*>("tab-Setlist")->click();
+        QCOMPARE(list->count(), 3);
+        QCOMPARE(list->item(0)->text(), QString("Inner Urge"));
+        list->setCurrentRow(1);
+        QTest::keyClick(box, Qt::Key_Up, Qt::ControlModifier);
+        QCOMPARE(loadSetlist().songs, (QStringList{"blue-bossa", "inner-urge", "autumn-leaves"}));
+        auto* choruses = picker->findChild<QSpinBox*>("setlistChoruses");
+        QVERIFY(choruses->isVisible());
+        choruses->setValue(1);
+        shot(picker, "setlist-tab");
+
+        // Practise: Blue Bossa first, then on to Inner Urge after one chorus.
+        const int bpmBefore = s->timing.bpm;
+        picker->findChild<QPushButton*>("practiseSetlist")->click();
+        QVERIFY(!picker->isVisible());
+        QTRY_VERIFY(s->isPlaying());
+        QCOMPARE(s->practice.song, QString("blue-bossa"));
+        auto* banner = w->findChild<QLabel*>("bannerTitle");
+        QVERIFY(banner->text().contains("Setlist 1 of 3"));
+        s->timing.bpm = 400; // hurry it along
+        s->apply();
+        QTest::qWait(300);
+        shot(w.get(), "setlist-playing");
+        QTRY_COMPARE_WITH_TIMEOUT(s->practice.song, QString("inner-urge"), 30000);
+        QVERIFY(banner->text().contains("Setlist 2 of 3"));
+
+        // Skip, then End: your own settings come back.
+        w->findChild<QPushButton*>("bannerSkip")->click();
+        QCOMPARE(s->practice.song, QString("autumn-leaves"));
+        w->findChild<QPushButton*>("bannerEnd")->click();
+        QVERIFY(!s->isPlaying());
+        QCOMPARE(s->timing.bpm, bpmBefore);
+        QVERIFY(banner->text().startsWith("Setlist"));
     }
 
     // Random changes: what's coming is pencilled in ahead, and the page scrolls to follow the music.
@@ -287,7 +360,8 @@ private slots:
         QTest::qWait(100);
         shot(picker, "tune-picker-progressions");
 
-        // Tab to the songs.
+        // Back-tab past the setlist to the songs.
+        QTest::keyClick(box, Qt::Key_Backtab);
         QTest::keyClick(box, Qt::Key_Backtab);
         QCOMPARE(list->item(0)->text(), QString("All Blues"));
         shot(picker, "tune-picker-songs");

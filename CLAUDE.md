@@ -68,6 +68,7 @@ Harmony changes take effect at the next chord. Tempo and mix changes take effect
 
 - **Tune picker:** the Tune button (or `/`, Ctrl+K) opens a searchable list with tabs for Songs, Progressions and Exercises. Type to search titles, composers and changes; arrows and Enter pick; Tab switches tabs.
 - **Songs:** standards such as Autumn Leaves, Giant Steps, All the Things You Are and Take Five. Each song is a text file in `songs/` (format in `songs/README.md`), built into the app, and plays in any key. Your own song files go in the folder opened by **Open my songs folder…**.
+- **Setlist:** the songs you're working on. Click ＋ next to a song in the tune picker (or press Ctrl+Enter) to add it; ✓ marks songs already in. The **Setlist** tab lists them in order: drag or Ctrl+↑/↓ to reorder, × or Delete to remove. **▶ Practise setlist** plays each song in its own key and tempo for the number of choruses you choose, then moves to the next, with a banner showing the song, the chorus and what's next (Skip and End work like the routine). Saved as `setlist.json` in the app data folder.
 - **Today’s routine** builds a plan from your practice log, starting with your least-practised key. Choose its length, from 5 minutes to 2 hours (remembered between launches). Longer routines get more exercises: about one per 6 minutes, up to 12. It runs on the page with a countdown card, and your own settings come back when it ends.
 - **⚙ Settings** has every option: mix, piano, bass and drum styles, swing, meter and grouping, count-in, trainers, random-chord qualities, writing a tune, and instrument transposition. Changes apply live and are saved between launches.
 - **Dark theme:** the ☾ / ☀ button at the right of the top toolbar switches the whole app instantly. **Settings → Display** also offers "Match system", which follows your desktop. Your choice is remembered.
@@ -101,7 +102,7 @@ ctest --test-dir build --output-on-failure
 - `test_core`: chord parsing and spelling, progression parsing, generators and dealer, and that every file in `songs/` loads.
 - `test_synth`: renders audio headless and checks beat and chord timing, odd meters, the gap and tempo trainers, and meter changes, then runs every mode and style combination looking for clipping or NaNs.
 - `test_ui`: drives the real window offscreen through every mode. Set `IMPROV_SCREENSHOT_DIR` to save screenshots.
-- `test_leadsheet`: plays the lead sheet, picks tunes through the tune picker, loads songs, writes a chart from random chords, runs and skips through a routine, switches to the dark theme and screenshots every screen, opens Settings, and checks settings persist.
+- `test_leadsheet`: plays the lead sheet, picks tunes through the tune picker, builds and reorders a setlist and plays through it, loads songs, writes a chart from random chords, runs and skips through a routine, switches to the dark theme and screenshots every screen, opens Settings, and checks settings persist.
 
 ## Layout
 
@@ -112,6 +113,7 @@ src/generator.*      chord stream for each mode, meter groupings, dealer's choic
 src/rhythm.*         rhythm prompt generator
 src/practicelog.*    practice history (JSON in the app data folder) and weekly summary
 src/songs.*          song files: parser and library (built-in songs/ + the user's folder)
+src/setlist.*      the setlist: songs in order and choruses per song (JSON in the app data folder)
 src/synth.*          real-time sequencer + FM electric piano / bass / click synth (QIODevice)
 src/audioengine.*    audio thread, QAudioSink, latency-compensated UI events
 src/beatwidget.*, rhythmwidget.*, keycoveragewidget.*   display widgets
