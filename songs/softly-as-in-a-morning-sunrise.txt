@@ -1,0 +1,10 @@
+title: Softly, as in a Morning Sunrise
+composer: Sigmund Romberg
+key: Cm
+tempo: 180
+feel: Swing
+
+A: Cm7 | Dm7b5 G7 | Cm7 | Dm7b5 G7 | Cm7 | Dm7b5 G7 | Cm7 | Dm7b5 G7 |
+A: Cm7 | Dm7b5 G7 | Cm7 | Dm7b5 G7 | Cm7 | Dm7b5 G7 | Cm7 | Gm7b5 C7 |
+B: Fm7 | Bb7 | Ebmaj7 | Abmaj7 | Dm7b5 | G7 | Cm7 | Dm7b5 G7 |
+A: Cm7 | Dm7b5 G7 | Cm7 | Dm7b5 G7 | Cm7 | Dm7b5 G7 | Cm7 | Dm7b5 G7 |

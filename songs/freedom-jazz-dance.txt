@@ -1,0 +1,7 @@
+title: Freedom Jazz Dance
+composer: Eddie Harris
+key: Bb
+tempo: 120
+feel: Funk
+
+Bb7 | % | % | % | % | % | % | % |

@@ -1,0 +1,12 @@
+title: Milestones
+composer: Miles Davis
+key: Gm
+tempo: 220
+feel: Swing
+
+# G Dorian, then A Aeolian.
+A: Gm7 | % | % | % | % | % | % | % |
+A: Gm7 | % | % | % | % | % | % | % |
+B: Am7 | % | % | % | % | % | % | % |
+B: Am7 | % | % | % | % | % | % | % |
+A: Gm7 | % | % | % | % | % | % | % |

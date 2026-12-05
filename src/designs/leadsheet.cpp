@@ -18,6 +18,8 @@
 #include <QScrollArea>
 #include <QSpinBox>
 #include <QStyleFactory>
+#include <QStyleHints>
+#include <QGuiApplication>
 #include <QTimer>
 #include <QToolBar>
 #include <QButtonGroup>
@@ -46,11 +48,79 @@
 namespace designs {
 namespace {
 
-const QColor kPaper(0xf6, 0xf0, 0xe1);
-const QColor kInk(0x1d, 0x1a, 0x16);
-const QColor kPencil(0x8a, 0x84, 0x78);
-const QColor kHighlight(0xff, 0xe0, 0x66);
-const QColor kRed(0xb8, 0x32, 0x28);
+// ------------------------------------------------------------------ theme
+
+// Colours for painting. The light theme is a cream fake-book page; the dark theme is the same page by
+// lamplight. applyTheme() rewrites these, so always read them at paint time.
+QColor kPaper, kInk, kPencil, kHighlight, kRed;
+QColor kHover;         // list row under the mouse
+QColor kSelDetail;     // secondary text on a selected (ink) row
+QColor kCurrentPencil; // pencilled text inside the highlighted bar
+QColor kGrain;         // faint paper lines
+int kHighlightAlpha = 110;
+bool gDark = false;
+
+enum ThemeMode { LightTheme = 0, DarkTheme, SystemTheme };
+int gThemeMode = LightTheme;
+
+// Every light colour in the style sheets, and its dark counterpart.
+const std::pair<const char*, const char*> kDarkCss[] = {
+    {"#f6f0e1", "#1f1d1a"}, // paper
+    {"#1d1a16", "#ece4d2"}, // ink
+    {"#8a8478", "#8c8476"}, // pencil
+    {"#b83228", "#e06a5c"}, // red
+    {"#e9e1cd", "#171614"}, // window
+    {"#fbf7ec", "#252320"}, // panes
+    {"#fffdf6", "#2b2925"}, // fields
+    {"#efe7d3", "#2a2824"}, // toolbar, tabs
+    {"#f1ead8", "#2c2a25"}, // buttons
+    {"#cfc4a8", "#4b463d"}, // borders
+    {"#b9b09c", "#655e52"}, // strong borders
+    {"#d8ceb4", "#3e3a33"}, // rules
+    {"#e2d6b8", "#3a3630"}, // hover
+    {"#6a6253", "#a8a08f"}, // muted text
+    {"#fffdf4", "#292622"}, // routine banner
+    {"#f3e6d0", "#3b322a"}, // banner hover
+};
+
+void setColors(bool dark)
+{
+    gDark = dark;
+    kPaper = dark ? QColor(0x1f, 0x1d, 0x1a) : QColor(0xf6, 0xf0, 0xe1);
+    kInk = dark ? QColor(0xec, 0xe4, 0xd2) : QColor(0x1d, 0x1a, 0x16);
+    kPencil = dark ? QColor(0x8c, 0x84, 0x76) : QColor(0x8a, 0x84, 0x78);
+    kHighlight = dark ? QColor(0xd4, 0xa7, 0x2c) : QColor(0xff, 0xe0, 0x66);
+    kHighlightAlpha = dark ? 72 : 110;
+    kRed = dark ? QColor(0xe0, 0x6a, 0x5c) : QColor(0xb8, 0x32, 0x28);
+    kHover = dark ? QColor(0x2a, 0x28, 0x24) : QColor(0xef, 0xe7, 0xd3);
+    kSelDetail = dark ? QColor(0x5a, 0x54, 0x48) : QColor(0xd8, 0xce, 0xb4);
+    kCurrentPencil = dark ? QColor(0xd6, 0xcd, 0xb9) : QColor(0x4a, 0x42, 0x34);
+    kGrain = dark ? QColor(255, 255, 255, 5) : QColor(0, 0, 0, 8);
+}
+
+// A style sheet written with light colours, in the current theme.
+QString themed(QString css)
+{
+    if (!gDark)
+        return css;
+    for (const auto& [light, dark] : kDarkCss)
+        css.replace(QLatin1String(light), QLatin1String(dark), Qt::CaseInsensitive);
+    css.replace(":/ui/arrow", ":/ui/dark-arrow");
+    return css;
+}
+
+// Styles a widget and remembers the light style sheet, so a theme change can restyle it.
+void styleWidget(QWidget* w, const QString& lightCss)
+{
+    w->setProperty("lightCss", lightCss);
+    w->setStyleSheet(themed(lightCss));
+}
+
+bool systemIsDark()
+{
+    return QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark;
+}
+
 
 QFont serif(int px, bool bold = false, bool italic = false)
 {
@@ -93,14 +163,20 @@ public:
             }
             rebuild();
         });
-        connect(s_, &Session::beat, this, [this] { update(); });
+        connect(s_, &Session::beat, this, [this] {
+            update();
+            follow();
+        });
         connect(s_, &Session::started, this, [this] {
             journal_.clear();
             journalStartBar_.clear();
+            followedRow_ = -1;
         });
     }
 
     std::function<void(int bar)> onEditBar;
+    // Called when the current bar moves to a new line, so the window can scroll it into view.
+    std::function<void(QRectF)> onFollow;
     bool showGuides = true;
     QString title, subtitle;
 
@@ -115,6 +191,15 @@ public:
         const int lines = std::max(4, int((bars_.size() + 3) / 4));
         setMinimumHeight(int(kTop + lines * kLine + 80));
         update();
+    }
+
+    void follow()
+    {
+        const int cur = currentBar();
+        if (cur < 0 || cur / 4 == followedRow_ || !onFollow)
+            return;
+        followedRow_ = cur / 4;
+        onFollow(barRect(cur));
     }
 
     int currentBar() const
@@ -160,7 +245,7 @@ protected:
         p.setRenderHint(QPainter::Antialiasing);
         p.fillRect(rect(), kPaper);
         // Faint paper grain lines.
-        p.setPen(QColor(0, 0, 0, 8));
+        p.setPen(kGrain);
         for (int y = 0; y < height(); y += 3)
             p.drawLine(0, y, width(), y);
 
@@ -218,7 +303,7 @@ protected:
             path.lineTo(cell.left() + 2, cell.bottom() - 2);
             path.closeSubpath();
             QColor h = kHighlight;
-            h.setAlpha(110);
+            h.setAlpha(kHighlightAlpha);
             p.fillPath(path, h);
         }
 
@@ -249,10 +334,11 @@ protected:
             if (name == "%") {
                 // Simile mark: a slash between two dots.
                 const QPointF c = cell.center() - QPointF(0, 6);
-                p.setPen(QPen(kInk, 4, Qt::SolidLine, Qt::RoundCap));
+                const QColor mark = b.pencil ? kPencil : kInk;
+                p.setPen(QPen(mark, 4, Qt::SolidLine, Qt::RoundCap));
                 p.drawLine(c + QPointF(-9, 11), c + QPointF(9, -11));
                 p.setPen(Qt::NoPen);
-                p.setBrush(kInk);
+                p.setBrush(mark);
                 p.drawEllipse(c + QPointF(-9, -7), 3, 3);
                 p.drawEllipse(c + QPointF(9, 7), 3, 3);
                 continue;
@@ -261,11 +347,9 @@ protected:
             f.setItalic(b.pencil);
             p.setFont(f);
             p.drawText(slot.adjusted(0, 0, 0, -18), Qt::AlignLeft | Qt::AlignVCenter, name);
-            if (b.pencil)
-                continue;
             // Roman numeral above, guide tone below, in pencil.
             // Darker inside the highlighted bar so the small text stays readable on yellow.
-            p.setPen(i == cur ? QColor(0x4a, 0x42, 0x34) : kPencil);
+            p.setPen(i == cur ? kCurrentPencil : kPencil);
             if (c < b.romans.size() && !b.romans[c].isEmpty()) {
                 p.setFont(serif(13, false, true));
                 p.drawText(QRectF(slot.left(), r.top() + 8, slot.width(), 18), Qt::AlignLeft, b.romans[c]);
@@ -365,24 +449,27 @@ private:
         Q_UNUSED(barsLong);
     }
 
+    // A chord written onto the page: its bars, with guide tones. Upcoming chords go in pencil.
+    void writeChord(const ChordEvent& e, bool pencil)
+    {
+        const int barsLong = std::max(1, (e.beats + s_->beatsPerBar() - 1) / s_->beatsPerBar());
+        QStringList gs;
+        for (const auto& t : s_->tones(e.chord))
+            if (t.guide)
+                gs << t.name;
+        bars_.push_back({{s_->name(e.chord)}, {theory::chordName(e.chord)}, {}, {gs.join(" ")}, {}, pencil});
+        for (int k = 1; k < barsLong; ++k)
+            bars_.push_back({{"%"}, {}, {}, {}, {}, pencil});
+    }
+
     void buildJournal()
     {
-        for (const ChordEvent& e : journal_) {
-            const int barsLong = std::max(1, (e.beats + s_->beatsPerBar() - 1) / s_->beatsPerBar());
-            const QString g = s_->tones(e.chord).size() > 1 ? [&] {
-                QStringList gs;
-                for (const auto& t : s_->tones(e.chord))
-                    if (t.guide)
-                        gs << t.name;
-                return gs.join(" ");
-            }()
-                                                            : QString();
-            bars_.push_back({{s_->name(e.chord)}, {theory::chordName(e.chord)}, {}, {g}, {}, false});
-            for (int k = 1; k < barsLong; ++k)
-                bars_.push_back({{"%"}, {}, {}, {}, {}, false});
-        }
-        if (s_->isPlaying() && s_->nextRevealed() && !s_->upcoming().isEmpty())
-            bars_.push_back({{s_->name(s_->upcoming().first().chord)}, {}, {}, {}, {}, true});
+        for (const ChordEvent& e : journal_)
+            writeChord(e, false);
+        // What's coming, pencilled in ahead so you can prepare (Settings → Harmony sets how many).
+        if (s_->isPlaying())
+            for (int i = 0; i < s_->visibleUpcoming(); ++i)
+                writeChord(s_->upcoming()[i], true);
         // Blank staff to write into.
         while (bars_.size() % 4 != 0 || bars_.size() < 8)
             bars_.push_back({{}, {}, {}, {}, {}, false});
@@ -392,6 +479,7 @@ private:
     QVector<Bar> bars_;
     QVector<int> stepBar_;
     QVector<ChordEvent> journal_;
+    int followedRow_ = -1;
     QVector<int> journalStartBar_;
     int serial_ = -1;
 };
@@ -444,6 +532,47 @@ QSlider::sub-page:horizontal { background: #1d1a16; border-radius: 2px; }
 QSlider::handle:horizontal { background: #b83228; width: 14px; margin: -6px 0; border-radius: 7px; }
 )";
 
+// Applies the chosen theme to the whole app, live.
+void applyTheme()
+{
+    setColors(gThemeMode == DarkTheme || (gThemeMode == SystemTheme && systemIsDark()));
+    QPalette pal;
+    pal.setColor(QPalette::Window, gDark ? QColor(0x17, 0x16, 0x14) : QColor(0xe9, 0xe1, 0xcd));
+    pal.setColor(QPalette::WindowText, kInk);
+    pal.setColor(QPalette::Base, kPaper);
+    pal.setColor(QPalette::Text, kInk);
+    pal.setColor(QPalette::Button, gDark ? QColor(0x2c, 0x2a, 0x25) : QColor(0xf1, 0xea, 0xd8));
+    pal.setColor(QPalette::ButtonText, kInk);
+    pal.setColor(QPalette::Highlight, kInk);
+    pal.setColor(QPalette::HighlightedText, kPaper);
+    pal.setColor(QPalette::AlternateBase, kHover);
+    pal.setColor(QPalette::PlaceholderText, kPencil);
+    pal.setColor(QPalette::ToolTipBase, kInk);
+    pal.setColor(QPalette::ToolTipText, kPaper);
+    pal.setColor(QPalette::Link, kRed);
+    pal.setColor(QPalette::Mid, gDark ? QColor(0x4b, 0x46, 0x3d) : QColor(0xcf, 0xc4, 0xa8));
+    pal.setColor(QPalette::Light, gDark ? QColor(0x3a, 0x36, 0x30) : QColor(0xff, 0xfd, 0xf6));
+    pal.setColor(QPalette::Dark, gDark ? QColor(0x12, 0x11, 0x10) : QColor(0xb9, 0xb0, 0x9c));
+    for (auto role : {QPalette::Text, QPalette::WindowText, QPalette::ButtonText})
+        pal.setColor(QPalette::Disabled, role, kPencil);
+    qApp->setPalette(pal);
+    qApp->setStyleSheet(themed(kSelectionCss));
+    for (QWidget* w : QApplication::allWidgets()) {
+        const QVariant css = w->property("lightCss");
+        if (css.isValid())
+            w->setStyleSheet(themed(css.toString()));
+        w->update();
+    }
+}
+
+void setThemeMode(int mode)
+{
+    gThemeMode = std::clamp(mode, 0, 2);
+    QSettings().setValue("leadsheet/theme", gThemeMode);
+    applyTheme();
+}
+
+
 // Every option the classic window had, grouped into tabs. Changes apply live; sync() re-reads the
 // session after the toolbar or a routine changes it.
 class SettingsDialog : public QDialog {
@@ -452,7 +581,7 @@ public:
         : QDialog(parent), s_(s), showGuides_(showGuides), changed_(std::move(changed))
     {
         setWindowTitle("Settings");
-        setStyleSheet(QString(kDialogCss) + kSelectionCss);
+        styleWidget(this, QString(kDialogCss) + kSelectionCss);
         auto* v = new QVBoxLayout(this);
         auto* tabs = new QTabWidget;
         tabs->addTab(harmonyTab(), "Harmony");
@@ -460,6 +589,7 @@ public:
         tabs->addTab(bandTab(), "Band");
         tabs->addTab(trainersTab(), "Trainers");
         tabs->addTab(instrumentTab(), "Instrument");
+        tabs->addTab(displayTab(), "Display");
         v->addWidget(tabs);
         auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close);
         connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::close);
@@ -600,6 +730,12 @@ private:
             }
         };
         form->addRow("Random chords use", list);
+
+        auto* ahead = combo({"Next chord", "Next 2 chords", "Next 3 chords", "Next 4 chords", "Only in the last bar (sight-reading)"},
+                            {1, 2, 3, 4, 0}, [this] { return s_->lookAhead; }, [this](int v) { s_->lookAhead = v; });
+        ahead->setObjectName("lookAhead");
+        form->addRow("Show what's coming", ahead);
+        form->addRow(note("For random changes and the other exercises: upcoming chords are pencilled in ahead, with their guide tones."));
 
         // Custom tune text.
         auto* edit = new QPlainTextEdit;
@@ -762,6 +898,18 @@ private:
         return w;
     }
 
+    QWidget* displayTab()
+    {
+        auto* w = new QWidget;
+        auto* form = new QFormLayout(w);
+        auto* theme = combo({"Light", "Dark", "Match system"}, {LightTheme, DarkTheme, SystemTheme},
+                            [] { return gThemeMode; }, [](int v) { setThemeMode(v); });
+        theme->setObjectName("themeCombo");
+        form->addRow("Theme", theme);
+        form->addRow(note("Dark is a dim page that's easier on the eyes early or late. \"Match system\" follows your desktop."));
+        return w;
+    }
+
     Session* s_;
     bool* showGuides_;
     std::function<void()> changed_;
@@ -776,7 +924,7 @@ public:
     RoutineDialog(Session* s, QWidget* parent) : QDialog(parent), s_(s)
     {
         setWindowTitle("Today's routine");
-        setStyleSheet(QString(kDialogCss) + kSelectionCss);
+        styleWidget(this, QString(kDialogCss) + kSelectionCss);
         auto* outer = new QVBoxLayout(this);
         outer->setContentsMargins(28, 22, 28, 22);
 
@@ -815,8 +963,8 @@ public:
         scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         auto* listHost = new QWidget;
         listHost->setObjectName("routineList");
-        listHost->setStyleSheet("#routineList { background: transparent; }");
-        scroll->viewport()->setStyleSheet("background: transparent;");
+        styleWidget(listHost, "#routineList { background: transparent; }");
+        styleWidget(scroll->viewport(), "background: transparent;");
         list_ = new QVBoxLayout(listHost);
         list_->setContentsMargins(0, 0, 6, 0);
         scroll->setWidget(listHost);
@@ -877,7 +1025,7 @@ private:
                           .arg(stats.join(" · ")));
 
         for (int i = 0; i < plan.size(); ++i) {
-            auto* row = new QLabel(QString("<table width='100%'><tr><td width='34' valign='top' style='font-size:22px;"
+            auto* row = new QLabel(themed("<table width='100%'><tr><td width='34' valign='top' style='font-size:22px;"
                                            "font-weight:bold;color:#b83228'>%1.</td><td><b style='font-size:16px'>%2</b><br>"
                                            "<i style='color:#6a6253'>%3</i></td><td align='right' valign='top'>%4 min</td>"
                                            "</tr></table>")
@@ -885,7 +1033,7 @@ private:
                                        .arg(plan[i].title.toHtmlEscaped(), plan[i].goal.toHtmlEscaped())
                                        .arg(plan[i].minutes));
             row->setWordWrap(true);
-            row->setStyleSheet("border-top: 1px solid #d8ceb4; padding: 8px 0;");
+            styleWidget(row, "border-top: 1px solid #d8ceb4; padding: 8px 0;");
             list_->addWidget(row);
         }
         list_->addStretch(1);
@@ -944,7 +1092,7 @@ public:
         if (selected)
             p->fillRect(opt.rect, kInk);
         else if (hover)
-            p->fillRect(opt.rect, QColor(0xef, 0xe7, 0xd3));
+            p->fillRect(opt.rect, kHover);
         QFont title = serif(16, i.data(Qt::UserRole).toBool());
         p->setFont(title);
         p->setPen(selected ? kPaper : kInk);
@@ -954,7 +1102,7 @@ public:
         p->drawText(QRect(r.left(), r.top(), titleW + 2, r.height()), Qt::AlignLeft | Qt::AlignVCenter,
                     tm.elidedText(i.data().toString(), Qt::ElideRight, titleW + 2));
         p->setFont(serif(13, false, true));
-        p->setPen(selected ? QColor(0xd8, 0xce, 0xb4) : kPencil);
+        p->setPen(selected ? kSelDetail : kPencil);
         const QRect dr(r.left() + titleW + 16, r.top(), r.width() - titleW - 16, r.height());
         p->drawText(dr, Qt::AlignRight | Qt::AlignVCenter, p->fontMetrics().elidedText(detail, Qt::ElideRight, dr.width()));
         p->restore();
@@ -989,7 +1137,7 @@ public:
     explicit TunePicker(QWidget* parent) : QFrame(parent, Qt::Popup)
     {
         setObjectName("tunePicker");
-        setStyleSheet("#tunePicker { background: #fbf7ec; border: 1px solid #b9b09c; }"
+        styleWidget(this, "#tunePicker { background: #fbf7ec; border: 1px solid #b9b09c; }"
                       "QLineEdit { background: #fffdf6; border: 1px solid #cfc4a8; border-radius: 4px;"
                       "  padding: 7px 10px; font-size: 15px; color: #1d1a16; }"
                       "QPushButton[tab=\"1\"] { background: transparent; border: none; border-bottom: 2px solid transparent;"
@@ -1218,24 +1366,15 @@ public:
     {
         setWindowTitle("Improv Toolkit");
         qApp->setStyle(QStyleFactory::create("Fusion"));
-        QPalette pal;
-        pal.setColor(QPalette::Window, QColor(0xe9, 0xe1, 0xcd));
-        pal.setColor(QPalette::WindowText, kInk);
-        pal.setColor(QPalette::Base, kPaper);
-        pal.setColor(QPalette::Text, kInk);
-        pal.setColor(QPalette::Button, QColor(0xf1, 0xea, 0xd8));
-        pal.setColor(QPalette::ButtonText, kInk);
-        pal.setColor(QPalette::Highlight, kInk);
-        pal.setColor(QPalette::HighlightedText, kPaper);
-        pal.setColor(QPalette::AlternateBase, QColor(0xef, 0xe7, 0xd3));
-        pal.setColor(QPalette::PlaceholderText, kPencil);
-        pal.setColor(QPalette::ToolTipBase, kInk);
-        pal.setColor(QPalette::ToolTipText, kPaper);
-        pal.setColor(QPalette::Link, kRed);
-        qApp->setPalette(pal);
-        // One rule for selected items everywhere (popups, lists, tables, text, menus): dark ink, paper text.
-        qApp->setStyleSheet(kSelectionCss);
-
+        gThemeMode = QSettings().value("leadsheet/theme", LightTheme).toInt();
+        applyTheme();
+        // "Match system" follows the desktop when it switches between light and dark.
+        connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] {
+            if (gThemeMode == SystemTheme) {
+                applyTheme();
+                refreshThemeButton();
+            }
+        });
         s_ = new Session(this);
         s_->practice.mode = Mode::FixedProgression;
         s_->practice.progression = 0;
@@ -1251,9 +1390,13 @@ public:
         sheet_->showGuides = showGuides_;
         auto* scroll = new QScrollArea;
         scroll->setWidget(sheet_);
+        // Keep the current line on screen with the next line below it, for long tunes and journals.
+        sheet_->onFollow = [scroll](QRectF r) {
+            scroll->ensureVisible(int(r.center().x()), int(r.center().y()), 0, int(r.height() * 1.6));
+        };
         scroll->setWidgetResizable(true);
         scroll->setFrameShape(QFrame::NoFrame);
-        scroll->setStyleSheet("QScrollArea { background: #e9e1cd; }");
+        styleWidget(scroll, "QScrollArea { background: #e9e1cd; }");
         auto* central = new QWidget;
         auto* cv = new QVBoxLayout(central);
         cv->setContentsMargins(0, 0, 0, 0);
@@ -1323,7 +1466,7 @@ private:
         auto* tb = new QToolBar;
         addToolBar(Qt::TopToolBarArea, tb);
         tb->setMovable(false);
-        tb->setStyleSheet(css);
+        styleWidget(tb, css);
         auto label = [&](const QString& t) { tb->addWidget(new QLabel(t)); };
 
         play_ = new QPushButton("▶  Play");
@@ -1340,7 +1483,7 @@ private:
         tune_->setCursor(Qt::PointingHandCursor);
         tune_->setMinimumWidth(250);
         tune_->setToolTip("Choose a song, progression or exercise (Ctrl+K or /)");
-        tune_->setStyleSheet("QPushButton { background: #f6f0e1; color: #1d1a16; border: 1px solid #cfc4a8;"
+        styleWidget(tune_, "QPushButton { background: #f6f0e1; color: #1d1a16; border: 1px solid #cfc4a8;"
                              "  border-radius: 3px; padding: 5px 30px 5px 10px; text-align: left; font-weight: bold; }"
                              "QPushButton:hover { background: #fffdf6; border-color: #b9b09c; }");
         connect(tune_, &QPushButton::clicked, this, &LeadSheetWindow::openTunePicker);
@@ -1422,17 +1565,38 @@ private:
         });
         tb->addWidget(feel_);
 
+        // Pushes the theme switch to the right edge.
+        auto* push = new QWidget;
+        push->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+        tb->addWidget(push);
+
+        // Quick light / dark switch; Settings → Display also has "Match system".
+        themeButton_ = new QPushButton;
+        themeButton_->setObjectName("themeButton");
+        themeButton_->setFocusPolicy(Qt::NoFocus);
+        themeButton_->setCursor(Qt::PointingHandCursor);
+        themeButton_->setFixedSize(34, 30);
+        styleWidget(themeButton_, "QPushButton { background: transparent; color: #1d1a16; border: 1px solid transparent; border-radius: 4px;"
+                                  "  font-size: 18px; padding: 0; }"
+                                  "QPushButton:hover { background: #f6f0e1; border-color: #cfc4a8; color: #b83228; }");
+        connect(themeButton_, &QPushButton::clicked, this, [this] {
+            setThemeMode(gDark ? LightTheme : DarkTheme);
+            changed();
+        });
+        tb->addWidget(themeButton_);
+        refreshThemeButton();
+
         addToolBarBreak();
         tb = new QToolBar;
         tb->setMovable(false);
-        tb->setStyleSheet(css);
+        styleWidget(tb, css);
         addToolBar(Qt::TopToolBarArea, tb);
 
         auto* routine = new QPushButton("☰  Today's routine");
         routine->setObjectName("routineButton");
         routine->setFocusPolicy(Qt::NoFocus);
         routine->setToolTip("A practice plan from 5 minutes to 2 hours, built from your practice log");
-        routine->setStyleSheet("background: #b83228;");
+        styleWidget(routine, "background: #b83228;");
         connect(routine, &QPushButton::clicked, this, &LeadSheetWindow::openRoutine);
         tb->addWidget(routine);
         tb->addSeparator();
@@ -1517,6 +1681,7 @@ private:
     // Brings every control in line with the session (after settings, routines or loading).
     void changed()
     {
+        refreshThemeButton();
         s_->apply();
         sheet_->showGuides = showGuides_;
         {
@@ -1591,6 +1756,12 @@ private:
         out.push_back({"Random changes", "a new random chord every few bars", 2, QPoint(RandomChanges, 0)});
         out.push_back({"Dealer's choice", "the app picks the tune, key, meter and tempo", 2, QPoint(Dealer, 0)});
         return out;
+    }
+
+    void refreshThemeButton()
+    {
+        themeButton_->setText(gDark ? "☀" : "☾");
+        themeButton_->setToolTip(gDark ? "Light theme" : "Dark theme: easier on the eyes in the morning");
     }
 
     void openTunePicker() { picker_->popup(tune_, currentTune_); }
@@ -1712,7 +1883,7 @@ private:
     {
         banner_ = new QFrame;
         banner_->setObjectName("banner");
-        banner_->setStyleSheet("#banner { background: #fffdf4; border-bottom: 2px solid #b83228; }"
+        styleWidget(banner_, "#banner { background: #fffdf4; border-bottom: 2px solid #b83228; }"
                                "QLabel { color: #1d1a16; }"
                                "QPushButton { background: transparent; color: #b83228; border: 1px solid #d8ceb4;"
                                "  border-radius: 4px; padding: 5px 14px; font-weight: bold; }"
@@ -1730,7 +1901,7 @@ private:
         h->addLayout(text, 1);
         bannerClock_ = new QLabel;
         bannerClock_->setFont(serif(30, true));
-        bannerClock_->setStyleSheet("color: #b83228;");
+        styleWidget(bannerClock_, "color: #b83228;");
         h->addWidget(bannerClock_);
         h->addSpacing(16);
         bannerPause_ = new QPushButton("Pause");
@@ -1861,6 +2032,7 @@ private:
     bool showGuides_ = true;
     QPushButton* play_;
     QPushButton* tune_;
+    QPushButton* themeButton_;
     TunePicker* picker_;
     QPoint currentTune_;
     QComboBox *quality_, *key_, *feel_, *instrument_;

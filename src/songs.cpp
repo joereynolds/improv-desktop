@@ -6,6 +6,7 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <algorithm>
+#include <cstring>
 
 namespace {
 
@@ -169,7 +170,13 @@ void reloadSongs()
     addSongsFrom(":/songs", lib.songs, lib.errors);
     addSongsFrom(userSongsDir(), lib.songs, lib.errors);
     std::sort(lib.songs.begin(), lib.songs.end(), [](const Song& a, const Song& b) {
-        auto key = [](QString t) { return t.startsWith("The ") ? t.mid(4) : t; };
+        // Ignore a leading article, as song lists do: "A Night in Tunisia" files under N.
+        auto key = [](QString t) {
+            for (const char* article : {"The ", "An ", "A "})
+                if (t.startsWith(QLatin1String(article)))
+                    return t.mid(int(strlen(article)));
+            return t;
+        };
         return QString::localeAwareCompare(key(a.title), key(b.title)) < 0;
     });
 }

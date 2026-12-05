@@ -1,0 +1,10 @@
+title: Just Friends
+composer: John Klenner
+key: G
+tempo: 180
+feel: Swing
+
+A: Cmaj7 | % | Cm7 | F7 | Gmaj7 | % | Bbm7 | Eb7 |
+   Am7 | D7 | Bm7 | E7 | A7 | % | Am7 | D7 |
+B: Cmaj7 | % | Cm7 | F7 | Gmaj7 | % | Bbm7 | Eb7 |
+   Am7 | D7 | Bm7 | E7 | Am7 | D7 | G6 | Am7 D7 |

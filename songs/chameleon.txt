@@ -1,0 +1,7 @@
+title: Chameleon
+composer: Herbie Hancock
+key: Bbm
+tempo: 96
+feel: Funk
+
+Bbm7 | Eb7 | Bbm7 | Eb7 | Bbm7 | Eb7 | Bbm7 | Eb7 |

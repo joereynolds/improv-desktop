@@ -1,0 +1,10 @@
+title: Bessie's Blues
+composer: John Coltrane
+key: Eb
+tempo: 230
+feel: Swing
+
+# 12-bar blues.
+Eb7 | Ab7 | Eb7 | Eb7 |
+Ab7 | Ab7 | Eb7 | Eb7 |
+Bb7 | Ab7 | Eb7 | Bb7 |

@@ -29,6 +29,7 @@ public:
     TrainerSettings trainer;
     int transpose = 0; // written = concert + transpose
     bool sharps = false;
+    int lookAhead = 3; // chords pencilled in ahead in the exercise modes (0 = only in the last bar)
 
     void apply();
     void start();
@@ -59,6 +60,9 @@ public:
     std::array<bool, 12> keysDone() const { return keysDone_; }
     int currentKey() const { return currentKey_; }
     int chordSerial() const { return chordSerial_; } // increments on every real chord change
+
+    // How many upcoming chords to show in the exercise modes (random changes, one chord, …).
+    int visibleUpcoming() const;
 
     // The next chord, but only once it should be revealed: always in progressions, otherwise during
     // the final bar of the current chord (or the count-in).

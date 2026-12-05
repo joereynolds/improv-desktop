@@ -1,0 +1,10 @@
+title: Sandu
+composer: Clifford Brown
+key: Eb
+tempo: 140
+feel: Swing
+
+# 12-bar jazz blues.
+Eb7 | Ab7 | Eb7 | Bbm7 Eb7 |
+Ab7 | Adim7 | Eb7 | C7 |
+Fm7 | Bb7 | Eb7 C7 | Fm7 Bb7 |

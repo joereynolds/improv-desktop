@@ -1,0 +1,8 @@
+title: Tune Up
+composer: Miles Davis
+key: D
+tempo: 220
+feel: Swing
+
+Em7 | A7 | Dmaj7 | % | Dm7 | G7 | Cmaj7 | % |
+Cm7 | F7 | Bbmaj7 | Ebmaj7 | Em7 | A7 | Dmaj7 | Em7 A7 |

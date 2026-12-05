@@ -1,0 +1,10 @@
+title: Birk's Works
+composer: Dizzy Gillespie
+key: Fm
+tempo: 120
+feel: Swing
+
+# Minor blues.
+Fm7 | % | % | % |
+Bbm7 | % | Fm7 | % |
+Db7 | C7 | Fm7 | C7 |

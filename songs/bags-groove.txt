@@ -1,0 +1,10 @@
+title: Bags' Groove
+composer: Milt Jackson
+key: F
+tempo: 150
+feel: Swing
+
+# 12-bar blues.
+F7 | Bb7 | F7 | F7 |
+Bb7 | Bb7 | F7 | D7 |
+Gm7 | C7 | F7 D7 | Gm7 C7 |

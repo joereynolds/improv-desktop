@@ -137,6 +137,13 @@ QString Session::dealDescription() const
     return hasDeal_ ? describeDeal(dealt_, transpose, sharps) : QString();
 }
 
+int Session::visibleUpcoming() const
+{
+    if (lookAhead > 0)
+        return std::min<int>(lookAhead, upcoming_.size());
+    return nextRevealed() ? 1 : 0; // surprise: just the next chord, during the last bar
+}
+
 bool Session::nextRevealed() const
 {
     if (upcoming_.isEmpty())
@@ -319,6 +326,7 @@ void Session::save(QSettings& st) const
     st.setValue("playGuideTones", trainer.playGuideTones);
     st.setValue("transpose", transpose);
     st.setValue("sharps", sharps);
+    st.setValue("lookAhead", lookAhead);
 }
 
 void Session::load(QSettings& st)
@@ -368,4 +376,5 @@ void Session::load(QSettings& st)
     trainer.playGuideTones = st.value("playGuideTones", trainer.playGuideTones).toBool();
     transpose = theory::mod12(st.value("transpose", transpose).toInt());
     sharps = st.value("sharps", sharps).toBool();
+    lookAhead = std::clamp(st.value("lookAhead", lookAhead).toInt(), 0, 4);
 }

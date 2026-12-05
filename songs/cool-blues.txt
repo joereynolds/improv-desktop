@@ -1,0 +1,10 @@
+title: Cool Blues
+composer: Charlie Parker
+key: C
+tempo: 200
+feel: Swing
+
+# 12-bar jazz blues.
+C7 | F7 | C7 | Gm7 C7 |
+F7 | F#dim7 | C7 | Em7 A7 |
+Dm7 | G7 | C7 A7 | Dm7 G7 |

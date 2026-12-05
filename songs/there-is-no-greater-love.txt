@@ -1,0 +1,10 @@
+title: There Is No Greater Love
+composer: Isham Jones
+key: Bb
+tempo: 150
+feel: Swing
+
+A: Bbmaj7 | Eb7 | Bbmaj7 | Bb7 | Ebmaj7 | Ab7 | Bbmaj7 Gm7 | Cm7 F7 |
+A: Bbmaj7 | Eb7 | Bbmaj7 | Bb7 | Ebmaj7 | Ab7 | Bbmaj7 | % |
+B: Am7b5 | D7 | Gm7 | % | C7 | % | Cm7 | F7 |
+A: Bbmaj7 | Eb7 | Bbmaj7 | Bb7 | Ebmaj7 | Ab7 | Bbmaj7 Gm7 | Cm7 F7 |

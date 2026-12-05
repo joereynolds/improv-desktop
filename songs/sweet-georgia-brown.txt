@@ -1,0 +1,10 @@
+title: Sweet Georgia Brown
+composer: Ben Bernie, Maceo Pinkard
+key: F
+tempo: 220
+feel: Swing
+
+A: D7 | % | % | % | G7 | % | % | % |
+   C7 | % | % | % | F6 | % | Em7b5 | A7 |
+B: D7 | % | % | % | G7 | % | % | % |
+   Dm7 | A7 | Dm7 | A7 | F6 | D7 | Gm7 C7 | F6 |

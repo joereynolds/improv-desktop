@@ -1,0 +1,8 @@
+title: Doxy
+composer: Sonny Rollins
+key: Bb
+tempo: 140
+feel: Swing
+
+Bb7 Ab7 | G7 | C7 | F7 | Bb7 Ab7 | G7 | C7 F7 | Bb7 F7 |
+Bb7 | % | Eb7 | Edim7 | Bb7 Ab7 | G7 | C7 F7 | Bb7 F7 |

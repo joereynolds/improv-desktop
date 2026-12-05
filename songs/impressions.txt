@@ -1,0 +1,10 @@
+title: Impressions
+composer: John Coltrane
+key: Dm
+tempo: 260
+feel: Swing
+
+A: Dm7 | % | % | % | % | % | % | % |
+A: Dm7 | % | % | % | % | % | % | % |
+B: Ebm7 | % | % | % | % | % | % | % |
+A: Dm7 | % | % | % | % | % | % | % |

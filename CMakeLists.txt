@@ -47,7 +47,8 @@ add_library(improvui STATIC
 )
 target_link_libraries(improvui PUBLIC improvcore Qt6::Widgets Qt6::Multimedia)
 qt_add_resources(improvui "ui_icons" PREFIX "/ui" BASE resources FILES
-  resources/arrow-up.png resources/arrow-down.png resources/arrow-up-off.png resources/arrow-down-off.png)
+  resources/arrow-up.png resources/arrow-down.png resources/arrow-up-off.png resources/arrow-down-off.png
+  resources/dark-arrow-up.png resources/dark-arrow-down.png resources/dark-arrow-up-off.png resources/dark-arrow-down-off.png)
 
 add_executable(improv-toolkit src/main.cpp)
 target_link_libraries(improv-toolkit PRIVATE improvui)

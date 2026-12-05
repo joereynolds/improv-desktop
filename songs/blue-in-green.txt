@@ -1,0 +1,8 @@
+title: Blue in Green
+composer: Miles Davis, Bill Evans
+key: Dm
+tempo: 60
+feel: Ballad
+
+Bbmaj7#11 | A7#9 | Dm7 Db7 | Cm7 F7 | Bbmaj7 |
+A7#9 | Dm7 | E7#9 | Am7 | Dm7 |

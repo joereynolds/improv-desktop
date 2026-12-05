@@ -8,8 +8,11 @@
 #include <QLabel>
 #include <QListWidget>
 #include <QTabWidget>
+#include <QTimer>
 #include <QLineEdit>
 #include <QPushButton>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QScopeGuard>
 #include <QSpinBox>
 
@@ -26,6 +29,14 @@ private:
         const QString dir = qEnvironmentVariable("IMPROV_SCREENSHOT_DIR");
         if (!dir.isEmpty())
             w->grab().save(dir + "/" + name + ".png");
+    }
+
+    static QDialog* settingsDialog(QWidget* w)
+    {
+        for (auto* d : w->findChildren<QDialog*>())
+            if (d->isVisible() && d->findChild<QTabWidget*>())
+                return d;
+        return nullptr;
     }
 
     void run(QMainWindow* w, const QString& tag)
@@ -96,7 +107,7 @@ private slots:
         QVERIFY(QTest::qWaitForWindowExposed(w.get()));
         w->findChild<QPushButton*>("settingsButton")->click();
         QDialog* dlg = nullptr;
-        QTRY_VERIFY((dlg = w->findChild<QDialog*>()) && dlg->isVisible());
+        QTRY_VERIFY((dlg = settingsDialog(w.get())));
         auto* tabs = dlg->findChild<QTabWidget*>();
         QVERIFY(tabs);
         for (int t = 0; t < tabs->count(); ++t) {
@@ -128,6 +139,134 @@ private slots:
         }
     }
 
+    // Random changes: what's coming is pencilled in ahead, and the page scrolls to follow the music.
+    void randomChangesLookAhead()
+    {
+        QSettings().clear();
+        QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+        w->resize(1100, 600); // short window, so the page has to scroll
+        w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        auto* s = w->findChild<Session*>();
+        QCOMPARE(s->lookAhead, 3); // default
+        s->practice.mode = Mode::RandomChord;
+        s->practice.barsPerChord = 1;
+        s->timing.beatsPerBar = 2;
+        s->timing.countInBars = 0;
+        s->timing.bpm = 400;
+        s->start();
+        QTRY_VERIFY_WITH_TIMEOUT(s->hasChord(), 6000);
+        QCOMPARE(s->visibleUpcoming(), 3);
+        QTest::qWait(400);
+        shot(w.get(), "random-lookahead");
+
+        // After a couple of dozen bars the page has scrolled down with the music.
+        auto* scroll = w->findChild<QScrollArea*>();
+        QTRY_VERIFY_WITH_TIMEOUT(scroll->verticalScrollBar()->value() > 0, 15000);
+        shot(w.get(), "random-scrolled");
+
+        // Sight-reading: nothing ahead until the last bar of a chord.
+        s->lookAhead = 0;
+        QVERIFY(s->visibleUpcoming() <= 1);
+        s->stop();
+
+        // The choice is in Settings → Harmony and is remembered.
+        w->findChild<QPushButton*>("settingsButton")->click();
+        QDialog* dlg = nullptr;
+        QTRY_VERIFY((dlg = settingsDialog(w.get())));
+        auto* ahead = dlg->findChild<QComboBox*>("lookAhead");
+        QVERIFY(ahead);
+        ahead->setCurrentIndex(0); // next chord
+        emit ahead->activated(0);
+        QCOMPARE(s->lookAhead, 1);
+        dlg->close();
+        w->close();
+        QScopedPointer<QMainWindow> w2(designs::createLeadSheetWindow());
+        QCOMPARE(w2->findChild<Session*>()->lookAhead, 1);
+    }
+
+    // The dark theme: a toolbar toggle, a Settings choice, remembered between launches, and every screen
+    // restyled live.
+    void darkTheme()
+    {
+        QSettings().clear();
+        auto isDark = [] { return qApp->palette().color(QPalette::Base).lightness() < 80; };
+        QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+        w->resize(1300, 900);
+        w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        QVERIFY(!isDark());
+        auto* toggle = w->findChild<QPushButton*>("themeButton");
+        QVERIFY(toggle->text() == "☾");
+        toggle->click();
+        QVERIFY(isDark());
+        QVERIFY(toggle->text() == "☀");
+        QCOMPARE(QSettings().value("leadsheet/theme").toInt(), 1);
+
+        auto* s = w->findChild<Session*>();
+        s->start();
+        QTRY_VERIFY_WITH_TIMEOUT(s->hasChord(), 6000);
+        QTest::qWait(1200);
+        shot(w.get(), "dark-playing");
+        s->stop();
+
+        // Tune picker.
+        w->findChild<QPushButton*>("tune")->click();
+        auto* picker = w->findChild<QFrame*>("tunePicker");
+        QTRY_VERIFY(picker->isVisible());
+        QTest::qWait(100);
+        shot(picker, "dark-picker");
+        QTest::keyClick(picker->findChild<QLineEdit*>("tuneSearch"), Qt::Key_Escape);
+
+        // Routine dialog.
+        QTimer::singleShot(300, this, [this] {
+            for (auto* top : QApplication::topLevelWidgets())
+                if (auto* len = top->findChild<QSpinBox*>("routineLength"); len && len->isVisible()) {
+                    shot(len->window(), "dark-routine");
+                    len->window()->close();
+                    return;
+                }
+        });
+        w->findChild<QPushButton*>("routineButton")->click();
+
+        // Practice log.
+        for (auto* b : w->findChildren<QPushButton*>())
+            if (b->text() == "Practice log")
+                b->click();
+        QTest::qWait(200);
+        for (auto* top : QApplication::topLevelWidgets())
+            if (top->isVisible() && top != w.get() && top->windowTitle().contains("log", Qt::CaseInsensitive)) {
+                shot(top, "dark-log");
+                top->close();
+            }
+
+        // Settings: every tab, then back to light from the Display tab.
+        w->findChild<QPushButton*>("settingsButton")->click();
+        QDialog* dlg = nullptr;
+        QTRY_VERIFY((dlg = settingsDialog(w.get())));
+        auto* tabs = dlg->findChild<QTabWidget*>();
+        for (int i = 0; i < tabs->count(); ++i) {
+            tabs->setCurrentIndex(i);
+            QTest::qWait(50);
+            shot(dlg, QString("dark-settings-%1").arg(i));
+        }
+        auto* theme = dlg->findChild<QComboBox*>("themeCombo");
+        QCOMPARE(theme->currentIndex(), 1);
+        theme->setCurrentIndex(0);
+        emit theme->activated(0);
+        QVERIFY(!isDark());
+        QVERIFY(toggle->text() == "☾");
+        dlg->close();
+
+        // Remembered: a new window starts dark.
+        toggle->click();
+        w->close();
+        QScopedPointer<QMainWindow> w2(designs::createLeadSheetWindow());
+        QVERIFY(isDark());
+        w2->findChild<QPushButton*>("themeButton")->click(); // leave the other tests in light
+        QVERIFY(!isDark());
+    }
+
     // The tune picker: tabs, search across categories, keyboard, and nothing-found.
     void tunePicker()
     {
@@ -150,7 +289,7 @@ private slots:
 
         // Tab to the songs.
         QTest::keyClick(box, Qt::Key_Backtab);
-        QCOMPARE(list->item(0)->text(), QString("All the Things You Are"));
+        QCOMPARE(list->item(0)->text(), QString("All Blues"));
         shot(picker, "tune-picker-songs");
 
         // Searching covers every category, under headings.
@@ -214,7 +353,7 @@ private slots:
         shot(w.get(), "song-autumn-leaves");
         s->start();
         QTRY_VERIFY_WITH_TIMEOUT(s->hasChord(), 6000);
-        QCOMPARE(s->name(s->current().chord), QString("Cm7"));
+        QCOMPARE(s->name(s->current().chord), QString("Am7"));
         QTest::qWait(1500);
         shot(w.get(), "song-playing");
         s->stop();
@@ -333,7 +472,7 @@ private slots:
             // Settings dialog.
             w->findChild<QPushButton*>("settingsButton")->click();
             QDialog* dlg = nullptr;
-            QTRY_VERIFY((dlg = w->findChild<QDialog*>()) && dlg->isVisible());
+            QTRY_VERIFY((dlg = settingsDialog(w.get())));
             QTest::qWait(200);
             shot(dlg, "leadsheet-settings");
             s->mix.drums = 0.25f;

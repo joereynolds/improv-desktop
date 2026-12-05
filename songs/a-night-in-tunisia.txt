@@ -1,0 +1,10 @@
+title: A Night in Tunisia
+composer: Dizzy Gillespie
+key: Dm
+tempo: 180
+feel: Straight 8s
+
+A: Eb7#11 | Dm6 | Eb7#11 | Dm6 | Eb7#11 | Dm6 | Em7b5 A7b9 | Dm6 |
+A: Eb7#11 | Dm6 | Eb7#11 | Dm6 | Eb7#11 | Dm6 | Em7b5 A7b9 | Dm6 |
+B: Am7b5 | D7b9 | Gm6 | % | Gm7b5 | C7b9 | Fmaj7 | Em7b5 A7b9 |
+A: Eb7#11 | Dm6 | Eb7#11 | Dm6 | Eb7#11 | Dm6 | Em7b5 A7b9 | Dm6 |

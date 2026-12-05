@@ -1,0 +1,10 @@
+title: C Jam Blues
+composer: Duke Ellington
+key: C
+tempo: 160
+feel: Swing
+
+# 12-bar blues.
+C7 | % | % | % |
+F7 | % | C7 | % |
+G7 | F7 | C7 | G7 |

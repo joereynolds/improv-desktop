@@ -1,0 +1,10 @@
+title: Blue Seven
+composer: Sonny Rollins
+key: Bb
+tempo: 130
+feel: Swing
+
+# 12-bar blues.
+Bb7 | Eb7 | Bb7 | Bb7 |
+Eb7 | Eb7 | Bb7 | G7 |
+Cm7 | F7 | Bb7 G7 | Cm7 F7 |

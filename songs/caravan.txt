@@ -1,0 +1,10 @@
+title: Caravan
+composer: Juan Tizol, Duke Ellington
+key: Fm
+tempo: 220
+feel: Straight 8s
+
+A: C7b9 | % | % | % | % | % | % | % | % | % | % | % | Fm6 | % | % | % |
+A: C7b9 | % | % | % | % | % | % | % | % | % | % | % | Fm6 | % | % | % |
+B: F7 | % | % | % | Bb7 | % | % | % | Eb7 | % | % | % | Ab6 | % | G7alt | % |
+A: C7b9 | % | % | % | % | % | % | % | % | % | % | % | Fm6 | % | % | % |

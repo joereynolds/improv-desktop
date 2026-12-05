@@ -375,11 +375,15 @@ private slots:
         QCOMPARE(songBars(*giant), 16.0);
         QCOMPARE(giant->key, 11); // B
         QCOMPARE(findSong("all-the-things-you-are") ? songBars(*findSong("all-the-things-you-are")) : 0.0, 36.0);
-        QVERIFY(findSong("autumn-leaves")->minor);
-        // Sorted by title, ignoring "The".
+        QVERIFY(!findSong("autumn-leaves")->minor);
+        QCOMPARE(findSong("autumn-leaves")->key, 7); // G
+        QVERIFY(findSong("blue-bossa")->minor);
+        // Sorted by title, ignoring a leading "A", "An" or "The".
+        auto sortKey = [](QString t) { return t.remove(QRegularExpression("^(The|An|A) ")); };
         for (int i = 1; i < songLibrary().size(); ++i)
-            QVERIFY(QString::localeAwareCompare(songLibrary()[i - 1].title, songLibrary()[i].title) <= 0
-                    || songLibrary()[i - 1].title.startsWith("The "));
+            QVERIFY2(QString::localeAwareCompare(sortKey(songLibrary()[i - 1].title), sortKey(songLibrary()[i].title)) <= 0,
+                     qPrintable(songLibrary()[i].title));
+        QVERIFY(songLibrary().size() >= 66);
     }
 
     void songFormat()
@@ -431,18 +435,18 @@ private slots:
         p.mode = Mode::FixedProgression;
         p.progression = kSongProgression;
         p.song = "autumn-leaves";
-        p.key = 7; // as written: G minor
+        p.key = 7; // as written: G
         Generator g(p, 4, 1);
         ChordEvent e = g.next();
-        QCOMPARE(theory::chordName(e.chord), QString("Cm7"));
+        QCOMPARE(theory::chordName(e.chord), QString("Am7"));
         QCOMPARE(e.progressionName, QString("Autumn Leaves"));
         QCOMPARE(e.step, 0);
         QCOMPARE(e.progression.first().section, QString("A"));
 
-        p.key = 2; // D minor
+        p.key = 2; // moved to D
         Generator d(p, 4, 1);
-        QCOMPARE(theory::chordName(d.next().chord), QString("Gm7"));
-        QCOMPARE(theory::chordName(d.next().chord), QString("C7"));
+        QCOMPARE(theory::chordName(d.next().chord), QString("Em7"));
+        QCOMPARE(theory::chordName(d.next().chord), QString("A7"));
 
         p.song = "no-such-song";
         Generator missing(p, 4, 1);

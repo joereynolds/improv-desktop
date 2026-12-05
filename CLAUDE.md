@@ -64,12 +64,13 @@ Harmony changes take effect at the next chord. Tempo and mix changes take effect
 
 ## The lead sheet (default window)
 
-`make` opens the lead sheet, a fake-book page you practise from. The bar you’re in is highlighted, guide tones are pencilled under the chords, and you click any bar to rewrite it. Exercise modes write the chart as they go.
+`make` opens the lead sheet, a fake-book page you practise from. The bar you’re in is highlighted, guide tones are pencilled under the chords, and you click any bar to rewrite it. Exercise modes write the chart as they go. In the exercise modes, the next chords are pencilled in ahead with their guide tones (Settings → Harmony → "Show what's coming": 1–4 chords, or only in the last bar for sight-reading). The page scrolls to follow the current bar.
 
 - **Tune picker:** the Tune button (or `/`, Ctrl+K) opens a searchable list with tabs for Songs, Progressions and Exercises. Type to search titles, composers and changes; arrows and Enter pick; Tab switches tabs.
 - **Songs:** standards such as Autumn Leaves, Giant Steps, All the Things You Are and Take Five. Each song is a text file in `songs/` (format in `songs/README.md`), built into the app, and plays in any key. Your own song files go in the folder opened by **Open my songs folder…**.
 - **Today’s routine** builds a plan from your practice log, starting with your least-practised key. Choose its length, from 5 minutes to 2 hours (remembered between launches). Longer routines get more exercises: about one per 6 minutes, up to 12. It runs on the page with a countdown card, and your own settings come back when it ends.
 - **⚙ Settings** has every option: mix, piano, bass and drum styles, swing, meter and grouping, count-in, trainers, random-chord qualities, writing a tune, and instrument transposition. Changes apply live and are saved between launches.
+- **Dark theme:** the ☾ / ☀ button at the right of the top toolbar switches the whole app instantly. **Settings → Display** also offers "Match system", which follows your desktop. Your choice is remembered.
 - **Practice log** shows your history and key coverage.
 
 The original window with the settings sidebar is still there: `make classic` (or `improv-toolkit --classic`). It also has presets, tap tempo, rhythm prompts and constraint cards.
@@ -100,7 +101,7 @@ ctest --test-dir build --output-on-failure
 - `test_core`: chord parsing and spelling, progression parsing, generators and dealer, and that every file in `songs/` loads.
 - `test_synth`: renders audio headless and checks beat and chord timing, odd meters, the gap and tempo trainers, and meter changes, then runs every mode and style combination looking for clipping or NaNs.
 - `test_ui`: drives the real window offscreen through every mode. Set `IMPROV_SCREENSHOT_DIR` to save screenshots.
-- `test_leadsheet`: plays the lead sheet, picks tunes through the tune picker, loads songs, writes a chart from random chords, runs and skips through a routine, opens Settings, and checks settings persist.
+- `test_leadsheet`: plays the lead sheet, picks tunes through the tune picker, loads songs, writes a chart from random chords, runs and skips through a routine, switches to the dark theme and screenshots every screen, opens Settings, and checks settings persist.
 
 ## Layout
 
