@@ -24,4 +24,4 @@ It's not specifically for guitar though that is my instrument.
 
 ## Installation
 
-TBD
+Head to the [releases](https://github.com/joereynolds/improv-desktop/releases) page and grab a copy
