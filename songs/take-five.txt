@@ -1,0 +1,12 @@
+title: Take Five
+composer: Paul Desmond
+key: Ebm
+tempo: 170
+time: 5/4
+grouping: 3+2
+feel: Swing
+
+# Two chords in a 5/4 bar split it 3 + 2.
+A: Ebm Bbm7 | % | % | % | % | % | % | % |
+B: Cbmaj7 | Abm7 | Bbm7 | Ebm7 | Abm7 | Db7 | Gbmaj7 | Fm7b5 Bb7 |
+A: Ebm Bbm7 | % | % | % | % | % | % | % |

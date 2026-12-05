@@ -1,0 +1,10 @@
+title: I Got Rhythm
+composer: George Gershwin
+key: Bb
+tempo: 200
+feel: Swing
+
+A: Bb6 G7 | Cm7 F7 | Bb6 G7 | Cm7 F7 | Bb7 | Eb6 Ebm6 | Dm7 G7 | Cm7 F7 |
+A: Bb6 G7 | Cm7 F7 | Bb6 G7 | Cm7 F7 | Bb7 | Eb6 Ebm6 | Cm7 F7 | Bb6 |
+B: D7 | % | G7 | % | C7 | % | F7 | % |
+A: Bb6 G7 | Cm7 F7 | Bb6 G7 | Cm7 F7 | Bb7 | Eb6 Ebm6 | Cm7 F7 | Bb6 |

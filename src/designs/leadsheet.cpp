@@ -20,7 +20,14 @@
 #include <QStyleFactory>
 #include <QTimer>
 #include <QToolBar>
+#include <QButtonGroup>
+#include <QDesktopServices>
 #include <QDialog>
+#include <QDir>
+#include <QFile>
+#include <QScreen>
+#include <QStyledItemDelegate>
+#include <QUrl>
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QLineEdit>
@@ -34,6 +41,7 @@
 #include "common.h"
 #include "historydialog.h"
 #include "routine.h"
+#include "songs.h"
 
 namespace designs {
 namespace {
@@ -64,7 +72,7 @@ struct Bar {
 };
 
 // The tune selector mixes progressions and exercises.
-enum TuneKind { Progression, OneChord, MovingChord, RandomChanges, Dealer };
+enum TuneKind { Progression, OneChord, MovingChord, RandomChanges, Dealer, SongTune };
 struct Tune {
     TuneKind kind;
     int progression = 0;
@@ -221,11 +229,13 @@ protected:
         if (i % 4 == 3)
             p.drawLine(QPointF(r.right(), y0), QPointF(r.right(), y1));
         if (!b.section.isEmpty()) {
-            const QRectF box(r.left() - 2, r.top() + 2, 26, 24);
+            // Boxed in the margin, left of the bar line, so it never covers the Roman numeral.
+            p.setFont(serif(17, true));
+            const double bw = std::max(26.0, p.fontMetrics().horizontalAdvance(b.section) + 12.0);
+            const QRectF box(r.left() - bw - 6, (y0 + y1) / 2 - 14, bw, 26);
             p.setPen(QPen(kInk, 1.6));
             p.setBrush(Qt::NoBrush);
             p.drawRect(box);
-            p.setFont(serif(17, true));
             p.drawText(box, Qt::AlignCenter, b.section);
         }
 
@@ -304,6 +314,9 @@ private:
         if (s_->isPlaying() && s_->hasChord() && !s_->current().progression.isEmpty()) {
             steps = s_->current().progression;
             key = s_->current().keyRoot;
+        } else if (s_->practice.progression == kSongProgression) {
+            if (const Song* song = findSong(s_->practice.song))
+                steps = song->steps;
         } else if (s_->practice.progression == kCustomProgression) {
             steps = parseProgression(s_->practice.customProgression).steps;
             key = 0;
@@ -406,6 +419,13 @@ QAbstractSpinBox::up-arrow { image: url(:/ui/arrow-up.png); width: 8px; height: 
 QAbstractSpinBox::down-arrow { image: url(:/ui/arrow-down.png); width: 8px; height: 5px; }
 QAbstractSpinBox::up-arrow:disabled, QAbstractSpinBox::up-arrow:off { image: url(:/ui/arrow-up-off.png); }
 QAbstractSpinBox::down-arrow:disabled, QAbstractSpinBox::down-arrow:off { image: url(:/ui/arrow-down-off.png); }
+QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
+QScrollBar::handle:vertical { background: #cfc4a8; border-radius: 3px; min-height: 30px; }
+QScrollBar::handle:vertical:hover { background: #b9b09c; }
+QScrollBar:horizontal { background: transparent; height: 10px; margin: 2px; }
+QScrollBar::handle:horizontal { background: #cfc4a8; border-radius: 3px; min-width: 30px; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: none; }
 )";
 
 const char* const kDialogCss = R"(
@@ -880,6 +900,316 @@ private:
     quint32 seed_ = QRandomGenerator::global()->generate();
 };
 
+// ------------------------------------------------------------------ tune picker
+
+// One thing you can practise: a song, a progression or an exercise. `data` is (TuneKind, index).
+struct TuneEntry {
+    QString title;
+    QString detail;
+    int category = 0; // index into kTuneCategories
+    QPoint data;
+};
+
+const char* const kTuneCategories[] = {"Songs", "Progressions", "Exercises"};
+constexpr int kRoleHeading = Qt::UserRole + 1;
+constexpr int kRoleDetail = Qt::UserRole + 2;
+constexpr int kRoleData = Qt::UserRole + 3;
+
+// Rows: title on the left, a pencilled detail (composer, key, Roman numerals…) on the right.
+class TuneDelegate : public QStyledItemDelegate {
+public:
+    using QStyledItemDelegate::QStyledItemDelegate;
+
+    QSize sizeHint(const QStyleOptionViewItem& opt, const QModelIndex& i) const override
+    {
+        return {opt.rect.width(), i.data(kRoleHeading).toBool() ? 30 : 34};
+    }
+
+    void paint(QPainter* p, const QStyleOptionViewItem& opt, const QModelIndex& i) const override
+    {
+        p->save();
+        const QRect r = opt.rect.adjusted(14, 0, -14, 0);
+        if (i.data(kRoleHeading).toBool()) {
+            QFont f = serif(12, true);
+            f.setCapitalization(QFont::AllUppercase);
+            f.setLetterSpacing(QFont::AbsoluteSpacing, 1.2);
+            p->setFont(f);
+            p->setPen(kRed);
+            p->drawText(r.adjusted(0, 8, 0, 0), Qt::AlignLeft | Qt::AlignVCenter, i.data().toString());
+            p->restore();
+            return;
+        }
+        const bool selected = opt.state & QStyle::State_Selected;
+        const bool hover = opt.state & QStyle::State_MouseOver;
+        if (selected)
+            p->fillRect(opt.rect, kInk);
+        else if (hover)
+            p->fillRect(opt.rect, QColor(0xef, 0xe7, 0xd3));
+        QFont title = serif(16, i.data(Qt::UserRole).toBool());
+        p->setFont(title);
+        p->setPen(selected ? kPaper : kInk);
+        const QString detail = i.data(kRoleDetail).toString();
+        const QFontMetrics tm(title);
+        const int titleW = std::min(tm.horizontalAdvance(i.data().toString()), int(r.width() * 0.62));
+        p->drawText(QRect(r.left(), r.top(), titleW + 2, r.height()), Qt::AlignLeft | Qt::AlignVCenter,
+                    tm.elidedText(i.data().toString(), Qt::ElideRight, titleW + 2));
+        p->setFont(serif(13, false, true));
+        p->setPen(selected ? QColor(0xd8, 0xce, 0xb4) : kPencil);
+        const QRect dr(r.left() + titleW + 16, r.top(), r.width() - titleW - 16, r.height());
+        p->drawText(dr, Qt::AlignRight | Qt::AlignVCenter, p->fontMetrics().elidedText(detail, Qt::ElideRight, dr.width()));
+        p->restore();
+    }
+};
+
+// Looks like a drop-down: the name on the left, an arrow on the right.
+class TuneButton : public QPushButton {
+public:
+    using QPushButton::QPushButton;
+
+protected:
+    void paintEvent(QPaintEvent* e) override
+    {
+        QPushButton::paintEvent(e);
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setPen(Qt::NoPen);
+        p.setBrush(kInk);
+        const QPointF c(width() - 16, height() / 2.0 + 1);
+        p.drawPolygon(QPolygonF{c + QPointF(-4.5, -2.5), c + QPointF(4.5, -2.5), c + QPointF(0, 3)});
+    }
+};
+
+// A pop-up under the Tune button: search box, a tab per category, and the list. Type to search across
+// everything; arrows and Enter pick; Esc closes.
+class TunePicker : public QFrame {
+public:
+    std::function<void(QPoint)> picked;
+    std::function<void()> openFolder, reload, writeOwn;
+
+    explicit TunePicker(QWidget* parent) : QFrame(parent, Qt::Popup)
+    {
+        setObjectName("tunePicker");
+        setStyleSheet("#tunePicker { background: #fbf7ec; border: 1px solid #b9b09c; }"
+                      "QLineEdit { background: #fffdf6; border: 1px solid #cfc4a8; border-radius: 4px;"
+                      "  padding: 7px 10px; font-size: 15px; color: #1d1a16; }"
+                      "QPushButton[tab=\"1\"] { background: transparent; border: none; border-bottom: 2px solid transparent;"
+                      "  padding: 6px 10px; color: #6a6253; font-weight: bold; }"
+                      "QPushButton[tab=\"1\"]:checked { color: #1d1a16; border-bottom-color: #b83228; }"
+                      "QPushButton[tab=\"1\"]:hover { color: #b83228; }"
+                      "QPushButton[link=\"1\"] { background: transparent; border: none; color: #b83228; padding: 4px 6px; }"
+                      "QPushButton[link=\"1\"]:hover { text-decoration: underline; }"
+                      "QListWidget { background: transparent; border: none; border-top: 1px solid #d8ceb4; outline: 0; }");
+        auto* v = new QVBoxLayout(this);
+        v->setContentsMargins(14, 14, 14, 8);
+        v->setSpacing(8);
+
+        search_ = new QLineEdit;
+        search_->setObjectName("tuneSearch");
+        search_->setPlaceholderText("Search songs, progressions and exercises…");
+        search_->setClearButtonEnabled(true);
+        search_->installEventFilter(this);
+        connect(search_, &QLineEdit::textChanged, this, [this] { fill(); });
+        v->addWidget(search_);
+
+        auto* tabs = new QHBoxLayout;
+        tabs->setSpacing(4);
+        group_ = new QButtonGroup(this);
+        group_->setExclusive(false); // while searching no tab is selected
+        for (int c = 0; c < 3; ++c) {
+            auto* b = new QPushButton;
+            b->setProperty("tab", "1");
+            b->setCheckable(true);
+            b->setFocusPolicy(Qt::NoFocus);
+            b->setCursor(Qt::PointingHandCursor);
+            group_->addButton(b, c);
+            tabs->addWidget(b);
+        }
+        tabs->addStretch(1);
+        connect(group_, &QButtonGroup::idClicked, this, [this](int c) {
+            category_ = c;
+            search_->clear(); // a tab shows its whole list
+            fill();
+            search_->setFocus();
+        });
+        v->addLayout(tabs);
+
+        list_ = new QListWidget;
+        list_->setObjectName("tuneList");
+        list_->setItemDelegate(new TuneDelegate(list_));
+        list_->setMouseTracking(true);
+        list_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        list_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+        connect(list_, &QListWidget::itemClicked, this, [this](QListWidgetItem* it) { choose(it); });
+        v->addWidget(list_, 1);
+
+        footer_ = new QHBoxLayout;
+        auto link = [this](const QString& text, std::function<void()>* action) {
+            auto* b = new QPushButton(text);
+            b->setProperty("link", "1");
+            b->setFocusPolicy(Qt::NoFocus);
+            b->setCursor(Qt::PointingHandCursor);
+            connect(b, &QPushButton::clicked, this, [this, action] {
+                hide();
+                if (*action)
+                    (*action)();
+            });
+            footer_->addWidget(b);
+            return b;
+        };
+        link("✎ Write my own tune", &writeOwn);
+        footer_->addStretch(1);
+        folderLink_ = link("Open my songs folder…", &openFolder);
+        reloadLink_ = link("Reload songs", &reload);
+        v->addLayout(footer_);
+        resize(560, 520);
+    }
+
+    void setEntries(QVector<TuneEntry> entries)
+    {
+        entries_ = std::move(entries);
+        int counts[3] = {0, 0, 0};
+        for (const auto& e : entries_)
+            ++counts[e.category];
+        for (int c = 0; c < 3; ++c)
+            group_->button(c)->setText(QString("%1  %2").arg(kTuneCategories[c]).arg(counts[c]));
+    }
+
+    // Opens under `anchor` on the tab holding `current`, with it selected.
+    void popup(QWidget* anchor, QPoint current)
+    {
+        current_ = current;
+        for (const auto& e : entries_)
+            if (e.data == current)
+                category_ = e.category;
+        search_->clear();
+        fill();
+        QPoint pos = anchor->mapToGlobal(QPoint(0, anchor->height() + 2));
+        if (const QScreen* screen = anchor->screen()) {
+            const QRect avail = screen->availableGeometry();
+            pos.setX(std::min(pos.x(), avail.right() - width()));
+            pos.setY(std::min(pos.y(), avail.bottom() - height()));
+        }
+        move(pos);
+        show();
+        search_->setFocus();
+    }
+
+protected:
+    bool eventFilter(QObject* o, QEvent* e) override
+    {
+        if (o == search_ && e->type() == QEvent::KeyPress) {
+            auto* k = static_cast<QKeyEvent*>(e);
+            switch (k->key()) {
+            case Qt::Key_Down: step(1); return true;
+            case Qt::Key_Up: step(-1); return true;
+            case Qt::Key_PageDown: step(8); return true;
+            case Qt::Key_PageUp: step(-8); return true;
+            case Qt::Key_Return:
+            case Qt::Key_Enter: choose(list_->currentItem()); return true;
+            case Qt::Key_Tab:
+            case Qt::Key_Backtab: {
+                // Tab moves between categories.
+                category_ = (category_ + (k->key() == Qt::Key_Tab ? 1 : 2)) % 3;
+                search_->clear();
+                fill();
+                return true;
+            }
+            default: break;
+            }
+        }
+        return QFrame::eventFilter(o, e);
+    }
+
+private:
+    void fill()
+    {
+        const QString q = search_->text().trimmed();
+        const bool searching = !q.isEmpty();
+        for (int c = 0; c < 3; ++c)
+            group_->button(c)->setChecked(!searching && c == category_);
+        folderLink_->setVisible(searching || category_ == 0);
+        reloadLink_->setVisible(searching || category_ == 0);
+
+        list_->clear();
+        QListWidgetItem* select = nullptr;
+        for (int c = 0; c < 3; ++c) {
+            if (!searching && c != category_)
+                continue;
+            bool headed = false;
+            for (const auto& e : entries_) {
+                if (e.category != c)
+                    continue;
+                if (searching && !e.title.contains(q, Qt::CaseInsensitive) && !e.detail.contains(q, Qt::CaseInsensitive))
+                    continue;
+                if (searching && !headed) {
+                    auto* h = new QListWidgetItem(kTuneCategories[c]);
+                    h->setData(kRoleHeading, true);
+                    h->setFlags(Qt::NoItemFlags);
+                    list_->addItem(h);
+                    headed = true;
+                }
+                auto* it = new QListWidgetItem(e.title);
+                it->setData(kRoleDetail, e.detail);
+                it->setData(kRoleData, e.data);
+                it->setData(Qt::UserRole, e.data == current_); // bold: what's loaded now
+                it->setToolTip(e.detail);
+                list_->addItem(it);
+                if (e.data == current_ || (searching && !select))
+                    select = it;
+            }
+        }
+        if (list_->count() == 0) {
+            auto* none = new QListWidgetItem(QString("Nothing matches “%1”").arg(q));
+            none->setData(kRoleHeading, true);
+            none->setFlags(Qt::NoItemFlags);
+            list_->addItem(none);
+        }
+        if (!select)
+            for (int i = 0; i < list_->count() && !select; ++i)
+                if (list_->item(i)->flags() & Qt::ItemIsSelectable)
+                    select = list_->item(i);
+        if (select) {
+            list_->setCurrentItem(select);
+            list_->scrollToItem(select, QAbstractItemView::PositionAtCenter);
+        }
+    }
+
+    void step(int by)
+    {
+        int row = list_->currentRow();
+        const int dir = by > 0 ? 1 : -1;
+        for (int n = std::abs(by); n > 0;) {
+            const int next = row + dir;
+            if (next < 0 || next >= list_->count())
+                break;
+            row = next;
+            if (list_->item(row)->flags() & Qt::ItemIsSelectable)
+                --n;
+        }
+        if (row >= 0 && row < list_->count() && (list_->item(row)->flags() & Qt::ItemIsSelectable))
+            list_->setCurrentRow(row);
+    }
+
+    void choose(QListWidgetItem* it)
+    {
+        if (!it || !(it->flags() & Qt::ItemIsSelectable))
+            return;
+        const QPoint d = it->data(kRoleData).toPoint();
+        hide();
+        if (picked)
+            picked(d);
+    }
+
+    QLineEdit* search_;
+    QButtonGroup* group_;
+    QListWidget* list_;
+    QHBoxLayout* footer_;
+    QPushButton *folderLink_, *reloadLink_;
+    QVector<TuneEntry> entries_;
+    int category_ = 0;
+    QPoint current_;
+};
+
 // ------------------------------------------------------------------ window
 
 class LeadSheetWindow : public QMainWindow {
@@ -966,6 +1296,10 @@ protected:
             s_->toggle();
             return;
         }
+        if (e->key() == Qt::Key_Slash || (e->key() == Qt::Key_K && (e->modifiers() & Qt::ControlModifier))) {
+            openTunePicker();
+            return;
+        }
         QMainWindow::keyPressEvent(e);
     }
     void closeEvent(QCloseEvent* e) override
@@ -999,31 +1333,33 @@ private:
         tb->addSeparator();
 
         label("Tune");
-        tune_ = new QComboBox;
-        for (int i = 0; i < progressionTemplates().size(); ++i)
-            tune_->addItem(progressionTemplates()[i].name, QVariant::fromValue(QPoint(Progression, i)));
-        tune_->addItem("My Tune (click bars to write it)", QVariant::fromValue(QPoint(Progression, kCustomProgression)));
-        tune_->insertSeparator(tune_->count());
-        tune_->addItem("Exercise: vamp on one chord", QVariant::fromValue(QPoint(OneChord, 0)));
-        tune_->addItem("Exercise: one chord round the keys", QVariant::fromValue(QPoint(MovingChord, 0)));
-        tune_->addItem("Exercise: random changes", QVariant::fromValue(QPoint(RandomChanges, 0)));
-        tune_->addItem("Exercise: dealer's choice", QVariant::fromValue(QPoint(Dealer, 0)));
+        // The tune button opens a searchable picker (songs, progressions, exercises).
+        tune_ = new TuneButton;
+        tune_->setObjectName("tune");
         tune_->setFocusPolicy(Qt::NoFocus);
-        connect(tune_, &QComboBox::activated, this, [this] {
-            const QPoint d = tune_->currentData().toPoint();
-            switch (TuneKind(d.x())) {
-            case Progression:
-                s_->practice.progression = d.y();
-                s_->practice.mode = cycle_->isChecked() ? Mode::CycledProgression : Mode::FixedProgression;
-                break;
-            case OneChord: s_->practice.mode = Mode::FixedChord; break;
-            case MovingChord: s_->practice.mode = Mode::CycledChord; break;
-            case RandomChanges: s_->practice.mode = Mode::RandomChord; break;
-            case Dealer: s_->deal(); break;
-            }
-            changed();
-        });
+        tune_->setCursor(Qt::PointingHandCursor);
+        tune_->setMinimumWidth(250);
+        tune_->setToolTip("Choose a song, progression or exercise (Ctrl+K or /)");
+        tune_->setStyleSheet("QPushButton { background: #f6f0e1; color: #1d1a16; border: 1px solid #cfc4a8;"
+                             "  border-radius: 3px; padding: 5px 30px 5px 10px; text-align: left; font-weight: bold; }"
+                             "QPushButton:hover { background: #fffdf6; border-color: #b9b09c; }");
+        connect(tune_, &QPushButton::clicked, this, &LeadSheetWindow::openTunePicker);
         tb->addWidget(tune_);
+        picker_ = new TunePicker(this);
+        picker_->picked = [this](QPoint d) { chooseTune(d); };
+        picker_->openFolder = [this] { openSongsFolder(); };
+        picker_->reload = [this] {
+            reloadSongs();
+            picker_->setEntries(tuneEntries());
+            statusLabel_->setText(songErrors().isEmpty() ? QString("%1 songs loaded.").arg(songLibrary().size())
+                                                         : "Couldn't read: " + songErrors().join("; "));
+            changed();
+        };
+        picker_->writeOwn = [this] {
+            chooseTune(QPoint(Progression, kCustomProgression));
+            statusLabel_->setText("Click any bar to rewrite it, or type the whole tune in ⚙ Settings → Harmony.");
+        };
+        picker_->setEntries(tuneEntries());
 
         quality_ = new QComboBox;
         for (const auto& q : theory::qualities())
@@ -1197,7 +1533,7 @@ private:
         keyAction_->setVisible(m != Mode::RandomChord && m != Mode::DealersChoice);
         cycleAction_->setVisible(prog);
         {
-            const QSignalBlocker b1(quality_), b2(cycle_), b3(tempo_), b4(feel_), b5(tune_), b6(guides_), b7(call_),
+            const QSignalBlocker b1(quality_), b2(cycle_), b3(tempo_), b4(feel_), b6(guides_), b7(call_),
                 b8(instrument_);
             quality_->setCurrentIndex(s_->practice.quality);
             cycle_->setChecked(m == Mode::CycledProgression);
@@ -1205,6 +1541,8 @@ private:
             const int f = feelIndex(*s_);
             feel_->setCurrentIndex(f >= 0 ? f : feel_->count() - 1);
             QPoint want(Progression, s_->practice.progression);
+            if (s_->practice.progression == kSongProgression)
+                want = QPoint(SongTune, songIndex(s_->practice.song));
             if (m == Mode::FixedChord)
                 want = QPoint(OneChord, 0);
             else if (m == Mode::CycledChord)
@@ -1213,7 +1551,12 @@ private:
                 want = QPoint(RandomChanges, 0);
             else if (m == Mode::DealersChoice)
                 want = QPoint(Dealer, 0);
-            tune_->setCurrentIndex(std::max(0, tune_->findData(QVariant::fromValue(want))));
+            currentTune_ = want;
+            QString name = s_->materialName();
+            for (const auto& e : tuneEntries())
+                if (e.data == want)
+                    name = e.title;
+            tune_->setText(name);
             guides_->setChecked(showGuides_);
             call_->setChecked(s_->trainer.callResponse);
             instrument_->setCurrentIndex(std::max(0, instrument_->findData(s_->transpose)));
@@ -1221,6 +1564,94 @@ private:
         if (settings_ && settings_->isVisible())
             settings_->sync();
         refreshTitle();
+    }
+
+    // Everything the Tune picker offers.
+    static QVector<TuneEntry> tuneEntries()
+    {
+        QVector<TuneEntry> out;
+        const auto& songs = songLibrary();
+        for (int i = 0; i < songs.size(); ++i) {
+            const Song& s = songs[i];
+            QStringList d;
+            if (!s.composer.isEmpty())
+                d << s.composer;
+            d << theory::noteName(s.key) + (s.minor ? " minor" : "");
+            if (s.beatsPerBar != 4 || s.beatUnit != 4)
+                d << QString("%1/%2").arg(s.beatsPerBar).arg(s.beatUnit);
+            out.push_back({s.title, d.join(" · "), 0, QPoint(SongTune, i)});
+        }
+        const auto& t = progressionTemplates();
+        for (int i = 0; i < t.size(); ++i)
+            out.push_back({t[i].name, t[i].romans, 1, QPoint(Progression, i)});
+        out.push_back({"My Tune", "your own changes: click bars on the page to write them", 1,
+                       QPoint(Progression, kCustomProgression)});
+        out.push_back({"Vamp on one chord", "one chord, as long as you like", 2, QPoint(OneChord, 0)});
+        out.push_back({"One chord round the keys", "a chord quality moving by 4ths, 5ths…", 2, QPoint(MovingChord, 0)});
+        out.push_back({"Random changes", "a new random chord every few bars", 2, QPoint(RandomChanges, 0)});
+        out.push_back({"Dealer's choice", "the app picks the tune, key, meter and tempo", 2, QPoint(Dealer, 0)});
+        return out;
+    }
+
+    void openTunePicker() { picker_->popup(tune_, currentTune_); }
+
+    void chooseTune(QPoint d)
+    {
+        switch (TuneKind(d.x())) {
+        case Progression:
+            s_->practice.progression = d.y();
+            s_->practice.mode = cycle_->isChecked() ? Mode::CycledProgression : Mode::FixedProgression;
+            break;
+        case OneChord: s_->practice.mode = Mode::FixedChord; break;
+        case MovingChord: s_->practice.mode = Mode::CycledChord; break;
+        case RandomChanges: s_->practice.mode = Mode::RandomChord; break;
+        case Dealer: s_->deal(); break;
+        case SongTune: loadSong(songLibrary().value(d.y()).id); break;
+        }
+        changed();
+    }
+
+    // Sets the session up to play a song in its own key, tempo, meter and feel.
+    void loadSong(const QString& id)
+    {
+        const Song* song = findSong(id);
+        if (!song)
+            return;
+        PracticeSettings& p = s_->practice;
+        p.progression = kSongProgression;
+        p.song = song->id;
+        p.key = song->key;
+        p.mode = cycle_->isChecked() ? Mode::CycledProgression : Mode::FixedProgression;
+        if (song->bpm > 0)
+            s_->timing.bpm = song->bpm;
+        s_->timing.beatsPerBar = song->beatsPerBar;
+        s_->timing.beatUnit = song->beatUnit;
+        s_->timing.grouping = song->grouping;
+        int feel = feelIndexByName(song->feel);
+        if (feel < 0 && song->beatsPerBar == 3)
+            feel = feelIndexByName("Waltz");
+        if (feel >= 0)
+            applyFeel(*s_, feel);
+    }
+
+    static int feelIndexByName(const QString& name)
+    {
+        for (int i = 0; i < feels().size(); ++i)
+            if (QString::fromUtf8(feels()[i].name).compare(name, Qt::CaseInsensitive) == 0)
+                return i;
+        return -1;
+    }
+
+    void openSongsFolder()
+    {
+        const QString dir = userSongsDir();
+        QDir().mkpath(dir);
+        // A starting point: copy the format guide in the first time.
+        const QString guide = dir + "/README.md";
+        if (!QFile::exists(guide))
+            QFile::copy(":/songs/README.md", guide);
+        QDesktopServices::openUrl(QUrl::fromLocalFile(dir));
+        statusLabel_->setText("Add .txt files there, then choose Reload songs.");
     }
 
     void refreshTitle()
@@ -1236,6 +1667,9 @@ private:
         sheet_->title = title;
         const int f = feelIndex(*s_);
         QString sub = QString("%1  (♩ = %2)").arg(f >= 0 ? feels()[f].name : "Medium").arg(int(s_->isPlaying() ? s_->bpm() : s_->timing.bpm));
+        if (m != Mode::DealersChoice && s_->practice.progression == kSongProgression)
+            if (const Song* song = findSong(s_->practice.song); song && !song->composer.isEmpty())
+                sub = song->composer + "  ·  " + sub;
         if (m == Mode::DealersChoice)
             sub = s_->dealDescription().section('\n', 0, 0);
         else if (s_->timing.beatsPerBar != 4 || s_->timing.beatUnit != 4)
@@ -1426,7 +1860,10 @@ private:
     Sheet* sheet_;
     bool showGuides_ = true;
     QPushButton* play_;
-    QComboBox *tune_, *quality_, *key_, *feel_, *instrument_;
+    QPushButton* tune_;
+    TunePicker* picker_;
+    QPoint currentTune_;
+    QComboBox *quality_, *key_, *feel_, *instrument_;
     QAction *qualityAction_, *keyLabel_, *keyAction_, *cycleAction_;
     QCheckBox *cycle_, *guides_, *call_;
     QSpinBox* tempo_;

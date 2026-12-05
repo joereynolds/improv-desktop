@@ -16,6 +16,7 @@
 #include "designs/designs.h"
 #include "designs/routine.h"
 #include "designs/session.h"
+#include "generator.h"
 
 class TestLeadSheet : public QObject {
     Q_OBJECT
@@ -125,6 +126,116 @@ private slots:
                 }
             }
         }
+    }
+
+    // The tune picker: tabs, search across categories, keyboard, and nothing-found.
+    void tunePicker()
+    {
+        QSettings().clear();
+        QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+        w->resize(1300, 900);
+        w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        auto* s = w->findChild<Session*>();
+        auto* picker = w->findChild<QFrame*>("tunePicker");
+        auto* box = picker->findChild<QLineEdit*>("tuneSearch");
+        auto* list = picker->findChild<QListWidget*>("tuneList");
+
+        // "/" opens it on the tab of what's loaded (a progression), with it selected.
+        QTest::keyClick(w.get(), Qt::Key_Slash);
+        QTRY_VERIFY(picker->isVisible());
+        QCOMPARE(list->currentItem()->text(), QString("Major ii–V–I"));
+        QTest::qWait(100);
+        shot(picker, "tune-picker-progressions");
+
+        // Tab to the songs.
+        QTest::keyClick(box, Qt::Key_Backtab);
+        QCOMPARE(list->item(0)->text(), QString("All the Things You Are"));
+        shot(picker, "tune-picker-songs");
+
+        // Searching covers every category, under headings.
+        QTest::keyClicks(box, "blue");
+        QStringList shown;
+        for (int i = 0; i < list->count(); ++i)
+            shown << list->item(i)->text();
+        QVERIFY(shown.contains("Blue Bossa"));
+        QVERIFY(shown.contains("12-bar jazz blues"));
+        QVERIFY(shown.contains("Progressions"));
+        shot(picker, "tune-picker-search");
+
+        // Down arrow skips headings; Enter picks.
+        box->clear();
+        QTest::keyClicks(box, "random");
+        QTest::keyClick(box, Qt::Key_Return);
+        QCOMPARE(s->practice.mode, Mode::RandomChord);
+        QVERIFY(w->findChild<QPushButton*>("tune")->text().startsWith("Random changes"));
+
+        QTest::keyClick(w.get(), Qt::Key_K, Qt::ControlModifier);
+        QTRY_VERIFY(picker->isVisible());
+        QTest::keyClicks(box, "zzzz");
+        QCOMPARE(list->count(), 1);
+        QVERIFY(!(list->item(0)->flags() & Qt::ItemIsSelectable));
+        QTest::keyClick(box, Qt::Key_Return); // nothing to pick: stays open
+        QVERIFY(picker->isVisible());
+        QTest::keyClick(box, Qt::Key_Escape);
+        QTRY_VERIFY(!picker->isVisible());
+        QCOMPARE(s->practice.mode, Mode::RandomChord);
+    }
+
+    // Songs from songs/ appear in the Tune menu and load with their own key, tempo, meter and feel.
+    void songs()
+    {
+        QSettings().clear();
+        QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+        w->resize(1300, 900);
+        w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        auto* s = w->findChild<Session*>();
+        auto* tune = w->findChild<QPushButton*>("tune");
+        QVERIFY(tune);
+        // Like a person: open the picker, type part of the name, press Enter.
+        auto pick = [&](const QString& search) {
+            tune->click();
+            auto* picker = w->findChild<QFrame*>("tunePicker");
+            QTRY_VERIFY(picker->isVisible());
+            auto* box = picker->findChild<QLineEdit*>("tuneSearch");
+            QTest::keyClicks(box, search);
+            QTest::keyClick(box, Qt::Key_Return);
+            QVERIFY(!picker->isVisible());
+        };
+
+        pick("autumn");
+        QCOMPARE(s->practice.progression, kSongProgression);
+        QCOMPARE(s->practice.song, QString("autumn-leaves"));
+        QCOMPARE(s->practice.key, 7);
+        QCOMPARE(s->timing.bpm, 132.0);
+        QTest::qWait(100);
+        QVERIFY(tune->text().startsWith("Autumn Leaves"));
+        shot(w.get(), "song-autumn-leaves");
+        s->start();
+        QTRY_VERIFY_WITH_TIMEOUT(s->hasChord(), 6000);
+        QCOMPARE(s->name(s->current().chord), QString("Cm7"));
+        QTest::qWait(1500);
+        shot(w.get(), "song-playing");
+        s->stop();
+
+        pick("take f");
+        QCOMPARE(s->timing.beatsPerBar, 5);
+        QCOMPARE(s->timing.grouping, (QVector<int>{3, 2}));
+        QTest::qWait(100);
+        shot(w.get(), "song-take-five");
+
+        pick("kern"); // composers are searchable too
+        QTest::qWait(100);
+        shot(w.get(), "song-all-the-things");
+
+        // The song survives a restart.
+        w->close();
+        QScopedPointer<QMainWindow> w2(designs::createLeadSheetWindow());
+        auto* s2 = w2->findChild<Session*>();
+        QCOMPARE(s2->practice.progression, kSongProgression);
+        QCOMPARE(s2->practice.song, QString("all-the-things-you-are"));
+        QVERIFY(w2->findChild<QPushButton*>("tune")->text().startsWith("All the Things You Are"));
     }
 
     // Every length from 5 minutes to 2 hours adds up exactly, with more exercises for longer routines.

@@ -1,0 +1,10 @@
+title: So What
+composer: Miles Davis
+key: Dm
+tempo: 136
+feel: Swing
+
+A: Dm7 | % | % | % | % | % | % | % |
+A: Dm7 | % | % | % | % | % | % | % |
+B: Ebm7 | % | % | % | % | % | % | % |
+A: Dm7 | % | % | % | % | % | % | % |

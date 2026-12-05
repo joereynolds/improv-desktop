@@ -1,0 +1,10 @@
+title: Cantaloupe Island
+composer: Herbie Hancock
+key: Fm
+tempo: 112
+feel: Funk
+
+Fm7 | % | % | % |
+Db7 | % | % | % |
+Dm7 | % | % | % |
+Fm7 | % | % | % |

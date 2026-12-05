@@ -1,6 +1,7 @@
 #include "session.h"
 
 #include "audioengine.h"
+#include "songs.h"
 
 #include <QSettings>
 
@@ -191,10 +192,13 @@ QString Session::materialName() const
     switch (p.mode) {
     case Mode::FixedProgression:
     case Mode::CycledProgression:
-        if (!current_.progressionName.isEmpty())
+        if (isPlaying() && !current_.progressionName.isEmpty())
             return current_.progressionName;
         if (p.progression >= 0)
             return progressionTemplates().value(p.progression).name;
+        if (p.progression == kSongProgression)
+            if (const Song* song = findSong(p.song))
+                return song->title;
         return p.customName.isEmpty() ? QString("Custom progression") : p.customName;
     case Mode::FixedChord: return name({p.key, p.quality});
     case Mode::CycledChord:
@@ -276,6 +280,7 @@ void Session::save(QSettings& st) const
     st.setValue("key", p.key);
     st.setValue("quality", theory::qualities()[p.quality].id);
     st.setValue("progression", p.progression);
+    st.setValue("song", p.song);
     st.setValue("customProgression", p.customProgression);
     st.setValue("customName", p.customName);
     st.setValue("cycleInterval", p.cycleInterval);
@@ -323,7 +328,10 @@ void Session::load(QSettings& st)
     p.key = theory::mod12(st.value("key", p.key).toInt());
     p.quality = std::max(0, theory::qualityIndex(st.value("quality", theory::qualities()[p.quality].id).toString()));
     p.progression = st.value("progression", p.progression).toInt();
-    if (p.progression != kCustomProgression && (p.progression < 0 || p.progression >= progressionTemplates().size()))
+    p.song = st.value("song", p.song).toString();
+    if (p.progression == kSongProgression ? !findSong(p.song)
+                                          : p.progression != kCustomProgression
+                                                && (p.progression < 0 || p.progression >= progressionTemplates().size()))
         p.progression = 0;
     p.customProgression = st.value("customProgression", p.customProgression).toString();
     p.customName = st.value("customName", p.customName).toString();

@@ -17,13 +17,15 @@ enum class Mode {
 };
 
 constexpr int kCustomProgression = -1;
+constexpr int kSongProgression = -2; // PracticeSettings::song names a song from songLibrary()
 constexpr int kRandomInterval = 0; // cycle interval value meaning "pick a random interval each time"
 
 struct PracticeSettings {
     Mode mode = Mode::FixedProgression;
     int key = 0;              // pitch class
     int quality = 0;          // fixed/cycled chord quality
-    int progression = 0;      // index into progressionTemplates(), or kCustomProgression
+    int progression = 0;      // index into progressionTemplates(), or kCustomProgression or kSongProgression
+    QString song;             // song id (file name) when progression == kSongProgression
     QString customProgression = "Dm7 G7 | Cmaj7 | % |";
     QString customName;       // display name for a saved custom progression
     int cycleInterval = 5;    // semitones (5 = up a 4th = circle of 4ths); kRandomInterval = random

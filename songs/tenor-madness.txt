@@ -1,0 +1,9 @@
+title: Tenor Madness
+composer: Sonny Rollins
+key: Bb
+tempo: 170
+feel: Swing
+
+Bb7 | Eb7 | Bb7 | Fm7 Bb7 |
+Eb7 | Edim7 | Bb7 | G7 |
+Cm7 | F7 | Bb7 G7 | Cm7 F7 |

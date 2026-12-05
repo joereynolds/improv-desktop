@@ -25,9 +25,13 @@ add_library(improvcore STATIC
   src/synth.cpp
   src/rhythm.cpp
   src/practicelog.cpp
+  src/songs.cpp
 )
 target_include_directories(improvcore PUBLIC src)
 target_link_libraries(improvcore PUBLIC Qt6::Core Qt6::Multimedia)
+# Songs are plain-text files in songs/, built into the app (new files are picked up on the next build).
+file(GLOB SONG_FILES CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} songs/*.txt)
+qt_add_resources(improvcore "songs" PREFIX "/songs" BASE songs FILES ${SONG_FILES} songs/README.md)
 
 # Everything except main() so the UI can be smoke-tested.
 add_library(improvui STATIC

@@ -4,6 +4,8 @@
 #include <algorithm>
 #include <cmath>
 
+#include "songs.h"
+
 using theory::Chord;
 
 Generator::Generator(const PracticeSettings& settings, int beatsPerBar, quint32 seed)
@@ -14,7 +16,16 @@ Generator::Generator(const PracticeSettings& settings, int beatsPerBar, quint32 
 
     if (s_.mode == Mode::FixedProgression || s_.mode == Mode::CycledProgression) {
         const auto& templates = progressionTemplates();
-        if (s_.progression == kCustomProgression) {
+        if (s_.progression == kSongProgression) {
+            if (const Song* song = findSong(s_.song)) {
+                steps_ = song->steps; // relative to the song's key, so it plays in any key
+                progressionName_ = song->title;
+            } else {
+                error_ = QString("Song not found: \"%1\"").arg(s_.song);
+                steps_ = templates.first().steps;
+                progressionName_ = templates.first().name;
+            }
+        } else if (s_.progression == kCustomProgression) {
             ParseResult parsed = parseProgression(s_.customProgression);
             if (!parsed.error.isEmpty() || parsed.steps.isEmpty()) {
                 error_ = parsed.error.isEmpty() ? QString("Progression is empty") : parsed.error;

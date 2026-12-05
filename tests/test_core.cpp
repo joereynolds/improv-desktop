@@ -3,6 +3,7 @@
 #include "generator.h"
 #include "practicelog.h"
 #include "rhythm.h"
+#include "songs.h"
 #include "progressions.h"
 #include "theory.h"
 
@@ -351,6 +352,102 @@ private slots:
         QCOMPARE(parseGrouping("2+3", 5), (QVector<int>{2, 3}));
         QVERIFY(parseGrouping("2+2", 5).isEmpty());
         QVERIFY(parseGrouping("a+b", 5).isEmpty());
+    }
+
+    // Every file in songs/ must load: a typo in a contributed song fails the build's tests.
+    void builtInSongsLoad()
+    {
+        QStandardPaths::setTestModeEnabled(true); // ignore the developer's own songs folder
+        reloadSongs();
+        for (const QString& e : songErrors())
+            qWarning("%s", qPrintable(e));
+        QVERIFY(songErrors().isEmpty());
+        QVERIFY(songLibrary().size() >= 15);
+        for (const Song& s : songLibrary()) {
+            QVERIFY2(!s.title.isEmpty() && !s.composer.isEmpty(), qPrintable(s.id));
+            QVERIFY2(s.bpm > 0, qPrintable(s.id));
+            QVERIFY2(songBars(s) >= 8, qPrintable(s.id));
+            // Every bar is filled exactly: no fractional bar at the end.
+            QVERIFY2(qFuzzyCompare(songBars(s), std::round(songBars(s))), qPrintable(s.id));
+        }
+        const Song* giant = findSong("giant-steps");
+        QVERIFY(giant);
+        QCOMPARE(songBars(*giant), 16.0);
+        QCOMPARE(giant->key, 11); // B
+        QCOMPARE(findSong("all-the-things-you-are") ? songBars(*findSong("all-the-things-you-are")) : 0.0, 36.0);
+        QVERIFY(findSong("autumn-leaves")->minor);
+        // Sorted by title, ignoring "The".
+        for (int i = 1; i < songLibrary().size(); ++i)
+            QVERIFY(QString::localeAwareCompare(songLibrary()[i - 1].title, songLibrary()[i].title) <= 0
+                    || songLibrary()[i - 1].title.startsWith("The "));
+    }
+
+    void songFormat()
+    {
+        const Song s = parseSong("# a comment line\n"
+                                 "title: Test Tune\n"
+                                 "composer: Nobody\n"
+                                 "key: F# minor\n"
+                                 "tempo: 140\n"
+                                 "time: 5/4\n"
+                                 "grouping: 3+2\n"
+                                 "feel: Bossa\n"
+                                 "\n"
+                                 "A: F#m7 B7 | %\n" // no closing bar line
+                                 "Bridge: Gmaj7 |\n",
+                                 "test-tune");
+        QVERIFY2(s.error.isEmpty(), qPrintable(s.error));
+        QCOMPARE(s.title, QString("Test Tune"));
+        QCOMPARE(s.key, 6);
+        QVERIFY(s.minor);
+        QCOMPARE(s.bpm, 140);
+        QCOMPARE(s.beatsPerBar, 5);
+        QCOMPARE(s.grouping, (QVector<int>{3, 2}));
+        QCOMPARE(s.feel, QString("Bossa"));
+        QCOMPARE(songBars(s), 3.0);
+        QCOMPARE(s.steps.size(), 5); // F#m7 B7 | F#m7 B7 | Gmaj7
+        QCOMPARE(s.steps[0].offset, 0); // relative to F#
+        QCOMPARE(s.steps[1].offset, 5); // B
+        QCOMPARE(s.steps[4].offset, 1); // G
+        QCOMPARE(s.steps[0].section, QString("A"));
+        QCOMPARE(s.steps[4].section, QString("Bridge"));
+
+        // No key: the first chord is home.
+        QCOMPARE(parseSong("Dm7 G7 | Cmaj7 |", "x").key, 2);
+        QCOMPARE(parseSong("Dm7 G7 | Cmaj7 |", "x").title, QString("x"));
+
+        // Mistakes are reported, not guessed at.
+        QVERIFY(!parseSong("key: H\nC |", "x").error.isEmpty());
+        QVERIFY(!parseSong("Cmaj7 | Xyz7 |", "x").error.isEmpty());
+        QVERIFY(!parseSong("time: 4/3\nC |", "x").error.isEmpty());
+        QVERIFY(!parseSong("time: 5/4\ngrouping: 2+2\nC |", "x").error.isEmpty());
+        QVERIFY(!parseSong("title: Empty\n", "x").error.isEmpty());
+    }
+
+    // A song plays in whatever key you choose, and round the keys moves it.
+    void songsPlayInAnyKey()
+    {
+        PracticeSettings p;
+        p.mode = Mode::FixedProgression;
+        p.progression = kSongProgression;
+        p.song = "autumn-leaves";
+        p.key = 7; // as written: G minor
+        Generator g(p, 4, 1);
+        ChordEvent e = g.next();
+        QCOMPARE(theory::chordName(e.chord), QString("Cm7"));
+        QCOMPARE(e.progressionName, QString("Autumn Leaves"));
+        QCOMPARE(e.step, 0);
+        QCOMPARE(e.progression.first().section, QString("A"));
+
+        p.key = 2; // D minor
+        Generator d(p, 4, 1);
+        QCOMPARE(theory::chordName(d.next().chord), QString("Gm7"));
+        QCOMPARE(theory::chordName(d.next().chord), QString("C7"));
+
+        p.song = "no-such-song";
+        Generator missing(p, 4, 1);
+        QVERIFY(!missing.error().isEmpty());
+        QVERIFY(missing.next().beats > 0); // still plays something
     }
 
     void dealerProducesValidSessions()

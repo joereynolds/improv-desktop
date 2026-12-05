@@ -1,0 +1,9 @@
+title: Mr. P.C.
+composer: John Coltrane
+key: Cm
+tempo: 240
+feel: Swing
+
+Cm7 | % | % | % |
+Fm7 | % | Cm7 | % |
+Ab7 | G7 | Cm7 | G7alt |

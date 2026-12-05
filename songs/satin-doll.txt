@@ -1,0 +1,10 @@
+title: Satin Doll
+composer: Duke Ellington, Billy Strayhorn
+key: C
+tempo: 126
+feel: Swing
+
+A: Dm7 G7 | Dm7 G7 | Em7 A7 | Em7 A7 | Am7 D7 | Abm7 Db7 | C6 | % |
+A: Dm7 G7 | Dm7 G7 | Em7 A7 | Em7 A7 | Am7 D7 | Abm7 Db7 | C6 | % |
+B: Gm7 C7 | Gm7 C7 | Fmaj7 | % | Am7 D7 | Am7 D7 | Dm7 | G7 |
+A: Dm7 G7 | Dm7 G7 | Em7 A7 | Em7 A7 | Am7 D7 | Abm7 Db7 | C6 | % |

@@ -1,0 +1,9 @@
+title: Song for My Father
+composer: Horace Silver
+key: Fm
+tempo: 120
+feel: Bossa
+
+A: Fm7 | % | Eb7 | % | Db7 | C7 | Fm7 | % |
+A: Fm7 | % | Eb7 | % | Db7 | C7 | Fm7 | % |
+B: Eb7 | % | Fm7 | % | Eb7 | Db7 C7 | Fm7 | % |
