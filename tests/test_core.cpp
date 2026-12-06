@@ -3,6 +3,7 @@
 #include "generator.h"
 #include "practicelog.h"
 #include "rhythm.h"
+#include "scales.h"
 #include "setlist.h"
 #include "songs.h"
 #include "progressions.h"
@@ -353,6 +354,90 @@ private slots:
         QCOMPARE(parseGrouping("2+3", 5), (QVector<int>{2, 3}));
         QVERIFY(parseGrouping("2+2", 5).isEmpty());
         QVERIFY(parseGrouping("a+b", 5).isEmpty());
+    }
+
+    // Scales: spelling, patterns, and how a pass fits the vamp.
+    void scalePractice()
+    {
+        auto names = [](const QVector<scales::Note>& notes) {
+            QStringList out;
+            for (const auto& n : notes)
+                out << n.name;
+            return out.join(" ");
+        };
+        const auto& dorian = scales::all()[scales::indexOf("dorian")];
+        QCOMPARE(names(scales::spell(dorian, 2)), QString("D E F G A B C"));
+        QCOMPARE(names(scales::spell(scales::all()[scales::indexOf("major")], 3)), QString("E♭ F G A♭ B♭ C D"));
+        // A root that would need double flats is spelled the other way: F♯ Locrian, not G♭.
+        const auto& locrian = scales::all()[scales::indexOf("locrian")];
+        QCOMPARE(scales::rootName(locrian, 6), QString("F♯"));
+        QCOMPARE(names(scales::spell(locrian, 6)), QString("F♯ G A B C D E"));
+        QCOMPARE(names(scales::spell(scales::all()[scales::indexOf("altered")], 0)), QString("C D♭ D♯ E F♯ A♭ B♭"));
+        QCOMPARE(names(scales::spell(scales::all()[scales::indexOf("blues")], 0)), QString("C E♭ F G♭ G B♭"));
+        // B♭ instruments read concert C major as D major.
+        QCOMPARE(names(scales::spell(scales::all()[scales::indexOf("major")], 0, 2)), QString("D E F♯ G A B C♯"));
+        // Every scale spells with one name per note and matching degrees.
+        for (const auto& s : scales::all()) {
+            QCOMPARE(s.degrees.size(), s.intervals.size());
+            QVERIFY(theory::qualityIndex(s.quality) >= 0);
+            for (int root = 0; root < 12; ++root)
+                for (const auto& n : scales::spell(s, root))
+                    QVERIFY(!n.name.isEmpty());
+        }
+
+        // Patterns on a 7-note scale.
+        auto steps = [](const char* id) { return scales::patternSteps(scales::patternIndex(id), 7); };
+        QCOMPARE(steps("up-down"), (QVector<int>{0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 0}));
+        QCOMPARE(steps("thirds").mid(0, 6), (QVector<int>{0, 2, 1, 3, 2, 4}));
+        QCOMPARE(steps("thirds").size(), 26);
+        QCOMPARE(steps("fours").size(), 40);
+        QCOMPARE(steps("1235").mid(0, 4), (QVector<int>{0, 1, 2, 4}));
+        QCOMPARE(steps("triads").mid(0, 6), (QVector<int>{0, 2, 4, 1, 3, 5}));
+        QCOMPARE(steps("sevenths").mid(0, 4), (QVector<int>{0, 2, 4, 6}));
+
+        // A pass is padded with rests to whole bars; notes past the octave go up.
+        const auto pass = scales::pass(dorian, scales::patternIndex("up-down"), 2, 8);
+        QCOMPARE(pass.size(), 16);
+        QVERIFY(pass.last().name.isEmpty());
+        QCOMPARE(pass[7].name, QString("D"));
+        QCOMPARE(pass[7].midi, pass[0].midi + 12);
+
+        // The vamp follows the scale: Dorian over m7, one pass per chord.
+        PracticeSettings p;
+        p.mode = Mode::CycledChord;
+        p.scale = scales::indexOf("dorian");
+        p.scalePattern = scales::patternIndex("thirds");
+        p.scaleApplyBars = 0;
+        scales::sync(p, 4);
+        QCOMPARE(p.quality, theory::qualityIndex("m6"));
+        QVERIFY(p.drone); // a drone on the root, not a chord vamp
+        QCOMPARE(p.barsPerChord, 4); // 26 eighths
+        p.scaleNotesPerBeat = 1;
+        scales::sync(p, 4);
+        QCOMPARE(p.barsPerChord, 7); // 26 quarters
+        p.scaleApplyBars = 4; // then four bars to improvise
+        scales::sync(p, 4);
+        QCOMPARE(p.barsPerChord, 11);
+        p.mode = Mode::FixedProgression;
+        QVERIFY(!scales::active(p)); // only alongside the chord modes
+
+        // Phrygian drones on m7♭9 (E G B D F), minor 3rd and all. sus♭9 is still a chord you can write.
+        const int susb9 = theory::qualityIndex("7sus4b9");
+        const int m7b9 = theory::qualityIndex("m7b9");
+        QCOMPARE(scales::all()[scales::indexOf("phrygian")].quality, QString("m7b9"));
+        for (const char* text : {"Em7♭9", "E-7b9", "Emin7b9", "Em7(b9)"}) {
+            const auto c = theory::parseChord(QString::fromUtf8(text));
+            QVERIFY2(c && c->root == 4 && c->quality == m7b9, text);
+        }
+        QCOMPARE(theory::chordName({2, m7b9}), QString("Dm7♭9"));
+        QCOMPARE(theory::chordPitchClasses({4, m7b9}), (QVector<int>{4, 7, 11, 2, 5}));
+        QCOMPARE(scales::all()[scales::indexOf("dorian")].quality, QString("m6"));
+        for (const char* text : {"E7sus♭9", "E7susb9", "Esusb9", "E7sus4(b9)"}) {
+            const auto c = theory::parseChord(QString::fromUtf8(text));
+            QVERIFY2(c && c->root == 4 && c->quality == susb9, text);
+        }
+        QCOMPARE(theory::chordName({4, susb9}), QString("E7sus♭9"));
+        QCOMPARE(theory::chordPitchClasses({4, susb9}), (QVector<int>{4, 9, 11, 2, 5}));
     }
 
     // The setlist: add/remove, reorder, and it survives a save and load.

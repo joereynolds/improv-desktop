@@ -29,6 +29,7 @@ public:
     TrainerSettings trainer;
     int transpose = 0; // written = concert + transpose
     bool sharps = false;
+    bool bassClef = false; // scale practice: write the staff in bass clef
     int lookAhead = 3; // chords pencilled in ahead in the exercise modes (0 = only in the last bar)
 
     void apply();

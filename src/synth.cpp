@@ -61,6 +61,8 @@ void SynthDevice::startPlayback(const PracticeSettings& practice, const TimingSe
         queue_.clear();
         pendingRebuild_ = true;
         hasCurrent_ = false;
+        releaseKind(VoiceKind::Drone);
+        droneRoot_ = -1;
         countInTotal_ = std::max(0, timing_.countInBars) * timing_.beatsPerBar;
         countInBeatsLeft_ = countInTotal_;
         samplesToTick_ = 0.0;
@@ -92,6 +94,8 @@ void SynthDevice::stopPlayback()
         releaseKind(VoiceKind::Bass);
         releaseKind(VoiceKind::Lead);
         releaseKind(VoiceKind::Guide);
+        releaseKind(VoiceKind::Drone);
+        droneRoot_ = -1;
     }
     QMutexLocker elock(&eventMutex_);
     events_.clear();
@@ -243,6 +247,30 @@ void SynthDevice::startNextChord(int frameOffset)
     beatInChord_ = 0;
     releaseKind(VoiceKind::Piano);
 
+    // Scale practice: the scale's chord held as a constant drone (m7♭5 for Locrian …): the root low,
+    // the rest of the chord in close position above it (no second root, so a ♭9 doesn't sit a half step from it).
+    // It only changes when the chord does.
+    if (practice_.drone) {
+        const int chordId = current_.chord.root * 100 + current_.chord.quality;
+        if (chordId != droneRoot_) {
+            releaseKind(VoiceKind::Drone);
+            droneRoot_ = chordId;
+            const int low = 43 + theory::mod12(current_.chord.root - 43); // G2..F♯3
+            noteOn(VoiceKind::Drone, low, 0.9f, -1.0);
+            const auto& info = theory::qualities()[current_.chord.quality];
+            const float each = 0.75f / float(std::max<qsizetype>(1, info.intervals.size()));
+            for (int interval : info.intervals) {
+                if (theory::mod12(interval) == 0)
+                    continue;
+                const int pc = theory::mod12(current_.chord.root + interval);
+                noteOn(VoiceKind::Drone, 55 + theory::mod12(pc - 55), each * 2.0f, -1.0); // G3..F♯4
+            }
+        }
+    } else if (droneRoot_ >= 0) {
+        releaseKind(VoiceKind::Drone);
+        droneRoot_ = -1;
+    }
+
     EngineEvent ev;
     ev.type = EngineEventType::ChordChange;
     ev.current = current_;
@@ -374,7 +402,7 @@ void SynthDevice::playClick(int beatInBar, bool countIn)
 
 void SynthDevice::playBass(int)
 {
-    if (mix_.bassStyle == BassStyle::Off || !hasCurrent_)
+    if (mix_.bassStyle == BassStyle::Off || !hasCurrent_ || practice_.drone)
         return;
     const auto& info = theory::qualities()[current_.chord.quality];
     const int root = current_.chord.root;
@@ -429,7 +457,7 @@ void SynthDevice::playBass(int)
 
 void SynthDevice::playComp(bool onBeatTick)
 {
-    if (mix_.comp == CompStyle::Off || !hasCurrent_)
+    if (mix_.comp == CompStyle::Off || !hasCurrent_ || practice_.drone)
         return;
     const double beatSec = secondsPerBeat();
     // On the offbeat tick, onBeat() has already advanced the counters: the beat we're "and"-ing is one back.
@@ -535,7 +563,7 @@ void SynthDevice::playComp(bool onBeatTick)
 
 void SynthDevice::playDrums(bool onBeatTick)
 {
-    if (mix_.drumStyle == DrumStyle::Off || mix_.drums <= 0.001f || !hasCurrent_)
+    if (mix_.drumStyle == DrumStyle::Off || mix_.drums <= 0.001f || !hasCurrent_ || practice_.drone)
         return;
     const int bpb = timing_.beatsPerBar;
     const int beatOfTick = onBeatTick ? beatInBar_ : (beatInBar_ + bpb - 1) % bpb;
@@ -741,6 +769,18 @@ float SynthDevice::renderSample()
             if (v.releaseT >= 0)
                 env *= std::exp(-(v.t - v.releaseT) * 25.0);
             if (v.t > 12.0 || (v.releaseT >= 0 && v.t - v.releaseT > 0.4))
+                v.active = false;
+            break;
+        }
+        case VoiceKind::Drone: {
+            // An organ-like tone that never fades: slow swell, a gentle beat, a long release.
+            const double attack = v.t < 0.4 ? v.t / 0.4 : 1.0;
+            env = attack * (1.0 + 0.04 * std::sin(kTwoPi * 0.3 * v.t));
+            s = std::sin(ph) + 0.4 * std::sin(2 * ph) + 0.15 * std::sin(3 * ph) + 0.06 * std::sin(4 * ph);
+            s *= mix_.chords * 0.11;
+            if (v.releaseT >= 0)
+                env *= std::exp(-(v.t - v.releaseT) * 5.0);
+            if (v.releaseT >= 0 && v.t - v.releaseT > 1.5)
                 v.active = false;
             break;
         }

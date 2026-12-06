@@ -66,8 +66,9 @@ Harmony changes take effect at the next chord. Tempo and mix changes take effect
 
 `make` opens the lead sheet, a fake-book page you practise from. The bar you’re in is highlighted, guide tones are pencilled under the chords, Roman numerals can be pencilled above them (the "numerals" box; off by default, so you work them out yourself), and you click any bar to rewrite it. Exercise modes write the chart as they go. In the exercise modes, the next chords are pencilled in ahead with their guide tones (Settings → Harmony → "Show what's coming": 1–4 chords, or only in the last bar for sight-reading). The page scrolls to follow the current bar.
 
-- **Tune picker:** the Tune button (or `/`, Ctrl+K) opens a searchable list with tabs for Songs, Progressions and Exercises. Type to search titles, composers and changes; arrows and Enter pick; Tab switches tabs.
+- **Tune picker:** the Tune button (or `/`, Ctrl+K) opens a searchable list with tabs for Songs, Setlist, Progressions, Scales and Exercises. Type to search titles, composers and changes; arrows and Enter pick; Tab switches tabs.
 - **Songs:** standards such as Autumn Leaves, Giant Steps, All the Things You Are and Take Five. Each song is a text file in `songs/` (format in `songs/README.md`), built into the app, and plays in any key. Your own song files go in the folder opened by **Open my songs folder…**.
+- **Scales:** the Scales tab in the tune picker has 20 scales: the modes, melodic and harmonic minor, altered, Lydian dominant, both diminished scales, whole tone, pentatonics, blues and bebop dominant. The page shows the scale written out with its degrees, then a pattern on a staff (treble or bass clef, Settings → Display): up and down, in 3rds, groups of 4, 1‑2‑3‑5 cells, triads or 7th arpeggios, in quarters, eighths, triplets or sixteenths, beamed by the beat, with the degrees underneath. The notes of the beat you're on turn red. After each pass come bars of free improvising with the same scale ("then improvise 2/4/8 bars", or pattern only), shown as slashes. The backing is the scale's chord held as a steady drone (m6 for Dorian, m7♭9 for Phrygian, m7♭5 for Locrian, 7alt for Altered …, root low and the rest of the chord above; the Chords volume sets its level), with the click for time. Tick "round the keys" to move key after each pass, with the next key shown. Notes are spelled for your instrument, and the root is spelled sharp or flat, whichever reads more easily (F♯ Locrian, not G♭). Scale sessions are logged by scale, and from 15 minutes Today's routine includes the scale you've practised least this week.
 - **Setlist:** the songs you're working on. Click ＋ next to a song in the tune picker (or press Ctrl+Enter) to add it; ✓ marks songs already in. The **Setlist** tab lists them in order: drag or Ctrl+↑/↓ to reorder, × or Delete to remove. **▶ Practise setlist** plays each song in its own key and tempo for the number of choruses you choose, then moves to the next, with a banner showing the song, the chorus and what's next (Skip and End work like the routine). Saved as `setlist.json` in the app data folder.
 - **Today’s routine** builds a plan from your practice log, starting with your least-practised key. Choose its length, from 5 minutes to 2 hours (remembered between launches). Longer routines get more exercises: about one per 6 minutes, up to 12. Each exercise has − / + buttons that change its length by 5 minutes, and the total follows. It runs on the page with a countdown card, and your own settings come back when it ends.
 - **⚙ Settings** has every option: mix, piano, bass and drum styles, swing, meter and grouping, count-in, trainers, random-chord qualities, writing a tune, and instrument transposition. Changes apply live and are saved between launches.
@@ -99,10 +100,10 @@ Run `make release`. It shows what changed since the last release and asks for th
 ctest --test-dir build --output-on-failure
 ```
 
-- `test_core`: chord parsing and spelling, progression parsing, generators and dealer, and that every file in `songs/` loads.
+- `test_core`: chord parsing and spelling, progression parsing, generators and dealer, scale spelling and patterns, and that every file in `songs/` loads.
 - `test_synth`: renders audio headless and checks beat and chord timing, odd meters, the gap and tempo trainers, and meter changes, then runs every mode and style combination looking for clipping or NaNs.
 - `test_ui`: drives the real window offscreen through every mode. Set `IMPROV_SCREENSHOT_DIR` to save screenshots.
-- `test_leadsheet`: plays the lead sheet, picks tunes through the tune picker, builds and reorders a setlist and plays through it, loads songs, writes a chart from random chords, runs and skips through a routine, switches to the dark theme and screenshots every screen, opens Settings, and checks settings persist.
+- `test_leadsheet`: plays the lead sheet, picks tunes through the tune picker, practises a scale round the keys, builds and reorders a setlist and plays through it, loads songs, writes a chart from random chords, runs and skips through a routine, switches to the dark theme and screenshots every screen, opens Settings, and checks settings persist.
 
 ## Layout
 
@@ -114,6 +115,7 @@ src/rhythm.*         rhythm prompt generator
 src/practicelog.*    practice history (JSON in the app data folder) and weekly summary
 src/songs.*          song files: parser and library (built-in songs/ + the user's folder)
 src/setlist.*      the setlist: songs in order and choruses per song (JSON in the app data folder)
+src/scales.*       scales, patterns and spelling for scale practice
 src/synth.*          real-time sequencer + FM electric piano / bass / click synth (QIODevice)
 src/audioengine.*    audio thread, QAudioSink, latency-compensated UI events
 src/beatwidget.*, rhythmwidget.*, keycoveragewidget.*   display widgets
@@ -123,4 +125,5 @@ src/designs/session.*  UI-agnostic session: engine, live state, logging, saved s
 src/designs/routine.*  daily routine builder (5 min – 2 h)
 src/designs/leadsheet.cpp  the lead-sheet window (default)
 songs/               one text file per song (built into the app)
+resources/fonts/      Noto Music (SIL OFL 1.1, licence alongside): clefs, rests and accidentals for the staff
 ```

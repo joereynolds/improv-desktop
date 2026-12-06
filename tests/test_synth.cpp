@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "synth.h"
+#include "theory.h"
 
 namespace {
 
@@ -325,6 +326,52 @@ private slots:
         for (int i = 0; i < 3; ++i)
             QCOMPARE(heard[i].midi, line[i].midi);
         QVERIFY(rms(r.mono, 0, r.mono.size()) > 0.005);
+    }
+
+    // Scale practice: a drone on the root that holds steady (no piano decay, no bass or drums), and moves with the key.
+    void droneSustains()
+    {
+        Fixture fx;
+        PracticeSettings p;
+        p.mode = Mode::CycledChord;
+        p.barsPerChord = 2;
+        p.quality = theory::qualityIndex("m7b5"); // Locrian's chord
+        p.drone = true;
+        TimingSettings t;
+        t.bpm = 120; // a chord = 2 bars = 4 s
+        t.countInBars = 0;
+        MixSettings m;
+        m.click = 0; // the drone alone
+        m.drumStyle = DrumStyle::Swing;
+        m.bassStyle = BassStyle::Walking;
+        fx.synth.startPlayback(p, t, m, TrainerSettings{});
+        Render r = render(fx.synth, 10.0);
+        const double early = rms(r.mono, kRate * 1, kRate * 2), late = rms(r.mono, kRate * 3, kRate * 4);
+        QVERIFY(early > 0.01);
+        QVERIFY(late > early * 0.85); // doesn't fade like the piano
+        QVERIFY(rms(r.mono, kRate * 5, kRate * 6) > 0.01); // the next key's drone
+        for (float s : r.mono)
+            QVERIFY(std::isfinite(s) && std::abs(s) <= 1.0f);
+        // It holds the whole chord: C m7♭5 has a G♭ (F♯4 in the voicing), and nothing at A4.
+        auto energy = [&](double hz) {
+            double re = 0, im = 0;
+            for (int i = kRate; i < kRate * 3; ++i) {
+                re += r.mono[size_t(i)] * std::cos(2 * M_PI * hz * i / kRate);
+                im += r.mono[size_t(i)] * std::sin(2 * M_PI * hz * i / kRate);
+            }
+            return re * re + im * im;
+        };
+        QVERIFY(energy(369.99) > 20 * energy(440.0));
+
+        // Without the drone the same chord on piano dies away.
+        Fixture fx2;
+        p.drone = false;
+        m.drumStyle = DrumStyle::Off;
+        m.bassStyle = BassStyle::Off;
+        m.comp = CompStyle::Sustain;
+        fx2.synth.startPlayback(p, t, m, TrainerSettings{});
+        Render r2 = render(fx2.synth, 4.0);
+        QVERIFY(rms(r2.mono, kRate * 1 + kRate / 2, kRate * 2 - 1000) < rms(r2.mono, 2000, kRate / 2));
     }
 
     void stopReleasesAndSilences()

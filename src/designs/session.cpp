@@ -1,6 +1,7 @@
 #include "session.h"
 
 #include "audioengine.h"
+#include "scales.h"
 #include "songs.h"
 
 #include <QSettings>
@@ -50,6 +51,7 @@ static Effective effective(const Session& s, const DealtSession& d, bool hasDeal
         e.t.beatUnit = d.beatUnit;
         e.t.grouping = d.grouping;
     }
+    scales::sync(e.p, e.t.beatsPerBar); // a scale picks the vamp's chord and length, without touching your settings
     return e;
 }
 
@@ -196,6 +198,10 @@ QString Session::roman(const ChordEvent& e) const
 QString Session::materialName() const
 {
     const PracticeSettings p = effective(*this, dealt_, hasDeal_).p;
+    if (scales::active(p)) {
+        const QString name = scales::all()[p.scale].name;
+        return p.mode == Mode::CycledChord ? name + " scale, " + intervalName(p.cycleInterval) : name + " scale";
+    }
     switch (p.mode) {
     case Mode::FixedProgression:
     case Mode::CycledProgression:
@@ -269,7 +275,8 @@ void Session::logSession()
     PracticeSession s;
     s.start = QDateTime::currentDateTime().addSecs(-secs);
     s.seconds = secs;
-    s.mode = modeName(e.p.mode) + (practice.mode == Mode::DealersChoice ? " (dealt)" : "");
+    s.mode = scales::active(e.p) ? QString("Scales")
+                                 : modeName(e.p.mode) + (practice.mode == Mode::DealersChoice ? " (dealt)" : "");
     s.material = materialName();
     s.meter = QString("%1/%2").arg(e.t.beatsPerBar).arg(e.t.beatUnit);
     s.bpmStart = startBpm_;
@@ -292,6 +299,10 @@ void Session::save(QSettings& st) const
     st.setValue("customName", p.customName);
     st.setValue("cycleInterval", p.cycleInterval);
     st.setValue("barsPerChord", p.barsPerChord);
+    st.setValue("scale", p.scale >= 0 ? scales::all().value(p.scale).id : QString());
+    st.setValue("scalePattern", scales::patterns().value(p.scalePattern).id);
+    st.setValue("scaleNotesPerBeat", p.scaleNotesPerBeat);
+    st.setValue("scaleApplyBars", p.scaleApplyBars);
     QStringList rq;
     for (int q : p.randomQualities)
         rq << theory::qualities()[q].id;
@@ -326,6 +337,7 @@ void Session::save(QSettings& st) const
     st.setValue("playGuideTones", trainer.playGuideTones);
     st.setValue("transpose", transpose);
     st.setValue("sharps", sharps);
+    st.setValue("bassClef", bassClef);
     st.setValue("lookAhead", lookAhead);
 }
 
@@ -345,6 +357,10 @@ void Session::load(QSettings& st)
     p.customName = st.value("customName", p.customName).toString();
     p.cycleInterval = st.value("cycleInterval", p.cycleInterval).toInt();
     p.barsPerChord = std::clamp(st.value("barsPerChord", p.barsPerChord).toInt(), 1, 16);
+    p.scale = scales::indexOf(st.value("scale").toString());
+    p.scalePattern = std::max(0, scales::patternIndex(st.value("scalePattern").toString()));
+    p.scaleNotesPerBeat = std::clamp(st.value("scaleNotesPerBeat", p.scaleNotesPerBeat).toInt(), 1, 4);
+    p.scaleApplyBars = std::clamp(st.value("scaleApplyBars", p.scaleApplyBars).toInt(), 0, 16);
     p.randomQualities.clear();
     for (const QString& id : st.value("randomQualities").toStringList())
         if (const int q = theory::qualityIndex(id); q >= 0)
@@ -376,5 +392,6 @@ void Session::load(QSettings& st)
     trainer.playGuideTones = st.value("playGuideTones", trainer.playGuideTones).toBool();
     transpose = theory::mod12(st.value("transpose", transpose).toInt());
     sharps = st.value("sharps", sharps).toBool();
+    bassClef = st.value("bassClef", bassClef).toBool();
     lookAhead = std::clamp(st.value("lookAhead", lookAhead).toInt(), 0, 4);
 }

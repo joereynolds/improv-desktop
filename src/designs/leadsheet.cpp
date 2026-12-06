@@ -14,6 +14,10 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
+#include <QFontDatabase>
+#include <QHash>
+#include <climits>
+#include <cmath>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QScrollBar>
@@ -44,6 +48,7 @@
 #include "common.h"
 #include "historydialog.h"
 #include "routine.h"
+#include "scales.h"
 #include "setlist.h"
 #include "songs.h"
 
@@ -124,6 +129,19 @@ bool systemIsDark()
 }
 
 
+// Noto Music (bundled, SIL OFL): clefs, rests and accidentals for the staff.
+QFont musicFont(int px)
+{
+    static const QString family = [] {
+        const int id = QFontDatabase::addApplicationFont(":/ui/fonts/NotoMusic-Regular.ttf");
+        const QStringList f = id >= 0 ? QFontDatabase::applicationFontFamilies(id) : QStringList();
+        return f.isEmpty() ? QString("Noto Music") : f.first();
+    }();
+    QFont f(family);
+    f.setPixelSize(px);
+    return f;
+}
+
 QFont serif(int px, bool bold = false, bool italic = false)
 {
     QFont f;
@@ -141,10 +159,12 @@ struct Bar {
     QStringList guides;
     QString section;
     bool pencil = false; // revealed "next" chord, not yet played
+    QVector<scales::Note> notes; // scale practice: this bar's notes (empty name = rest)
+    bool improvise = false;      // scale practice: a bar to improvise in, after the pattern
 };
 
 // The tune selector mixes progressions and exercises.
-enum TuneKind { Progression, OneChord, MovingChord, RandomChanges, Dealer, SongTune };
+enum TuneKind { Progression, OneChord, MovingChord, RandomChanges, Dealer, SongTune, ScaleTune };
 struct Tune {
     TuneKind kind;
     int progression = 0;
@@ -160,7 +180,7 @@ public:
         connect(s_, &Session::chordChanged, this, [this] {
             if (s_->hasChord() && s_->chordSerial() != serial_) {
                 serial_ = s_->chordSerial();
-                if (!isProgression())
+                if (!isProgression() && !scaleMode())
                     journalChord(s_->current());
             }
             rebuild();
@@ -187,21 +207,24 @@ public:
     {
         bars_.clear();
         stepBar_.clear();
-        if (isProgression())
+        perLine_ = 4;
+        if (scaleMode())
+            buildScale();
+        else if (isProgression())
             buildProgression();
         else
             buildJournal();
-        const int lines = std::max(4, int((bars_.size() + 3) / 4));
-        setMinimumHeight(int(kTop + lines * kLine + 80));
+        const int lines = std::max(4, int((bars_.size() + perLine_ - 1) / perLine_));
+        setMinimumHeight(int(top() + lines * lineHeight() + 80));
         update();
     }
 
     void follow()
     {
         const int cur = currentBar();
-        if (cur < 0 || cur / 4 == followedRow_ || !onFollow)
+        if (cur < 0 || cur / perLine_ == followedRow_ || !onFollow)
             return;
-        followedRow_ = cur / 4;
+        followedRow_ = cur / perLine_;
         onFollow(barRect(cur));
     }
 
@@ -210,11 +233,26 @@ public:
         if (!s_->isPlaying() || !s_->hasChord())
             return -1;
         const int within = std::max(0, s_->beatsIntoChord() - 1) / std::max(1, s_->beatsPerBar());
+        if (scaleMode())
+            return within < bars_.size() ? within : -1;
         if (isProgression()) {
             const int step = s_->current().step;
             return step >= 0 && step < stepBar_.size() ? stepBar_[step] + within : -1;
         }
         return journalStartBar_.isEmpty() ? -1 : journalStartBar_.last() + within;
+    }
+
+    // Practising a scale: the page shows the scale and the pattern, bar by bar.
+    bool scaleMode() const { return scales::active(s_->practice); }
+
+    // The scale's root right now: the chord being played, the first chord during the count-in, or the key.
+    int scaleRoot() const
+    {
+        if (s_->isPlaying() && s_->hasChord())
+            return s_->current().chord.root;
+        if (s_->isPlaying() && !s_->upcoming().isEmpty())
+            return s_->upcoming().first().chord.root;
+        return s_->practice.key;
     }
 
     bool isProgression() const
@@ -234,12 +272,18 @@ public:
     }
 
 protected:
-    static constexpr double kTop = 150, kLine = 104;
+    static constexpr double kTop = 150, kLine = 104, kScaleRow = 96;
+
+    // Scale practice puts the scale itself in a row above the bars.
+    double top() const { return kTop + (scaleMode() ? kScaleRow : 0); }
+
+    // Staff rows are taller, to leave room for ledger lines, beams and the degrees underneath.
+    double lineHeight() const { return scaleMode() ? 150 : kLine; }
 
     QRectF barRect(int i) const
     {
-        const double margin = 70, w = (width() - 2 * margin) / 4.0;
-        return QRectF(margin + (i % 4) * w, kTop + (i / 4) * kLine, w, kLine);
+        const double margin = 70, w = (width() - 2 * margin) / perLine_;
+        return QRectF(margin + (i % perLine_) * w, top() + (i / perLine_) * lineHeight(), w, lineHeight());
     }
 
     void paintEvent(QPaintEvent*) override
@@ -258,23 +302,27 @@ protected:
         p.drawText(QRectF(0, 28, width(), 54), Qt::AlignCenter, title);
         p.setFont(serif(16, false, true));
         p.drawText(QRectF(70, 88, width() - 140, 24), Qt::AlignLeft | Qt::AlignVCenter, subtitle);
-        const QString right = s_->isPlaying() ? (s_->hasChord() ? s_->current().context : "count-in…")
-                                              : "Space to play · click a bar to rewrite it";
+        QString right = s_->isPlaying() ? (s_->hasChord() ? s_->current().context : "count-in…")
+                                        : "Space to play · click a bar to rewrite it";
+        if (scaleMode()) {
+            right = scaleNext();
+            drawScaleRow(p);
+        }
         p.drawText(QRectF(70, 88, width() - 140, 24), Qt::AlignRight | Qt::AlignVCenter, right);
 
         const int cur = currentBar();
         for (int i = 0; i < bars_.size(); ++i)
             drawBar(p, i, cur);
 
-        // Final double bar / repeat.
-        if (!bars_.isEmpty()) {
+        // Final double bar / repeat (scale staves draw their own).
+        if (!bars_.isEmpty() && !scaleMode()) {
             const QRectF r = barRect(int(bars_.size()) - 1);
             const double y0 = r.top() + 30, y1 = r.bottom() - 18;
             p.setPen(QPen(kInk, 1.4));
             p.drawLine(QPointF(r.right() - 7, y0), QPointF(r.right() - 7, y1));
             p.setPen(QPen(kInk, 4));
             p.drawLine(QPointF(r.right(), y0), QPointF(r.right(), y1));
-            if (isProgression()) {
+            if (isProgression() || (scaleMode() && s_->practice.mode == Mode::FixedChord)) {
                 p.setBrush(kInk);
                 p.setPen(Qt::NoPen);
                 p.drawEllipse(QPointF(r.right() - 14, (y0 + y1) / 2 - 7), 2.6, 2.6);
@@ -292,6 +340,10 @@ protected:
 
     void drawBar(QPainter& p, int i, int cur)
     {
+        if (scaleMode()) {
+            drawStaffBar(p, i, cur);
+            return;
+        }
         const Bar& b = bars_[i];
         const QRectF r = barRect(i);
         const double y0 = r.top() + 30, y1 = r.bottom() - 18;
@@ -312,9 +364,8 @@ protected:
 
         // Barline (left), section letter.
         p.setPen(QPen(kInk, 1.4));
-        if (i % 4 == 0 || true)
-            p.drawLine(QPointF(r.left(), y0), QPointF(r.left(), y1));
-        if (i % 4 == 3)
+        p.drawLine(QPointF(r.left(), y0), QPointF(r.left(), y1));
+        if (i % perLine_ == perLine_ - 1)
             p.drawLine(QPointF(r.right(), y0), QPointF(r.right(), y1));
         if (!b.section.isEmpty()) {
             // Boxed in the margin, left of the bar line, so it never covers the Roman numeral.
@@ -376,6 +427,13 @@ protected:
         }
     }
 
+    void resizeEvent(QResizeEvent* e) override
+    {
+        QWidget::resizeEvent(e);
+        if (scaleMode())
+            rebuild();
+    }
+
     void mousePressEvent(QMouseEvent* e) override
     {
         for (int i = 0; i < bars_.size(); ++i)
@@ -391,6 +449,346 @@ protected:
         for (int i = 0; i < bars_.size() && !over; ++i)
             over = barRect(i).contains(e->position());
         setCursor(over && isProgression() ? Qt::PointingHandCursor : Qt::ArrowCursor);
+    }
+
+    int notesPerBar() const { return std::max(1, s_->timing.beatsPerBar * s_->practice.scaleNotesPerBeat); }
+
+    // One pass of the pattern, split into bars. Wide bars (triplets, sixteenths) go two to a line.
+    void buildScale()
+    {
+        const auto& scale = scales::all()[s_->practice.scale];
+        const int perBar = notesPerBar();
+        const auto notes = scales::pass(scale, s_->practice.scalePattern, scaleRoot(), perBar, s_->transpose, s_->sharps);
+        // As many bars to a line as fit at a readable spacing (about 30 px a note).
+        perLine_ = std::clamp(int((width() - 140) / (perBar * 30.0 + 40)), 1, 4);
+        // Put the pass in the octave that sits best on the staff: fewest ledger lines.
+        int lo = INT_MAX, hi = INT_MIN;
+        for (const auto& n : notes)
+            if (!n.name.isEmpty()) {
+                lo = std::min(lo, staffStep(n, 0));
+                hi = std::max(hi, staffStep(n, 0));
+            }
+        staffShift_ = lo <= hi ? int(std::lround((middleStep() - (lo + hi) / 2.0) / 7.0)) : 0;
+        for (int at = 0; at < notes.size(); at += perBar) {
+            Bar b;
+            b.notes = notes.mid(at, perBar);
+            bars_.push_back(b);
+        }
+        // "Apply it": bars of free improvising with the scale before the next pass.
+        for (int k = 0; k < s_->practice.scaleApplyBars; ++k) {
+            Bar b;
+            b.improvise = true;
+            bars_.push_back(b);
+        }
+    }
+
+    // Right of the subtitle: the chord it's over, and the next key when going round the keys.
+    QString scaleNext() const
+    {
+        const auto& scale = scales::all()[s_->practice.scale];
+        const int q = std::max(0, theory::qualityIndex(scale.quality));
+        QString text = "over " + s_->name({scaleRoot(), q});
+        if (s_->isPlaying() && s_->practice.mode == Mode::CycledChord && !s_->upcoming().isEmpty()) {
+            const int next = s_->upcoming().first().chord.root;
+            if (next != scaleRoot())
+                text += "  ·  next: " + scales::rootName(scale, next, s_->transpose, s_->sharps);
+        }
+        return text;
+    }
+
+    // The scale itself, root to octave, with its degrees: a reference above the pattern.
+    void drawScaleRow(QPainter& p)
+    {
+        const auto& scale = scales::all()[s_->practice.scale];
+        QVector<scales::Note> notes = scales::spell(scale, scaleRoot(), s_->transpose, s_->sharps);
+        notes << notes.first();
+        notes.last().degree = "8";
+        const double margin = 70, y = kTop + 12;
+        const double slot = std::min(86.0, (width() - 2 * margin) / notes.size());
+        const double x0 = (width() - slot * notes.size()) / 2;
+        for (int i = 0; i < notes.size(); ++i) {
+            const QRectF cell(x0 + i * slot, y, slot, 40);
+            p.setPen(kInk);
+            p.setFont(serif(28, true));
+            p.drawText(cell, Qt::AlignCenter, notes[i].name);
+            p.setPen(kPencil);
+            p.setFont(serif(14, false, true));
+            p.drawText(QRectF(cell.left(), cell.bottom(), slot, 20), Qt::AlignCenter, notes[i].degree);
+        }
+        p.setPen(QPen(kPencil, 1));
+        p.drawLine(QPointF(margin, kTop + kScaleRow - 14), QPointF(width() - margin, kTop + kScaleRow - 14));
+    }
+
+    // ---- the staff
+
+    static constexpr double kSp = 9;          // space between staff lines
+    static constexpr double kStaffTop = 56;   // from the top of the row
+    static constexpr double kHeadRx = 5.8, kHeadRy = 4.0;
+
+    int bottomStep() const { return s_->bassClef ? 18 : 30; } // G2 / E4: the bottom line
+    int middleStep() const { return bottomStep() + 4; }
+
+    // Diatonic staff position (C0 = 0, one per letter) of a spelled note, shifted by whole octaves.
+    static int staffStep(const scales::Note& n, int octaveShift)
+    {
+        static const QString letters = "CDEFGAB";
+        const int letter = std::max(0, int(letters.indexOf(n.name.left(1))));
+        const int natural = n.midi - accidentalOf(n.name);
+        const int octave = int(std::floor(natural / 12.0)) - 1;
+        return (octave + octaveShift) * 7 + letter;
+    }
+
+    static int accidentalOf(const QString& name)
+    {
+        int a = 0;
+        for (QChar c : name.mid(1)) {
+            if (c == QChar(0x266D)) --a;      // ♭
+            else if (c == QChar(0x266F)) ++a; // ♯
+        }
+        if (name.contains(QString::fromUtf8("𝄫"))) a -= 2;
+        if (name.contains(QString::fromUtf8("𝄪"))) a += 2;
+        return a;
+    }
+
+    double stepY(double staffBottom, int step) const { return staffBottom - (step - bottomStep()) * kSp / 2; }
+
+    // A music-font glyph's outline, scaled to height 1 with its top-left at the origin, so it can be
+    // placed by its visible shape whatever the font's own metrics.
+    static const QPainterPath& glyphPath(const QString& glyph)
+    {
+        static QHash<QString, QPainterPath> cache;
+        auto it = cache.find(glyph);
+        if (it == cache.end()) {
+            QPainterPath path;
+            path.addText(0, 0, musicFont(100), glyph);
+            const QRectF bb = path.boundingRect();
+            const double h = std::max(1e-6, bb.height());
+            QTransform t;
+            t.scale(1.0 / h, 1.0 / h);
+            t.translate(-bb.left(), -bb.top());
+            it = cache.insert(glyph, t.map(path));
+        }
+        return *it;
+    }
+
+    static double glyphWidth(const QString& glyph, double height) { return glyphPath(glyph).boundingRect().width() * height; }
+
+    // Draws a glyph `height` tall, the top-left of its outline at `topLeft`, in `color`.
+    static void drawGlyph(QPainter& p, const QString& glyph, QPointF topLeft, double height, const QColor& color)
+    {
+        QTransform t;
+        t.translate(topLeft.x(), topLeft.y());
+        t.scale(height, height);
+        p.fillPath(t.map(glyphPath(glyph)), color);
+    }
+
+    // One bar on the staff: a pattern bar (notes, beamed per beat) or a bar of slashes to improvise in.
+    void drawStaffBar(QPainter& p, int i, int cur)
+    {
+        const Bar& b = bars_[i];
+        const QRectF r = barRect(i);
+        const double top = r.top() + kStaffTop, bottom = top + 4 * kSp;
+        const bool firstInLine = i % perLine_ == 0;
+        const bool current = i == cur;
+
+        if (current) {
+            QColor h = kHighlight;
+            h.setAlpha(kHighlightAlpha);
+            p.fillRect(QRectF(r.left() + 2, top - 2.2 * kSp, r.width() - 4, 8.4 * kSp), h);
+        }
+
+        // Staff lines, with the clef at the start of each line.
+        const double x0 = firstInLine ? r.left() - 56 : r.left();
+        p.setPen(QPen(kInk, 1.0));
+        for (int l = 0; l < 5; ++l)
+            p.drawLine(QPointF(x0, top + l * kSp), QPointF(r.right(), top + l * kSp));
+        p.setBrush(kInk);
+        if (firstInLine) {
+            if (s_->bassClef)
+                drawGlyph(p, QString::fromUtf8("𝄢"), QPointF(x0 + 4, top - 0.1 * kSp), 3.3 * kSp, kInk);
+            else
+                drawGlyph(p, QString::fromUtf8("𝄞"), QPointF(x0 + 4, top - 1.6 * kSp), 7.0 * kSp, kInk);
+        }
+        // Bar line at the end; a final bar (with repeat dots when the pass repeats in one key) at the end.
+        const bool last = i == bars_.size() - 1;
+        p.setPen(QPen(kInk, 1.4));
+        p.drawLine(QPointF(r.right(), top), QPointF(r.right(), bottom));
+        if (last) {
+            p.setPen(QPen(kInk, 4));
+            p.drawLine(QPointF(r.right() + 1, top), QPointF(r.right() + 1, bottom));
+            p.setPen(QPen(kInk, 1.4));
+            p.drawLine(QPointF(r.right() - 6, top), QPointF(r.right() - 6, bottom));
+            if (s_->practice.mode == Mode::FixedChord) {
+                p.setPen(Qt::NoPen);
+                p.drawEllipse(QPointF(r.right() - 12, top + 1.5 * kSp), 2.2, 2.2);
+                p.drawEllipse(QPointF(r.right() - 12, top + 2.5 * kSp), 2.2, 2.2);
+            }
+        }
+
+        const QRectF area(r.left() + 16, top, r.width() - (last ? 44 : 26), 4 * kSp);
+        if (b.improvise) {
+            drawImproviseBar(p, b, r, area, top, current, i > 0 && !bars_[i - 1].improvise);
+            return;
+        }
+        drawPatternBar(p, b, area, top, bottom, current);
+    }
+
+    void drawPatternBar(QPainter& p, const Bar& b, const QRectF& area, double top, double bottom, bool current)
+    {
+        const int perBeat = std::max(1, s_->practice.scaleNotesPerBeat);
+        const int n = int(b.notes.size());
+        const int beats = (n + perBeat - 1) / perBeat;
+        const double gap = 6;
+        const double slot = (area.width() - gap * (beats - 1)) / std::max(1, n);
+        const int onBeat = current && !s_->isCountIn() ? s_->beatInBar() : -1;
+        const double stem = 3.4 * kSp;
+        auto xOf = [&](int k) { return area.left() + (k + 0.5) * slot + (k / perBeat) * gap; };
+
+        QHash<int, int> accidentals; // staff step → accidental in force (bar-scoped, no key signature)
+        for (int beat = 0; beat < beats; ++beat) {
+            const int from = beat * perBeat, to = std::min(n, from + perBeat);
+            QVector<int> heads;
+            for (int k = from; k < to; ++k)
+                if (!b.notes[k].name.isEmpty())
+                    heads << k;
+            const QColor ink = beat == onBeat ? kRed : kInk;
+
+            // Rests: a whole beat of rest is one quarter rest; otherwise an eighth (or sixteenth) rest each.
+            if (heads.isEmpty()) {
+                const double cx = (xOf(from) + xOf(to - 1)) / 2;
+                const QString rest = QString::fromUtf8("𝄽");
+                drawGlyph(p, rest, QPointF(cx - glyphWidth(rest, 2.6 * kSp) / 2, top + 0.7 * kSp), 2.6 * kSp, kPencil);
+                continue;
+            }
+            for (int k = from; k < to; ++k)
+                if (b.notes[k].name.isEmpty()) {
+                    const QString rest = QString::fromUtf8(perBeat == 4 ? "𝄿" : "𝄾");
+                    const double h = (perBeat == 4 ? 2.4 : 1.8) * kSp;
+                    drawGlyph(p, rest, QPointF(xOf(k) - glyphWidth(rest, h) / 2, top + 1.2 * kSp), h, kPencil);
+                }
+
+            // Stem direction for the group: away from the middle line.
+            double avg = 0;
+            for (int k : heads)
+                avg += staffStep(b.notes[k], staffShift_);
+            avg /= heads.size();
+            const bool up = avg < middleStep();
+
+            QVector<QPointF> stemEnds;
+            for (int k : heads) {
+                const scales::Note& note = b.notes[k];
+                const int step = staffStep(note, staffShift_);
+                const double x = xOf(k), y = stepY(bottom, step);
+
+                // Ledger lines.
+                p.setPen(QPen(kInk, 1.0));
+                for (int s = bottomStep() + 10; s <= step; s += 2)
+                    p.drawLine(QPointF(x - kHeadRx - 3, stepY(bottom, s)), QPointF(x + kHeadRx + 3, stepY(bottom, s)));
+                for (int s = bottomStep() - 2; s >= step; s -= 2)
+                    p.drawLine(QPointF(x - kHeadRx - 3, stepY(bottom, s)), QPointF(x + kHeadRx + 3, stepY(bottom, s)));
+
+                // Accidental, when it differs from what's in force for this line or space.
+                const int acc = accidentalOf(note.name);
+                if (accidentals.value(step, 0) != acc) {
+                    accidentals[step] = acc;
+                    const char* g = acc == -2 ? "𝄫" : acc == -1 ? "♭" : acc == 1 ? "♯" : acc == 2 ? "𝄪" : "♮";
+                    const double h = acc == -1 ? 2.3 * kSp : acc == 2 ? 1.0 * kSp : acc == -2 ? 2.3 * kSp : 2.7 * kSp;
+                    const double yTop = acc == -1 || acc == -2 ? y - 1.75 * kSp : y - h / 2;
+                    const QString glyph = QString::fromUtf8(g);
+                    drawGlyph(p, glyph, QPointF(x - kHeadRx - 2.5 - glyphWidth(glyph, h), yTop), h, ink);
+                }
+
+                // Notehead, tilted.
+                p.save();
+                p.translate(x, y);
+                p.rotate(-20);
+                p.setPen(Qt::NoPen);
+                p.setBrush(ink);
+                p.drawEllipse(QPointF(0, 0), kHeadRx, kHeadRy);
+                p.restore();
+                stemEnds << QPointF(up ? x + kHeadRx - 0.7 : x - kHeadRx + 0.7, up ? y - stem : y + stem);
+
+                if (showGuides) {
+                    p.setPen(current ? kCurrentPencil : kPencil);
+                    p.setFont(serif(11, false, true));
+                    p.drawText(QRectF(x - slot / 2 - 4, bottom + 2.9 * kSp, slot + 8, 16), Qt::AlignCenter, note.degree);
+                }
+            }
+
+            // Beam the group (eighths and shorter); a lone short note gets a flag instead.
+            const int beamsNeeded = perBeat == 1 ? 0 : perBeat == 4 ? 2 : 1;
+            double y0 = stemEnds.first().y(), y1 = stemEnds.last().y();
+            if (heads.size() > 1 && beamsNeeded > 0) {
+                y1 = y0 + std::clamp(y1 - y0, -kSp, kSp);
+                // Shift the beam so every stem is long enough.
+                const double x0 = stemEnds.first().x(), x1 = stemEnds.last().x();
+                auto beamY = [&](double x) { return y0 + (y1 - y0) * (x - x0) / std::max(1.0, x1 - x0); };
+                double shift = 0;
+                for (int j = 0; j < heads.size(); ++j) {
+                    const double headY = stepY(bottom, staffStep(b.notes[heads[j]], staffShift_));
+                    const double want = up ? headY - 2.6 * kSp : headY + 2.6 * kSp;
+                    const double have = beamY(stemEnds[j].x());
+                    shift = up ? std::min(shift, want - have) : std::max(shift, want - have);
+                }
+                y0 += shift;
+                y1 += shift;
+                for (int j = 0; j < heads.size(); ++j)
+                    stemEnds[j].setY(beamY(stemEnds[j].x()));
+            }
+            p.setPen(QPen(kInk, 1.2));
+            for (int j = 0; j < heads.size(); ++j) {
+                const double headY = stepY(bottom, staffStep(b.notes[heads[j]], staffShift_));
+                p.drawLine(QPointF(stemEnds[j].x(), headY), stemEnds[j]);
+            }
+            if (beamsNeeded > 0) {
+                p.setPen(Qt::NoPen);
+                p.setBrush(kInk);
+                if (heads.size() > 1) {
+                    for (int beam = 0; beam < beamsNeeded; ++beam) {
+                        const double off = (up ? 1 : -1) * beam * 0.8 * kSp;
+                        const QPointF a = stemEnds.first() + QPointF(0, off), c = stemEnds.last() + QPointF(0, off);
+                        const double t = (up ? 1 : -1) * 0.48 * kSp;
+                        p.drawPolygon(QPolygonF{a, c, c + QPointF(0, t), a + QPointF(0, t)});
+                    }
+                } else {
+                    for (int beam = 0; beam < beamsNeeded; ++beam) {
+                        const QPointF e = stemEnds.first() + QPointF(0, (up ? 1 : -1) * beam * 0.8 * kSp);
+                        QPainterPath flag;
+                        const double d = up ? 1 : -1;
+                        flag.moveTo(e);
+                        flag.cubicTo(e + QPointF(2, d * 6), e + QPointF(9, d * 10), e + QPointF(6, d * 20));
+                        flag.cubicTo(e + QPointF(7, d * 12), e + QPointF(3, d * 9), e + QPointF(0, d * 7));
+                        flag.closeSubpath();
+                        p.drawPath(flag);
+                    }
+                }
+                if (perBeat == 3 && heads.size() > 1) {
+                    p.setPen(kInk);
+                    p.setFont(serif(11, false, true));
+                    const QPointF mid = (stemEnds.first() + stemEnds.last()) / 2;
+                    p.drawText(QRectF(mid.x() - 10, up ? mid.y() - 17 : mid.y() + 3, 20, 14), Qt::AlignCenter, "3");
+                }
+            }
+        }
+    }
+
+    // Bars to improvise in: a slash on each beat, and the scale to use, written over the first one.
+    void drawImproviseBar(QPainter& p, const Bar&, const QRectF& r, const QRectF& area, double top, bool current, bool first)
+    {
+        const int beats = std::max(1, s_->timing.beatsPerBar);
+        const double slot = area.width() / beats;
+        p.setPen(QPen(current ? kRed : kInk, 3.2, Qt::SolidLine, Qt::FlatCap));
+        for (int k = 0; k < beats; ++k) {
+            const double x = area.left() + (k + 0.5) * slot;
+            p.drawLine(QPointF(x - 4, top + 2.6 * kSp), QPointF(x + 4, top + 1.4 * kSp));
+        }
+        if (first) {
+            const auto& scale = scales::all()[s_->practice.scale];
+            p.setPen(kRed);
+            p.setFont(serif(15, false, true));
+            p.drawText(QRectF(r.left() + 8, r.top() + 4, r.width() * 2, 22), Qt::AlignLeft | Qt::AlignVCenter,
+                       "Improvise with " + scales::rootName(scale, scaleRoot(), s_->transpose, s_->sharps) + " " + scale.name);
+        }
     }
 
 private:
@@ -436,7 +834,7 @@ private:
                 b.section = steps[i].section;
             // Whole extra bars repeat the chord.
             for (int extra = 1; extra < int(steps[i].bars + 1e-6); ++extra)
-                bars_.push_back({{"%"}, {}, {}, {}, {}, false});
+                bars_.push_back({{"%"}, {}, {}, {}, {}, false, {}});
             pos += steps[i].bars;
         }
     }
@@ -460,9 +858,9 @@ private:
         for (const auto& t : s_->tones(e.chord))
             if (t.guide)
                 gs << t.name;
-        bars_.push_back({{s_->name(e.chord)}, {theory::chordName(e.chord)}, {}, {gs.join(" ")}, {}, pencil});
+        bars_.push_back({{s_->name(e.chord)}, {theory::chordName(e.chord)}, {}, {gs.join(" ")}, {}, pencil, {}});
         for (int k = 1; k < barsLong; ++k)
-            bars_.push_back({{"%"}, {}, {}, {}, {}, pencil});
+            bars_.push_back({{"%"}, {}, {}, {}, {}, pencil, {}});
     }
 
     void buildJournal()
@@ -475,7 +873,7 @@ private:
                 writeChord(s_->upcoming()[i], true);
         // Blank staff to write into.
         while (bars_.size() % 4 != 0 || bars_.size() < 8)
-            bars_.push_back({{}, {}, {}, {}, {}, false});
+            bars_.push_back({{}, {}, {}, {}, {}, false, {}});
     }
 
     Session* s_;
@@ -483,6 +881,8 @@ private:
     QVector<int> stepBar_;
     QVector<ChordEvent> journal_;
     int followedRow_ = -1;
+    int perLine_ = 4;
+    int staffShift_ = 0; // octaves to move the pattern so it sits on the staff
     QVector<int> journalStartBar_;
     int serial_ = -1;
 };
@@ -910,6 +1310,10 @@ private:
         theme->setObjectName("themeCombo");
         form->addRow("Theme", theme);
         form->addRow(note("Dark is a dim page that's easier on the eyes early or late. \"Match system\" follows your desktop."));
+        auto* clef = combo({"Treble", "Bass"}, {0, 1}, [this] { return s_->bassClef ? 1 : 0; }, [this](int v) { s_->bassClef = v == 1; });
+        clef->setObjectName("clefCombo");
+        form->addRow("Clef for scales", clef);
+        form->addRow(note("Scale patterns are written on a staff in this clef, at the octave that needs fewest ledger lines."));
         return w;
     }
 
@@ -1099,8 +1503,8 @@ struct TuneEntry {
     QPoint data;
 };
 
-const char* const kTuneCategories[] = {"Songs", "Setlist", "Progressions", "Exercises"};
-constexpr int kCatSongs = 0, kCatSetlist = 1, kCatProgressions = 2, kCatExercises = 3, kCatCount = 4;
+const char* const kTuneCategories[] = {"Songs", "Setlist", "Progressions", "Scales", "Exercises"};
+constexpr int kCatSongs = 0, kCatSetlist = 1, kCatProgressions = 2, kCatScales = 3, kCatExercises = 4, kCatCount = 5;
 constexpr int kRoleHeading = Qt::UserRole + 1;
 constexpr int kRoleDetail = Qt::UserRole + 2;
 constexpr int kRoleData = Qt::UserRole + 3;
@@ -1738,14 +2142,53 @@ private:
         keyAction_ = tb->addWidget(key_);
 
         cycle_ = new QCheckBox("round the keys");
+        cycle_->setObjectName("roundTheKeys");
         cycle_->setFocusPolicy(Qt::NoFocus);
         cycle_->setToolTip("After each chorus, move the tune to a new key (Settings → Harmony to choose how)");
         connect(cycle_, &QCheckBox::toggled, this, [this](bool on) {
             if (s_->practice.mode == Mode::FixedProgression || s_->practice.mode == Mode::CycledProgression)
                 s_->practice.mode = on ? Mode::CycledProgression : Mode::FixedProgression;
+            else if (scales::active(s_->practice))
+                s_->practice.mode = on ? Mode::CycledChord : Mode::FixedChord;
             changed();
         });
         cycleAction_ = tb->addWidget(cycle_);
+
+        // Scale practice: the pattern and how fast the notes go.
+        pattern_ = new QComboBox;
+        pattern_->setObjectName("scalePattern");
+        pattern_->setFocusPolicy(Qt::NoFocus);
+        for (const auto& pt : scales::patterns()) {
+            pattern_->addItem(pt.name);
+            pattern_->setItemData(pattern_->count() - 1, pt.about, Qt::ToolTipRole);
+        }
+        connect(pattern_, &QComboBox::activated, this, [this](int i) {
+            s_->practice.scalePattern = i;
+            changed();
+        });
+        patternAction_ = tb->addWidget(pattern_);
+        rhythm_ = new QComboBox;
+        rhythm_->setObjectName("scaleRhythm");
+        rhythm_->setFocusPolicy(Qt::NoFocus);
+        for (int n = 1; n <= 4; ++n)
+            rhythm_->addItem(scales::rhythmName(n), n);
+        connect(rhythm_, &QComboBox::activated, this, [this](int i) {
+            s_->practice.scaleNotesPerBeat = rhythm_->itemData(i).toInt();
+            changed();
+        });
+        rhythmAction_ = tb->addWidget(rhythm_);
+        apply_ = new QComboBox;
+        apply_->setObjectName("scaleApply");
+        apply_->setFocusPolicy(Qt::NoFocus);
+        apply_->setToolTip("After each pass of the pattern, bars of free improvising with the same scale");
+        apply_->addItem("pattern only", 0);
+        for (int n : {2, 4, 8})
+            apply_->addItem(QString("then improvise %1 bars").arg(n), n);
+        connect(apply_, &QComboBox::activated, this, [this](int i) {
+            s_->practice.scaleApplyBars = apply_->itemData(i).toInt();
+            changed();
+        });
+        applyAction_ = tb->addWidget(apply_);
         tb->addSeparator();
 
         label("♩ =");
@@ -1918,15 +2361,25 @@ private:
         }
         const Mode m = s_->practice.mode;
         const bool prog = m == Mode::FixedProgression || m == Mode::CycledProgression;
-        qualityAction_->setVisible(m == Mode::FixedChord || m == Mode::CycledChord);
+        const bool scale = scales::active(s_->practice);
+        qualityAction_->setVisible((m == Mode::FixedChord || m == Mode::CycledChord) && !scale);
+        patternAction_->setVisible(scale);
+        rhythmAction_->setVisible(scale);
+        applyAction_->setVisible(scale);
         keyLabel_->setVisible(m != Mode::RandomChord && m != Mode::DealersChoice);
         keyAction_->setVisible(m != Mode::RandomChord && m != Mode::DealersChoice);
-        cycleAction_->setVisible(prog);
+        cycleAction_->setVisible(prog || scale);
         {
             const QSignalBlocker b1(quality_), b2(cycle_), b3(tempo_), b4(feel_), b6(guides_), b7(call_),
-                b8(instrument_), b9(numerals_);
+                b8(instrument_), b9(numerals_), b10(pattern_), b11(rhythm_), b12(apply_);
             quality_->setCurrentIndex(s_->practice.quality);
-            cycle_->setChecked(m == Mode::CycledProgression);
+            cycle_->setChecked(m == Mode::CycledProgression || (scale && m == Mode::CycledChord));
+            pattern_->setCurrentIndex(s_->practice.scalePattern);
+            rhythm_->setCurrentIndex(std::max(0, rhythm_->findData(s_->practice.scaleNotesPerBeat)));
+            const int ai = apply_->findData(s_->practice.scaleApplyBars);
+            if (ai < 0)
+                apply_->addItem(QString("then improvise %1 bars").arg(s_->practice.scaleApplyBars), s_->practice.scaleApplyBars);
+            apply_->setCurrentIndex(std::max(0, apply_->findData(s_->practice.scaleApplyBars)));
             tempo_->setValue(int(s_->isPlaying() ? s_->bpm() : s_->timing.bpm));
             const int f = feelIndex(*s_);
             feel_->setCurrentIndex(f >= 0 ? f : feel_->count() - 1);
@@ -1941,6 +2394,8 @@ private:
                 want = QPoint(RandomChanges, 0);
             else if (m == Mode::DealersChoice)
                 want = QPoint(Dealer, 0);
+            if (scale)
+                want = QPoint(ScaleTune, s_->practice.scale);
             currentTune_ = want;
             QString name = s_->materialName();
             for (const auto& e : tuneEntries())
@@ -1977,6 +2432,11 @@ private:
             out.push_back({t[i].name, t[i].romans, kCatProgressions, QPoint(Progression, i)});
         out.push_back({"My Tune", "your own changes: click bars on the page to write them", kCatProgressions,
                        QPoint(Progression, kCustomProgression)});
+        for (int i = 0; i < scales::all().size(); ++i) {
+            const auto& sc = scales::all()[i];
+            out.push_back({sc.name, sc.degrees.join(" ") + "  ·  " + theory::qualities()[std::max(0, theory::qualityIndex(sc.quality))].displayName.toLower(),
+                           kCatScales, QPoint(ScaleTune, i)});
+        }
         out.push_back({"Vamp on one chord", "one chord, as long as you like", kCatExercises, QPoint(OneChord, 0)});
         out.push_back({"One chord round the keys", "a chord quality moving by 4ths, 5ths…", kCatExercises, QPoint(MovingChord, 0)});
         out.push_back({"Random changes", "a new random chord every few bars", kCatExercises, QPoint(RandomChanges, 0)});
@@ -1994,6 +2454,7 @@ private:
 
     void chooseTune(QPoint d)
     {
+        s_->practice.scale = -1;
         switch (TuneKind(d.x())) {
         case Progression:
             s_->practice.progression = d.y();
@@ -2004,6 +2465,10 @@ private:
         case RandomChanges: s_->practice.mode = Mode::RandomChord; break;
         case Dealer: s_->deal(); break;
         case SongTune: loadSong(songLibrary().value(d.y()).id); break;
+        case ScaleTune:
+            s_->practice.scale = d.y();
+            s_->practice.mode = cycle_->isChecked() ? Mode::CycledChord : Mode::FixedChord;
+            break;
         }
         changed();
     }
@@ -2061,6 +2526,12 @@ private:
             title = "Random Changes";
         else if (inRoutine())
             title = plan_[index_].title;
+        const bool scale = scales::active(s_->practice);
+        if (scale) {
+            const auto& sc = scales::all()[s_->practice.scale];
+            const int root = s_->isPlaying() && s_->hasChord() ? s_->current().chord.root : s_->practice.key;
+            title = scales::rootName(sc, root, s_->transpose, s_->sharps) + " " + sc.name;
+        }
         sheet_->title = title;
         const int f = feelIndex(*s_);
         QString sub = QString("%1  (♩ = %2)").arg(f >= 0 ? feels()[f].name : "Medium").arg(int(s_->isPlaying() ? s_->bpm() : s_->timing.bpm));
@@ -2071,6 +2542,9 @@ private:
             sub = s_->dealDescription().section('\n', 0, 0);
         else if (s_->timing.beatsPerBar != 4 || s_->timing.beatUnit != 4)
             sub += QString("  in %1/%2").arg(s_->timing.beatsPerBar).arg(s_->timing.beatUnit);
+        if (scale)
+            sub += QString("  ·  %1, %2").arg(scales::patterns()[s_->practice.scalePattern].name,
+                                              scales::rhythmName(s_->practice.scaleNotesPerBeat));
         if (s_->transpose != 0)
             sub += "  ·  " + instrument_->currentText();
         sheet_->subtitle = sub;
@@ -2374,7 +2848,8 @@ private:
     TunePicker* picker_;
     QPoint currentTune_;
     QComboBox *quality_, *key_, *feel_, *instrument_;
-    QAction *qualityAction_, *keyLabel_, *keyAction_, *cycleAction_;
+    QAction *qualityAction_, *keyLabel_, *keyAction_, *cycleAction_, *patternAction_, *rhythmAction_, *applyAction_;
+    QComboBox *pattern_, *rhythm_, *apply_;
     QCheckBox *cycle_, *guides_, *numerals_, *call_;
     QSpinBox* tempo_;
     QLabel* statusLabel_;

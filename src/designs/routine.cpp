@@ -5,6 +5,7 @@
 #include <functional>
 
 #include "common.h"
+#include "scales.h"
 
 namespace designs {
 namespace {
@@ -32,6 +33,30 @@ int weakestKey(const PracticeSummary& sum, QRandomGenerator& rng)
         }
     }
     return best < 0 ? 0 : best;
+}
+
+// The scale you've spent least time on this week, from the ones most worth knowing.
+int weakestScale(const PracticeSummary& sum, QRandomGenerator& rng)
+{
+    static const char* const core[] = {"major", "dorian", "mixolydian", "lydian", "aeolian", "locrian", "melodic-minor",
+                                       "harmonic-minor", "altered", "lydian-dominant", "half-whole", "minor-pentatonic",
+                                       "major-pentatonic", "blues", "bebop-dominant"};
+    const int n = int(std::size(core));
+    int best = -1, bestSecs = INT_MAX;
+    const int start = int(rng.bounded(n)); // random tie-break
+    for (int i = 0; i < n; ++i) {
+        const int idx = scales::indexOf(core[(start + i) % n]);
+        const QString prefix = scales::all()[idx].name + " scale";
+        int secs = 0;
+        for (auto it = sum.weekMaterialSeconds.begin(); it != sum.weekMaterialSeconds.end(); ++it)
+            if (it.key().startsWith(prefix))
+                secs += it.value();
+        if (secs < bestSecs) {
+            bestSecs = secs;
+            best = idx;
+        }
+    }
+    return std::max(0, best);
 }
 
 } // namespace
@@ -225,6 +250,24 @@ QVector<Exercise> buildRoutine(const PracticeSummary& sum, QRandomGenerator& rng
 
     // One exercise per ~6 minutes: 5 min → 2, 15 min → 3, 1 h → 10, 2 h → 12.
     const int count = std::clamp((totalMinutes + 3) / 6, 2, 12);
+
+    // Scales: the one you've practised least this week, round the keys from your weakest key.
+    if (count >= 3) {
+        Exercise sc;
+        sc.practice.mode = Mode::CycledChord;
+        sc.practice.scale = weakestScale(sum, rng);
+        sc.practice.scalePattern = int(rng.bounded(int(scales::patterns().size())));
+        sc.practice.scaleNotesPerBeat = 2;
+        sc.practice.key = key;
+        sc.practice.cycleInterval = 5;
+        const auto& scale = scales::all()[sc.practice.scale];
+        sc.title = QString("Scales: %1, %2").arg(scale.name, scales::patterns()[sc.practice.scalePattern].name.toLower());
+        sc.goal = "Eighth notes, round the keys in 4ths. Keep it even, and know the next key before you get there.";
+        sc.bpm = 90;
+        sc.feel = 0;
+        r << sc;
+    }
+
     QVector<Builder> pool = extraExercises();
     for (int i = pool.size() - 1; i > 0; --i) // shuffle
         std::swap(pool[i], pool[int(rng.bounded(i + 1))]);

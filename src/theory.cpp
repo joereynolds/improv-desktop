@@ -28,6 +28,7 @@ const ScaleInfo kMinPent{"Minor pentatonic", {0, 3, 5, 7, 10}};
 const ScaleInfo kMelMinor{"Melodic minor", {0, 2, 3, 5, 7, 9, 11}};
 const ScaleInfo kHarmMinor{"Harmonic minor", {0, 2, 3, 5, 7, 8, 11}};
 const ScaleInfo kAltered{"Altered (super-Locrian)", {0, 1, 3, 4, 6, 8, 10}};
+const ScaleInfo kPhrygian{"Phrygian", {0, 1, 3, 5, 7, 8, 10}};
 const ScaleInfo kPhrygDom{"Phrygian dominant", {0, 1, 4, 5, 7, 8, 10}};
 const ScaleInfo kLydDom{"Lydian dominant", {0, 2, 4, 6, 7, 9, 10}};
 const ScaleInfo kWholeTone{"Whole tone", {0, 2, 4, 6, 8, 10}};
@@ -56,6 +57,10 @@ QVector<QualityInfo> buildQualities()
         {"m9", "m9", "Minor 9", {0, 3, 7, 10, 14}, {"1", "♭3", "5", "♭7", "9"}, {kDorian}},
         {"maj9", "maj9", "Major 9", {0, 4, 7, 11, 14}, {"1", "3", "5", "7", "9"}, {kIonian, kLydian}},
         {"9", "9", "Dominant 9", {0, 4, 7, 10, 14}, {"1", "3", "5", "♭7", "9"}, {kMixolydian, kBebopDom}},
+        // The modal-jazz Phrygian chord: a sus4 with the ♭9, so the ♭2 is in the harmony without a 3rd to clash with it.
+        {"7sus4b9", "7sus♭9", "Sus ♭9 (Phrygian)", {0, 5, 7, 10, 13}, {"1", "4", "5", "♭7", "♭9"}, {kPhrygian, kPhrygDom}},
+        // Phrygian with its minor 3rd: darker than sus♭9, the ♭9 rubbing against the ♭3.
+        {"m7b9", "m7♭9", "Minor 7♭9 (Phrygian)", {0, 3, 7, 10, 13}, {"1", "♭3", "5", "♭7", "♭9"}, {kPhrygian}},
     };
 }
 
@@ -84,6 +89,9 @@ const QHash<QString, QString>& suffixAliases()
         {"m9", "m9"}, {"min9", "m9"},
         {"maj9", "maj9"}, {"M9", "maj9"}, {"Δ9", "maj9"},
         {"9", "9"},
+        {"7sus4b9", "7sus4b9"}, {"7susb9", "7sus4b9"}, {"sus4b9", "7sus4b9"}, {"susb9", "7sus4b9"}, {"7sus4(b9)", "7sus4b9"},
+        {"phryg", "7sus4b9"},
+        {"m7b9", "m7b9"}, {"min7b9", "m7b9"}, {"mi7b9", "m7b9"}, {"m7(b9)", "m7b9"},
     };
     return aliases;
 }

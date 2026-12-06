@@ -27,6 +27,7 @@ add_library(improvcore STATIC
   src/practicelog.cpp
   src/songs.cpp
   src/setlist.cpp
+  src/scales.cpp
 )
 target_include_directories(improvcore PUBLIC src)
 target_link_libraries(improvcore PUBLIC Qt6::Core Qt6::Multimedia)
@@ -49,7 +50,8 @@ add_library(improvui STATIC
 target_link_libraries(improvui PUBLIC improvcore Qt6::Widgets Qt6::Multimedia)
 qt_add_resources(improvui "ui_icons" PREFIX "/ui" BASE resources FILES
   resources/arrow-up.png resources/arrow-down.png resources/arrow-up-off.png resources/arrow-down-off.png
-  resources/dark-arrow-up.png resources/dark-arrow-down.png resources/dark-arrow-up-off.png resources/dark-arrow-down-off.png)
+  resources/dark-arrow-up.png resources/dark-arrow-down.png resources/dark-arrow-up-off.png resources/dark-arrow-down-off.png
+  resources/fonts/NotoMusic-Regular.ttf)
 
 add_executable(improv-toolkit src/main.cpp)
 target_link_libraries(improv-toolkit PRIVATE improvui)

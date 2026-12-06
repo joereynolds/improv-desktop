@@ -106,7 +106,7 @@ protected:
     qint64 writeData(const char*, qint64) override { return -1; }
 
 private:
-    enum class VoiceKind { Piano, Bass, Click, Lead, Guide, Kick, Snare, Hat, Ride, Rim };
+    enum class VoiceKind { Piano, Bass, Click, Lead, Guide, Kick, Snare, Hat, Ride, Rim, Drone };
     struct Voice {
         bool active = false;
         VoiceKind kind = VoiceKind::Piano;
@@ -151,6 +151,7 @@ private:
 
     // Settings
     PracticeSettings practice_;
+    int droneRoot_ = -1; // chord the drone is holding (root * 100 + quality), or -1
     TimingSettings timing_;
     std::optional<TimingSettings> pendingTiming_; // meter changes wait for a chord boundary
     MixSettings mix_;

@@ -31,6 +31,12 @@ struct PracticeSettings {
     int cycleInterval = 5;    // semitones (5 = up a 4th = circle of 4ths); kRandomInterval = random
     int barsPerChord = 2;     // fixed/cycled/random chord length
     QVector<int> randomQualities; // allowed qualities for random chords; empty = all
+    // Scale practice (fixed/cycled chord modes): index into scales::all(), or -1 for none.
+    int scale = -1;
+    int scalePattern = 0;      // index into scales::patterns()
+    int scaleNotesPerBeat = 2; // 1 quarters, 2 eighths, 3 triplets, 4 sixteenths
+    int scaleApplyBars = 4;    // "apply it": bars of free improvising after each pass of the pattern (0 = none)
+    bool drone = false;        // backing is a drone on the chord root instead of piano, bass and drums
 };
 
 struct ChordEvent {

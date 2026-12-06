@@ -2,6 +2,7 @@
 
 #include <QDate>
 #include <QDateTime>
+#include <QHash>
 #include <QString>
 #include <QVector>
 
@@ -41,6 +42,7 @@ struct PracticeSummary {
     int weekSessions = 0;
     int streakDays = 0;         // consecutive days with practice, ending today (or yesterday)
     QVector<int> weekKeySeconds = QVector<int>(12, 0); // time per concert key in the last 7 days
+    QHash<QString, int> weekMaterialSeconds; // time per material ("Dorian scale", "Autumn Leaves" …) in the last 7 days
 };
 
 PracticeSummary summarize(const QVector<PracticeSession>& sessions, const QDate& today);

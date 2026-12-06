@@ -101,6 +101,7 @@ PracticeSummary summarize(const QVector<PracticeSession>& sessions, const QDate&
         if (d >= weekStart && d <= today) {
             sum.weekSeconds += s.seconds;
             ++sum.weekSessions;
+            sum.weekMaterialSeconds[s.material] += s.seconds;
             if (!s.keys.isEmpty()) {
                 const int share = s.seconds / int(s.keys.size());
                 for (int k : s.keys)

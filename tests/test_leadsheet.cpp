@@ -21,6 +21,8 @@
 #include "designs/routine.h"
 #include "designs/session.h"
 #include "generator.h"
+#include "scales.h"
+#include "theory.h"
 #include "setlist.h"
 
 class TestLeadSheet : public QObject {
@@ -139,6 +141,88 @@ private slots:
                 }
             }
         }
+    }
+
+    // Scales: pick one in the tune picker, and the page shows the scale and a pattern over its chord.
+    void scalePractice()
+    {
+        QSettings().clear();
+        QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+        w->resize(1300, 900);
+        w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        auto* s = w->findChild<Session*>();
+        auto* picker = w->findChild<QFrame*>("tunePicker");
+        auto* box = picker->findChild<QLineEdit*>("tuneSearch");
+
+        QTest::keyClick(w.get(), Qt::Key_Slash);
+        QTRY_VERIFY(picker->isVisible());
+        picker->findChild<QPushButton*>("tab-Scales")->click();
+        shot(picker, "scales-picker");
+        QTest::keyClicks(box, "dorian");
+        auto* list = picker->findChild<QListWidget*>("tuneList");
+        for (int i = 0; i < list->count(); ++i)
+            if (list->item(i)->text() == "Dorian")
+                list->setCurrentRow(i);
+        QCOMPARE(list->currentItem()->text(), QString("Dorian"));
+        QTest::keyClick(box, Qt::Key_Return);
+        QCOMPARE(s->practice.scale, scales::indexOf("dorian"));
+        QCOMPARE(s->practice.mode, Mode::FixedChord);
+        QCOMPARE(w->findChild<QPushButton*>("tune")->text(), QString("Dorian"));
+        auto* pattern = w->findChild<QComboBox*>("scalePattern");
+        QTRY_VERIFY(pattern->isVisible());
+        s->practice.key = 2; // D Dorian
+        s->timing.countInBars = 0;
+        s->timing.bpm = 200;
+        s->start();
+        QTRY_VERIFY_WITH_TIMEOUT(s->hasChord(), 5000);
+        // The drone lasts one pass of the pattern (15 notes in eighths: 2 bars) plus 4 bars to improvise.
+        QCOMPARE(s->current().chord.root, 2);
+        QCOMPARE(s->current().chord.quality, theory::qualityIndex("m6"));
+        QCOMPARE(s->current().beats, 24);
+        QCOMPARE(s->materialName(), QString("Dorian scale"));
+        QTest::qWait(500);
+        shot(w.get(), "scales-dorian");
+
+        // In 3rds, round the keys by 4ths: D, then G.
+        pattern->setCurrentIndex(scales::patternIndex("thirds"));
+        emit pattern->activated(pattern->currentIndex());
+        w->findChild<QCheckBox*>("roundTheKeys")->click();
+        QCOMPARE(s->practice.mode, Mode::CycledChord);
+        QTRY_COMPARE_WITH_TIMEOUT(s->current().beats, 32, 8000); // 26 notes: 4 bars, then 4 to improvise
+        QTRY_VERIFY_WITH_TIMEOUT(s->current().chord.root != 2, 15000);
+        QTest::qWait(300);
+        shot(w.get(), "scales-thirds-round");
+
+        // After the pattern: bars to improvise in.
+        QTRY_VERIFY_WITH_TIMEOUT(s->beatsIntoChord() > 18, 10000);
+        shot(w.get(), "scales-improvise");
+
+        // Bass clef (Settings → Display).
+        s->bassClef = true;
+        emit s->chordChanged();
+        QTest::qWait(50);
+        shot(w.get(), "scales-bass-clef");
+        s->bassClef = false;
+
+        // Triplets: wider bars, two to a line.
+        auto* rhythm = w->findChild<QComboBox*>("scaleRhythm");
+        rhythm->setCurrentIndex(2);
+        emit rhythm->activated(2);
+        QCOMPARE(s->practice.scaleNotesPerBeat, 3);
+        QTest::qWait(300);
+        shot(w.get(), "scales-triplets");
+        s->stop();
+
+        // Choosing anything else leaves scale practice; the chord exercise keeps your own settings.
+        QTest::keyClick(w.get(), Qt::Key_Slash);
+        QTRY_VERIFY(picker->isVisible());
+        box->clear();
+        QTest::keyClicks(box, "vamp on one");
+        QTest::keyClick(box, Qt::Key_Return);
+        QCOMPARE(s->practice.mode, Mode::FixedChord);
+        QCOMPARE(s->practice.scale, -1);
+        QTRY_VERIFY(!pattern->isVisible());
     }
 
     // Roman numerals are off by default (work them out yourself); the toolbar box turns them on, and it's remembered.
@@ -496,6 +580,16 @@ private slots:
         QCOMPARE(designs::buildRoutine(sum, rng, 5).size(), 2);
         QCOMPARE(designs::buildRoutine(sum, rng, 15).size(), 3);
         QCOMPARE(designs::buildRoutine(sum, rng, 120).size(), 12);
+        // From 15 minutes there's a scale slot: the scale practised least this week.
+        QVERIFY(designs::buildRoutine(sum, rng, 15)[2].practice.scale >= 0);
+        QCOMPARE(designs::buildRoutine(sum, rng, 5)[1].practice.scale, -1);
+        {
+            PracticeSummary busy;
+            for (const auto& sc : scales::all())
+                busy.weekMaterialSeconds[sc.name + " scale"] = 600;
+            busy.weekMaterialSeconds.remove("Lydian scale");
+            QCOMPARE(designs::buildRoutine(busy, rng, 30)[2].practice.scale, scales::indexOf("lydian"));
+        }
         QCOMPARE(designs::formatMinutes(90), QString("1 h 30 min"));
         QCOMPARE(designs::formatMinutes(120), QString("2 h"));
 
