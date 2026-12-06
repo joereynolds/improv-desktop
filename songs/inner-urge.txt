@@ -8,4 +8,4 @@ feel: Swing
 # ending on G. The second half is often written as slash chords (E/D, C/Bb …).
 A: F#m7b5 | % | % | % | Fmaj7#11 | % | % | % |
    Ebmaj7#11 | % | % | % | Dbmaj7#11 | % | % | % |
-B: Emaj7 | Cmaj7 | Dmaj7 | Bbmaj7 | Cmaj7 | Abmaj7 | Bbmaj7 | Gmaj7 |
+B: Emaj7 | Dbmaj7 | Dmaj7 | Bmaj7 | Cmaj7 | Amaj7 | Bb7 | Gmaj7 |

@@ -180,6 +180,7 @@ public:
     // Called when the current bar moves to a new line, so the window can scroll it into view.
     std::function<void(QRectF)> onFollow;
     bool showGuides = true;
+    bool showNumerals = false; // Roman numerals above the chords (off: work them out yourself)
     QString title, subtitle;
 
     void rebuild()
@@ -352,7 +353,7 @@ protected:
             // Roman numeral above, guide tone below, in pencil.
             // Darker inside the highlighted bar so the small text stays readable on yellow.
             p.setPen(i == cur ? kCurrentPencil : kPencil);
-            if (c < b.romans.size() && !b.romans[c].isEmpty()) {
+            if (showNumerals && c < b.romans.size() && !b.romans[c].isEmpty()) {
                 p.setFont(serif(13, false, true));
                 p.drawText(QRectF(slot.left(), r.top() + 8, slot.width(), 18), Qt::AlignLeft, b.romans[c]);
             }
@@ -987,6 +988,7 @@ public:
         h->addWidget(cancel);
         start_ = new QPushButton;
         start_->setObjectName("startRoutine");
+        start_->setMinimumWidth(170);
         connect(start_, &QPushButton::clicked, this, &QDialog::accept);
         h->addWidget(start_);
         outer->addLayout(h);
@@ -1010,9 +1012,6 @@ private:
         const PracticeSummary sum = summarize(s_->log().sessions(), QDate::currentDate());
         QRandomGenerator rng(seed_);
         plan = buildRoutine(sum, rng, length_->value());
-        int total = 0;
-        for (const auto& e : plan)
-            total += e.minutes;
 
         int keys = 0;
         for (int k : sum.weekKeySeconds)
@@ -1021,24 +1020,63 @@ private:
         stats << (sum.streakDays > 0 ? QString("%1-day streak").arg(sum.streakDays) : QString("No streak yet"));
         stats << QString("%1 this week").arg(formatDuration(sum.weekSeconds));
         stats << QString("%1 of 12 keys").arg(keys);
-        sub_->setText(QString("%1 of practice around %2, your least-practised key.   %3")
-                          .arg(formatMinutes(total))
-                          .arg(s_->note(plan.first().practice.key))
-                          .arg(stats.join(" · ")));
+        stats_ = stats.join(" · ");
 
         for (int i = 0; i < plan.size(); ++i) {
-            auto* row = new QLabel(themed("<table width='100%'><tr><td width='34' valign='top' style='font-size:22px;"
-                                           "font-weight:bold;color:#b83228'>%1.</td><td><b style='font-size:16px'>%2</b><br>"
-                                           "<i style='color:#6a6253'>%3</i></td><td align='right' valign='top'>%4 min</td>"
-                                           "</tr></table>")
-                                       .arg(i + 1)
-                                       .arg(plan[i].title.toHtmlEscaped(), plan[i].goal.toHtmlEscaped())
-                                       .arg(plan[i].minutes));
-            row->setWordWrap(true);
-            styleWidget(row, "border-top: 1px solid #d8ceb4; padding: 8px 0;");
+            auto* row = new QFrame;
+            row->setObjectName("routineRow");
+            styleWidget(row, "#routineRow { border-top: 1px solid #d8ceb4; }");
+            auto* h = new QHBoxLayout(row);
+            h->setContentsMargins(0, 8, 0, 8);
+            auto* text = new QLabel(themed("<table width='100%'><tr><td width='34' valign='top' style='font-size:22px;"
+                                            "font-weight:bold;color:#b83228'>%1.</td><td><b style='font-size:16px'>%2</b><br>"
+                                            "<i style='color:#6a6253'>%3</i></td></tr></table>")
+                                        .arg(i + 1)
+                                        .arg(plan[i].title.toHtmlEscaped(), plan[i].goal.toHtmlEscaped()));
+            text->setWordWrap(true);
+            h->addWidget(text, 1);
+
+            // − / + change this exercise's length by 5 minutes.
+            auto* mins = new QLabel;
+            mins->setObjectName(QString("routineMinutes%1").arg(i));
+            mins->setMinimumWidth(52);
+            mins->setAlignment(Qt::AlignCenter);
+            auto step = [this, i, mins](int by) {
+                plan[i].minutes = std::clamp(plan[i].minutes + by, 1, kMaxRoutineMinutes);
+                mins->setText(QString("%1 min").arg(plan[i].minutes));
+                refreshTotal();
+            };
+            for (int by : {-5, 5}) {
+                auto* b = new QPushButton(by < 0 ? "−" : "+");
+                b->setObjectName(QString(by < 0 ? "routineLess%1" : "routineMore%1").arg(i));
+                styleWidget(b, "QPushButton { background: #fffdf6; color: #1d1a16; border: 1px solid #cfc4a8; border-radius: 4px;"
+                               "  padding: 0; min-width: 26px; max-width: 26px; min-height: 24px; max-height: 24px; font-size: 16px; font-weight: bold; }"
+                               "QPushButton:hover { border-color: #b83228; color: #b83228; }");
+                b->setFixedSize(28, 26);
+                b->setFocusPolicy(Qt::NoFocus);
+                b->setToolTip(by < 0 ? "5 minutes less" : "5 minutes more");
+                connect(b, &QPushButton::clicked, this, [step, by] { step(by); });
+                h->addWidget(b, 0, Qt::AlignTop);
+                if (by < 0)
+                    h->addWidget(mins, 0, Qt::AlignTop);
+            }
+            mins->setText(QString("%1 min").arg(plan[i].minutes));
             list_->addWidget(row);
         }
         list_->addStretch(1);
+        refreshTotal();
+    }
+
+    // The total follows the per-exercise minutes.
+    void refreshTotal()
+    {
+        int total = 0;
+        for (const auto& e : plan)
+            total += e.minutes;
+        sub_->setText(QString("%1 of practice around %2, your least-practised key.   %3")
+                          .arg(formatMinutes(total))
+                          .arg(s_->note(plan.first().practice.key))
+                          .arg(stats_));
         start_->setText(QString("Start  (%1)").arg(formatMinutes(total)));
     }
 
@@ -1047,6 +1085,7 @@ private:
     QLabel* sub_;
     QVBoxLayout* list_;
     QPushButton* start_;
+    QString stats_;
     quint32 seed_ = QRandomGenerator::global()->generate();
 };
 
@@ -1552,6 +1591,7 @@ public:
             st.beginGroup("leadsheet");
             s_->load(st);
             showGuides_ = st.value("showGuides", true).toBool();
+            showNumerals_ = st.value("showNumerals", false).toBool();
         }
 
         sheet_ = new Sheet(s_);
@@ -1623,6 +1663,7 @@ protected:
         st.beginGroup("leadsheet");
         s_->save(st);
         st.setValue("showGuides", showGuides_);
+        st.setValue("showNumerals", showNumerals_);
         QMainWindow::closeEvent(e);
     }
 
@@ -1786,6 +1827,16 @@ private:
         });
         tb->addWidget(guides_);
 
+        numerals_ = new QCheckBox("numerals");
+        numerals_->setObjectName("numerals");
+        numerals_->setFocusPolicy(Qt::NoFocus);
+        numerals_->setToolTip("Pencil the Roman numerals (ii, V7, I …) above the chords. Off: work them out yourself");
+        connect(numerals_, &QCheckBox::toggled, this, [this](bool on) {
+            showNumerals_ = on;
+            changed();
+        });
+        tb->addWidget(numerals_);
+
         call_ = new QCheckBox("trade 2s");
         call_->setFocusPolicy(Qt::NoFocus);
         call_->setToolTip("Call and response: the band plays a phrase, you answer it");
@@ -1857,6 +1908,7 @@ private:
         refreshThemeButton();
         s_->apply();
         sheet_->showGuides = showGuides_;
+        sheet_->showNumerals = showNumerals_;
         {
             const QSignalBlocker b(key_);
             key_->clear();
@@ -1872,7 +1924,7 @@ private:
         cycleAction_->setVisible(prog);
         {
             const QSignalBlocker b1(quality_), b2(cycle_), b3(tempo_), b4(feel_), b6(guides_), b7(call_),
-                b8(instrument_);
+                b8(instrument_), b9(numerals_);
             quality_->setCurrentIndex(s_->practice.quality);
             cycle_->setChecked(m == Mode::CycledProgression);
             tempo_->setValue(int(s_->isPlaying() ? s_->bpm() : s_->timing.bpm));
@@ -1896,6 +1948,7 @@ private:
                     name = e.title;
             tune_->setText(name);
             guides_->setChecked(showGuides_);
+            numerals_->setChecked(showNumerals_);
             call_->setChecked(s_->trainer.callResponse);
             instrument_->setCurrentIndex(std::max(0, instrument_->findData(s_->transpose)));
         }
@@ -2314,6 +2367,7 @@ private:
     Session* s_;
     Sheet* sheet_;
     bool showGuides_ = true;
+    bool showNumerals_ = false;
     QPushButton* play_;
     QPushButton* tune_;
     QPushButton* themeButton_;
@@ -2321,7 +2375,7 @@ private:
     QPoint currentTune_;
     QComboBox *quality_, *key_, *feel_, *instrument_;
     QAction *qualityAction_, *keyLabel_, *keyAction_, *cycleAction_;
-    QCheckBox *cycle_, *guides_, *call_;
+    QCheckBox *cycle_, *guides_, *numerals_, *call_;
     QSpinBox* tempo_;
     QLabel* statusLabel_;
     SettingsDialog* settings_ = nullptr;

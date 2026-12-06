@@ -2,6 +2,7 @@
 // Set IMPROV_SCREENSHOT_DIR to save screenshots.
 #include <QtTest>
 #include <QAbstractItemView>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QDialog>
 #include <QAbstractSpinBox>
@@ -138,6 +139,30 @@ private slots:
                 }
             }
         }
+    }
+
+    // Roman numerals are off by default (work them out yourself); the toolbar box turns them on, and it's remembered.
+    void numerals()
+    {
+        QSettings().clear();
+        {
+            QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+            w->resize(1300, 900);
+            w->show();
+            QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+            auto* box = w->findChild<QCheckBox*>("numerals");
+            QVERIFY(box);
+            QVERIFY(!box->isChecked());
+            shot(w.get(), "numerals-off");
+            box->click();
+            QVERIFY(box->isChecked());
+            QTest::qWait(50);
+            shot(w.get(), "numerals-on");
+            w->close();
+        }
+        QScopedPointer<QMainWindow> w2(designs::createLeadSheetWindow());
+        QVERIFY(w2->findChild<QCheckBox*>("numerals")->isChecked());
+        QSettings().clear();
     }
 
     // Setlist: add songs from the picker, reorder them, then practise it: each song in turn for N choruses.
@@ -492,6 +517,21 @@ private slots:
                 QTest::qWait(100);
                 QCOMPARE(len->window()->findChildren<QLabel*>().size() >= 10 + 3, true);
                 shot(len->window(), "routine-60");
+
+                // − / + adjust each exercise by 5 minutes; the total follows.
+                auto* dlg = len->window();
+                auto* mins0 = dlg->findChild<QLabel*>("routineMinutes0");
+                const int m0 = mins0->text().split(' ').first().toInt();
+                dlg->findChild<QPushButton*>("routineMore0")->click();
+                dlg->findChild<QPushButton*>("routineMore0")->click();
+                QCOMPARE(mins0->text(), QString("%1 min").arg(m0 + 10));
+                QCOMPARE(start->text(), QString("Start  (1 h 10 min)"));
+                dlg->findChild<QPushButton*>("routineLess1")->click();
+                QCOMPARE(start->text(), QString("Start  (1 h 5 min)"));
+                for (int k = 0; k < 30; ++k) // never below a minute
+                    dlg->findChild<QPushButton*>("routineLess1")->click();
+                QCOMPARE(dlg->findChild<QLabel*>("routineMinutes1")->text(), QString("1 min"));
+                shot(dlg, "routine-adjusted");
                 return;
             }
         });
