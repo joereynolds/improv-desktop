@@ -1,11 +1,11 @@
 title: Cotton Tail
 composer: Duke Ellington
-key: Bb
+key: Ab
 tempo: 230
 feel: Swing
 
-# Rhythm changes.
-A: Bb6 G7 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Fm7 Bb7 | Eb7 Ab7 | Dm7 G7 | Cm7 F7 |
-A: Bb6 G7 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Fm7 Bb7 | Eb7 Ab7 | Cm7 F7 | Bb6 |
-B: D7 | % | G7 | % | C7 | % | F7 | % |
-A: Bb6 G7 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Fm7 Bb7 | Eb7 Ab7 | Cm7 F7 | Bb6 |
+# Rhythm changes in A flat.
+A: Abmaj7 Fm7 | Bbm7 Eb7 | Cm7 Fm7 | Bbm7 Eb7 | Ab7 | Db Ddim7 | Ab Eb7 | F7 F7 Bbm7 Eb7 |
+A: Abmaj7 Fm7 | Bbm7 Eb7 | Cm7 Fm7 | Bbm7 Eb7 | Ab7 | Db Ddim7 | Ab Eb7 | Ab |
+B: C7 | % | F7 | % | Bb7 | % | Eb7 | % |
+A: Abmaj7 Fm7 | Bbm7 Eb7 | Cm7 Fm7 | Bbm7 Eb7 | Ab7 | Db | Ab Eb7 | Ab |

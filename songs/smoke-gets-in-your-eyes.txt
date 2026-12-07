@@ -1,0 +1,10 @@
+title: Smoke Gets in Your Eyes
+composer: Jerome Kern
+key: Eb
+tempo: 70
+feel: Ballad
+
+A: Ebmaj7 Gdim7 | Fm7 Bb7 | Ebmaj7 G7alt | Abmaj7 Adim7 | Gm7 Cm7 | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 |
+A: Ebmaj7 Gdim7 | Fm7 Bb7 | Ebmaj7 G7alt | Abmaj7 Adim7 | Gm7 Cm7 | Fm7 Bb7 | Ebmaj7 | Dbm7 Gb7 |
+B: Bmaj7 | E7#11 | Ebm7 Ab7 | Dbm7 Gb7 | Bmaj7 | Fm7 Bb7 | Ebmaj7 C7 | Fm7 Bb7 |
+A: Ebmaj7 Gbdim7 | Fm7 Bb7 | Ebmaj7 G7alt | Abmaj7 Adim7 | Gm7 Cm7 | Fm7 Bb7 | Eb Cm7 | Fm7 Bb7 |

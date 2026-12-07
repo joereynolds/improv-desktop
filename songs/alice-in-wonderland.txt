@@ -1,0 +1,15 @@
+title: Alice in Wonderland
+composer: Sammy Fain
+key: C
+tempo: 160
+time: 3/4
+feel: Waltz
+
+A: Dm7 | G7 | Cmaj7 | Fmaj7 | Bm7b5 | E7 | Am7 | Eb7 |
+   Dm7 | G7 | Em7 | Am7 | Dm7 | G7 | Em7 A7 | Dm7 G7 |
+A: Dm7 | G7 | Cmaj7 | Fmaj7 | Bm7b5 | E7 | Am7 | Eb7 |
+   Dm7 | G7 | Em7 | Am7 | Dm7 | G7 | Cmaj7 | Am7 |
+B: D7 | G7 | Em7 | Am7 | Dm7 | G7 | Cmaj7 | Fmaj7 |
+   F#m7 | B7b9 | Em7 | A7 | Dm7 A7 | Dm7 A7 | Dm7 Ab7 | G7 |
+A: Dm7 | G7 | Cmaj7 | Fmaj7 | Bm7b5 | E7 | Am7 | Eb7 |
+   Dm7 | G7 | Em7 | Am7 | Dm7 | G7 | Cmaj7 | % |

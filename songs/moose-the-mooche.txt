@@ -1,0 +1,10 @@
+title: Moose the Mooche
+composer: Charlie Parker
+key: Bb
+tempo: 224
+feel: Swing
+
+A: Bb | Cm F7 | Bb | Cm F7 | Fm Bb7 | Eb7 | Bb | Cm F7 |
+A: Bb | Cm F7 | Bb | Cm F7 | Bb7 | Eb Ab7 | Bb | % |
+B: Am7 | D7 | Dm | G7 | Gm | C7 | Cm | F7 |
+A: Bb | Cm F7 | Bb | Cm F7 | Bb7 | Eb | Bb | Cm F7 |

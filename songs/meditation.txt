@@ -1,0 +1,13 @@
+title: Meditation
+composer: Antonio Carlos Jobim
+key: C
+tempo: 130
+feel: Bossa
+
+A: C6 | % | B7sus4 | B7 | C6 | % | A7 | % |
+   Dm7 | % | Bb7 | % | Em7 | A7b9 | Dm7 | G7 |
+A: C6 | % | B7sus4 | B7 | C6 | % | A7 | % |
+   Dm7 | % | Bb7 | % | Em7 | A7b9 | Dm7 | G7 |
+B: Fmaj7 | % | Bb7 | % | Em7 | Ebdim7 | Dm7 | G7 |
+A: C6 | % | B7sus4 | B7 | C6 | % | A7 | % |
+   Dm7 | % | Bb7 | % | Bb7 A7b9 | Ab7 G7b9 | C6 | Dm7 G7 |

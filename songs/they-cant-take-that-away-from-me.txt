@@ -1,0 +1,11 @@
+title: They Can't Take That Away from Me
+composer: George Gershwin
+key: Eb
+tempo: 140
+feel: Swing
+
+A: Eb | Eb Gbdim7 | Fm7 | Bb7sus4 | Bbm7 | Eb7 | Ab C7 | F7 Bb7sus4 |
+A: Eb | Eb Gbdim7 | Fm7 | Bb7sus4 | Bbm7 | Eb7 | Ab Db7 | Eb |
+B: Gm C7 | Gm C7 | Gm A7alt | Am7 D7 | Gm C7 | Gm7 Gm7 Gm7b5 C7 | F7 | Bb7sus4 |
+A: Eb | Eb Gbdim7 | Fm7 | Bb7sus4 | Bbm7 | Eb7 | Ab Bb7 | Cm Db7 |
+   Eb Edim7 | Fm7 Bb7 | Eb | Bb7sus4 |

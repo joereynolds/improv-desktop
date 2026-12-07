@@ -1,0 +1,12 @@
+title: Jitterbug Waltz
+composer: Fats Waller
+key: Db
+tempo: 160
+time: 3/4
+feel: Waltz
+
+# The solo changes. The head has more passing chords.
+A: Dbmaj7 | % | % | % | Gb7 | % | % | % |
+   Dbmaj7 | % | % | % | Bb7 | % | % | % |
+B: Eb7 | % | % | % | Gbm7 | % | Ab7 | % |
+   Eb7 | % | Ab7 | % | Fm7 | Emaj7 | Ebm7 | Dmaj7 |

@@ -1,0 +1,10 @@
+title: I Mean You
+composer: Thelonious Monk, Coleman Hawkins
+key: F
+tempo: 180
+feel: Swing
+
+A: F6 | % | Db7 | D7 | F Gm7 | C7sus4 C7 | F6 | % |
+A: F6 | % | Db7 | D7 | F Gm7 | C7sus4 C7 | F6 | % |
+B: Eb7 | % | F6 | % | Db7 | % | C7 | % |
+A: F6 | % | Db7 | D7 | F Gm7 | C7sus4 C7 | F6 | % |

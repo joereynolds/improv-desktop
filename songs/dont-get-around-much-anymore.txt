@@ -1,0 +1,10 @@
+title: Don't Get Around Much Anymore
+composer: Duke Ellington
+key: C
+tempo: 140
+feel: Swing
+
+A: Cmaj7 Dm7 D#dim7 Em7 | Em7 | A7 | % | Am7 D7 | G7 | C | G7 |
+A: Cmaj7 Dm7 D#dim7 Em7 | Em7 | A7 | % | Am7 D7 | G7 | C | C7 |
+B: F | Fm | Em7 C | C7 C7alt | D7 | F#m7b5 B7b9 | Em7 D7b9 | G7 |
+A: Cmaj7 Dm7 D#dim7 Em7 | Em7 | A7 | A7 Am7 | D7 | G7 | C | % |

@@ -1,0 +1,10 @@
+title: Lullaby of Birdland
+composer: George Shearing
+key: Ab
+tempo: 160
+feel: Swing
+
+A: Fm | G7 C7 | Fm | Bbm7 Eb7 | Abmaj7 Fm7 | Bbm7 Eb7 | Abmaj7 | Db7 C7 |
+A: Fm | G7 C7 | Fm | Bbm7 Eb7 | Abmaj7 Fm7 | Bbm7 Eb7 | Abmaj7 Eb7 | Abmaj7 |
+B: F7 | Bbm7 | Bbm7 Eb7 | Abmaj7 | F7 | Bbm7 | Bbm7 Eb7 | Abmaj7 C7 |
+A: Fm | G7 C7 | Fm | Bbm7 Eb7 | Abmaj7 Fm7 | Bbm7 Eb7 | Abmaj7 Eb7 | Abmaj7 |

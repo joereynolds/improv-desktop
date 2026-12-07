@@ -1,0 +1,11 @@
+title: One Note Samba
+composer: Antonio Carlos Jobim
+key: Bb
+tempo: 160
+feel: Bossa
+
+A: Dm7 | Db7 | Cm7 | B7#11 | Dm7 | Db7 | Cm7 | B7#11 |
+   Fm7 | Bb7 | Ebmaj7 | Ab7 | Dm7 | Db7 | Cm7 B7#11 | Bb6 |
+B: Ebm7 | Ab7 | Dbmaj7 | % | Dbm7 | Gb7 | Bmaj7 | Cm7b5 B7#11 |
+A: Dm7 | Db7 | Cm7 | B7#11 | Dm7 | Db7 | Cm7 | B7#11 |
+   Fm7 | Bb7 | Ebmaj7 | Ab7 | Db6 | C7 | Bmaj7 | Bb6 |

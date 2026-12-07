@@ -1,0 +1,11 @@
+title: Tenderly
+composer: Walter Gross
+key: Eb
+tempo: 110
+time: 3/4
+feel: Waltz
+
+A: Ebmaj7 | Bb7alt | Ebm9 | Ab9 | Fm9 | Db9 | Ebmaj7 | % |
+B: Db9 | Bb9 | Db9 | Bb9 G7b9 | Cm CmMaj7 Cm7 | F9 | Bb7sus4 | Bb9 |
+A: Ebmaj7 | Bb7alt | Ebm9 | Ab9 | Fm9 | Db9 | Ebmaj7 | % |
+C: Db9 | Bb9 G7b9 | Cm CmMaj7 Cm7 | F9 F#dim7 | Gm7 Gb7 | Fm7 E7alt | Eb6 | % |

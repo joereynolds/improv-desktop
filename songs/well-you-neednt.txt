@@ -1,0 +1,10 @@
+title: Well You Needn't
+composer: Thelonious Monk
+key: F
+tempo: 180
+feel: Swing
+
+A: F7 | Gb7 | F7 | Gb7 | F7 | Gb7 | F7 | % |
+A: F7 | Gb7 | F7 | Gb7 | F7 | Gb7 | F7 | % |
+B: G7 | % | Ab7 | % | A7 Bb7 | B7 Bb7 | A7 Ab7 | G7 C7 |
+A: F7 | Gb7 | F7 | Gb7 | F7 | Gb7 | F7 | % |

@@ -1,0 +1,11 @@
+title: Footprints
+composer: Wayne Shorter
+key: Cm
+tempo: 150
+time: 6/4
+grouping: 3+3
+feel: Swing
+
+Cm7 | % | % | % |
+Fm7 | % | Cm7 | % |
+D7 | Db7 | Cm7 | % |

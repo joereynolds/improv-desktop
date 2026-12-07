@@ -1,0 +1,10 @@
+title: Embraceable You
+composer: George Gershwin
+key: G
+tempo: 80
+feel: Ballad
+
+A: G6 | Em7b5 A7b9 | Am7 | D7 | Am Am/G | F7 D7 | G6 | % |
+   Em7 | Em6 F#7#11 | Bm | % | Bm7 Em7 | A7sus4 A7 | Am7 | D7 |
+B: G6 | Em7b5 A7b9 | Am7 D7 | Am7 D7 | Am Am7/G | F7 | G7 | Bbm6 G7 |
+   Cmaj7 | F#7#11 B7b9 | Em EmMaj7 | Em7 Em6 | Gmaj7 | Am7b5 D7b9 | G6 | Am7 D7 |

@@ -1,0 +1,13 @@
+title: Very Early
+composer: Bill Evans
+key: C
+tempo: 160
+time: 3/4
+feel: Waltz
+
+A: Cmaj7 | Bb7 | Ebmaj7 | Ab7 | Dbmaj7 | G7 | Cmaj7 | Bb7 |
+   Dmaj7 | Am7 | F#m7 | B7 | Em9 | Ab7 | Dbmaj7 | G7 |
+A: Cmaj7 | Bb7 | Ebmaj7 | Ab7 | Dbmaj7 | G7 | Cmaj7 | Bb7 |
+   Dmaj7 | Am7 | F#m7 | B7 | Em9 | Ab7 | Dbmaj7 | G7alt |
+B: Bmaj7 | Ab7 | Dbmaj7 | Bb7 | Bmaj7 | G7 | Cmaj7 | Ab7 |
+   Dbmaj7 | G7 | Cmaj7 | A7 | Dm7 Em7 | Fmaj7 G7 | Dm7 Em7 | Fmaj7 G7 |

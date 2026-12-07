@@ -1,0 +1,13 @@
+title: Speak Low
+composer: Kurt Weill
+key: F
+tempo: 180
+feel: Bossa
+
+A: Gm7 | C7 | Gm7 | C7 | Gm7 | C7 | Am7b5 | D7 |
+   Gm7 | C7sus4 | Bbm7 | Eb7 | Am7 D7 | Gm7 C7 | F6 Bbmaj7 | Am7 D7 |
+A: Gm7 | C7 | Gm7 | C7 | Gm7 | C7 | Am7b5 | D7 |
+   Gm7 | C7sus4 | Bbm7 | Eb7 | Am7 D7 | Gm7 C7 | Fmaj7 | % |
+B: Abmaj7 | % | Db7 | % | Ebmaj7 | % | Abm7 Db7 | C7 |
+A: Gm7 | C7 | Gm7 | C7 | Gm7 | C7 | Am7b5 | D7 |
+   Gm7 | % | Eb7 | D7 | Gm7 | C7sus4 | F6 | % |

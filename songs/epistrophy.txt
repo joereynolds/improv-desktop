@@ -1,0 +1,10 @@
+title: Epistrophy
+composer: Thelonious Monk, Kenny Clarke
+key: Db
+tempo: 180
+feel: Swing
+
+A: C#7 D7 | % | % | % | D#7 E7 | % | % | % |
+A: D#7 E7 | % | % | % | C#7 D7 | % | % | % |
+B: F#m | % | F#m | % | B7 | % | Db7 | D7 |
+A: D#7 E7 | % | % | % | C#7 D7 | % | % | % |

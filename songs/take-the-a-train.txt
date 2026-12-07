@@ -6,5 +6,5 @@ feel: Swing
 
 A: C6 | % | D7#11 | % | Dm7 | G7 | C6 | Dm7 G7 |
 A: C6 | % | D7#11 | % | Dm7 | G7 | C6 | % |
-B: Fmaj7 | % | % | % | D7 | % | Dm7 | G7 |
+B: Fmaj7 | % | % | % | D7 | % | Dm7 | G7 G7b9 |
 A: C6 | % | D7#11 | % | Dm7 | G7 | C6 | Dm7 G7 |

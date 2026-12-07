@@ -1,0 +1,10 @@
+title: I Remember Clifford
+composer: Benny Golson
+key: Eb
+tempo: 70
+feel: Ballad
+
+A: Ebmaj7 G7 | Abmaj7 Adim7 | Bb7 Bdim7 | Cm7 Cm7/Bb | Am7b5 D7b9 | Gm7 Gm7/F | Em7b5 A7b9 | Fm7 Bb7b9 |
+A: Ebmaj7 G7 | Abmaj7 Adim7 | Bb7 Bdim7 | Cm7 Cm7/Bb | Am7b5 D7b9 | Gm7b5 C7b9 | Fm7 Bb7alt | Gm7 Abmaj7 |
+B: Am7b5 D7b9 | Gm7 C7b9 | Fm7 Bb7alt | Ebmaj7 | Dm7b5 G7b9 | Cm7 Cm7/Bb | Am7b5 D7b9 | Gm7 C7 Fm7 Bb7 |
+A: Ebmaj7 G7 | Abmaj7 Adim7 | Bb7 Bdim7 | Cm7 Cm7/Bb | Am7b5 D7b9 | Gm7b5 C7b9 | Fm7 Bb7alt | Eb6 |

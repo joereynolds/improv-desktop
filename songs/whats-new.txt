@@ -1,0 +1,10 @@
+title: What's New
+composer: Bob Haggart
+key: C
+tempo: 60
+feel: Ballad
+
+A: C6 Am7 | Bbm7 Eb7 | Abmaj7 Fm7 | Dm7b5 G7 | Cm Cm/Bb | Abmaj7 G7 | C Am7 | Dm7 Db7 |
+A: C6 Am7 | Bbm7 Eb7 | Abmaj7 Fm7 | Dm7b5 G7 | Cm Cm/Bb | Abmaj7 G7 | C Am7 | Gm7 Gb7 |
+B: F6 Dm7 | Ebm7 Ab7 | Dbmaj7 Bbm7 | Gm7b5 C7 | Fm7 Ab7 | Gm7b5 Gb7 | FmMaj7 Fm/Eb | Dm7b5 Db7 |
+A: C6 Am7 | Bbm7 A7 | Abmaj7 Fm7 | Dm7b5 G7 | Cm Cm/Bb | Abmaj7 G7 | C6 | Dm7 G7alt |

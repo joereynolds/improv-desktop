@@ -1,0 +1,10 @@
+title: If You Could See Me Now
+composer: Tadd Dameron
+key: Eb
+tempo: 60
+feel: Ballad
+
+A: Ebmaj7 | Ab7 | Ebmaj7 | Ab7 | Gm7 Gm7 Gbm7 B7 | Fm7 Bb7 | G7alt C7 | Fm7 Bb7 |
+A: Ebmaj7 | Ab7 | Ebmaj7 | Ab7 | Gm7 Gm7 Gbm7 B7 | Fm7 Bb7 | Am7b5 Abm7 | Gm7 Gb7 F7 Emaj7 |
+B: Am7 D7 | Bm7 E7 | Am7 D7 | Bm7 E7 | E7 | % | Cm7 F7 | Fm7 Bb7 |
+A: Ebmaj7 | Ab7 | Ebmaj7 | Ab7 | Gm7 Gm7 Gbm7 B7 | Fm7 Bb7 | Eb | % |

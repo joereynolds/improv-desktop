@@ -171,7 +171,10 @@ void reloadSongs()
     addSongsFrom(userSongsDir(), lib.songs, lib.errors);
     std::sort(lib.songs.begin(), lib.songs.end(), [](const Song& a, const Song& b) {
         // Ignore a leading article, as song lists do: "A Night in Tunisia" files under N.
+        // Leading punctuation is ignored too: 'Round Midnight files under R.
         auto key = [](QString t) {
+            while (!t.isEmpty() && !t.at(0).isLetterOrNumber())
+                t.remove(0, 1);
             for (const char* article : {"The ", "An ", "A "})
                 if (t.startsWith(QLatin1String(article)))
                     return t.mid(int(strlen(article)));

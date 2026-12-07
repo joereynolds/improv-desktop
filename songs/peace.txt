@@ -1,0 +1,8 @@
+title: Peace
+composer: Horace Silver
+key: Bb
+tempo: 60
+feel: Ballad
+
+Am7b5 D7b9 | Gm7 C7 | Cbmaj7 Cbmaj7 Cm7b5 F7#9 | Bbmaj7 | Bm7 E7 |
+Amaj7 A/G# F#m7 F#m7/E | Ebm7b5 D7#11 | Dbmaj7 | C7#11 B7#11 | Bbmaj7 |

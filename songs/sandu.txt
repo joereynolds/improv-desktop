@@ -4,7 +4,7 @@ key: Eb
 tempo: 140
 feel: Swing
 
-# 12-bar jazz blues.
-Eb7 | Ab7 | Eb7 | Bbm7 Eb7 |
-Ab7 | Adim7 | Eb7 | C7 |
-Fm7 | Bb7 | Eb7 C7 | Fm7 Bb7 |
+# 12-bar blues.
+Eb7 | Ab7 Adim7 | Eb7 | % |
+Ab7 | Adim7 | Eb7 | Gm7 C7b9 |
+Fm7 | Bb7 | Gm7 C7 | Fm7 Bb7 |

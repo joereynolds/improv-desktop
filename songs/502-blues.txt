@@ -1,0 +1,11 @@
+title: 502 Blues (Drinkin' and Drivin')
+composer: Jimmy Rowles
+key: Am
+tempo: 150
+time: 3/4
+feel: Waltz
+
+A: Am7 | Dbmaj7 | Bm7b5 | E7#9 | Am7 | Dbmaj7 | Bm7b5 | E7#9 |
+   Cm7 | F7b9 | Bbmaj7 | Abm7 Db7 | F#m7b5 | B7b9 | Emaj7 | E7 |
+A: Am7 | Dbmaj7 | Bm7b5 | E7#9 | Am7 | Dbmaj7 | Bm7b5 | E7#9 |
+   Cm7 | F7b9 | Bbmaj7 | Abm7 Db7 | F#m7b5 | B7b9 | Em7 | % |

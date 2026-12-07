@@ -1,0 +1,11 @@
+title: The Nearness of You
+composer: Hoagy Carmichael
+key: F
+tempo: 66
+feel: Ballad
+
+A: F | Cm F7sus4 | Bb | Bbdim7 | Am7 Ab7 | Gm7 C7 | Am7 Ab7 | Gm7 C7 |
+A: F | Cm F7sus4 | Bb | Bbdim7 | Am7 Ab7 | Gm7 C7 | F Eb7 | F6 |
+B: Gm | C7 | F Cm | F7 | Bb | Am7b5 D7alt | G7#11 | C7 |
+A: F | Cm F7sus4 | Bb | Bbdim7 | Am7 Ab7 | Gm7 C7 | Am7b5 | D7b9 |
+   Gm | C7b9 | F Dm | Gm C7 |

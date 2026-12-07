@@ -4,7 +4,7 @@ key: Eb
 tempo: 160
 feel: Swing
 
-Ebmaj7 | % | Dm7b5 | G7 | Cm7 | % | Bbm7 | Eb7 |
-Abmaj7 | Db7 | Ebmaj7 | Cm7 | F7 | % | Fm7 | Bb7 |
-Ebmaj7 | % | Dm7b5 | G7 | Cm7 | % | Bbm7 | Eb7 |
-Abmaj7 | Db7 | Ebmaj7 | Dm7b5 G7 | Cm7 | F7 | Fm7 Bb7 | Ebmaj7 |
+A: Ebmaj7 | % | Dm7b5 | G7b9 | Cm7 | % | Bbm7 | Eb7 |
+B: Abmaj7 | Fm7b5 Bb7 | Ebmaj7 | Cm7 | F7 | Cm7 F7 | Fm7 | Bb7 |
+A: Ebmaj7 | % | Dm7b5 | G7b9 | Cm7 | % | Bbm7 | Eb7 |
+C: Abmaj7 | Fm7b5 Bb7 | Ebmaj7 | Gm7 C7 | Ebmaj7 D7 | G7 C7 | Fm7 Bb7 | Eb Bb7 |

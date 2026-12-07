@@ -1,0 +1,12 @@
+title: Night and Day
+composer: Cole Porter
+key: C
+tempo: 160
+feel: Swing
+
+A: Dm7b5 | G7 | Cmaj7 | % | Dm7b5 | G7 | Cmaj7 | % |
+   F#m7b5 | Fm7 | Em7 | Ebdim7 | Dm7 | G7 | Cmaj7 | % |
+A: Dm7b5 | G7 | Cmaj7 | % | Dm7b5 | G7 | Cmaj7 | % |
+   F#m7b5 | Fm7 | Em7 | Ebdim7 | Dm7 | G7 | Cmaj7 | Bb7 |
+B: Ebmaj7 | % | Cmaj7 | % | Ebmaj7 | % | Cmaj7 | % |
+C: F#m7b5 | Fm7 | Em7 | Ebdim7 | Dm7 | G7 | C6 | D7 G7 |

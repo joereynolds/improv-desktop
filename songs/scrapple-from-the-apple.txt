@@ -1,0 +1,10 @@
+title: Scrapple from the Apple
+composer: Charlie Parker
+key: F
+tempo: 200
+feel: Swing
+
+A: Gm7 | C7 | Gm7 | C7b9 | Fmaj7 | Gm7 C7 | Fmaj7 Gm7 | Am7 D7 |
+A: Gm7 | C7 | Gm7 | C7b9 | Fmaj7 | Gm7 C7 | Fmaj7 Gm7 | F |
+B: A7 | % | D7 | % | G7 | % | C7 | % |
+A: Gm7 | C7 | Gm7 | C7b9 | Fmaj7 | Gm7 C7 | Fmaj7 Fmaj7 Gm7 C7b9 | F |

@@ -1,0 +1,8 @@
+title: Eighty-One
+composer: Ron Carter, Miles Davis
+key: F
+tempo: 140
+feel: Straight 8s
+
+A: F7sus4 | % | % | % | Bb7sus4 | % | F7sus4 | % | C7sus4 | Bb7sus4 | Dbmaj7/F | % |
+B: F7sus4 | Bb7sus4 | F7sus4 | % | Bb7sus4 | % | F7sus4 | % | C7sus4 | Bb7sus4 | F7sus4 | % |

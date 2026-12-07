@@ -1,0 +1,10 @@
+title: Ju-Ju
+composer: Wayne Shorter
+key: B
+tempo: 220
+time: 3/4
+feel: Waltz
+
+A: B7alt | % | % | % | % | % | % | % |
+B: Bb7alt | % | A7 | % | Abmaj7 | % | Em7 | % |
+C: Fmaj7 | % | Bm7 | % | Fmaj7 | % | B7#9 | % |

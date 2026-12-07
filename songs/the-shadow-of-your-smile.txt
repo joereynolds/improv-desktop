@@ -1,0 +1,10 @@
+title: The Shadow of Your Smile
+composer: Johnny Mandel
+key: G
+tempo: 110
+feel: Bossa
+
+A: F#m7 | B7b9 | Em7 | A7 | Am7 | D7 | Gmaj7 | Cmaj7 |
+   F#m7b5 | B7 | Em7 | Em7 Em7/D | C#m7b5 | F#7 | F#m7 | B7 |
+A: F#m7 | B7b9 | Em7 | A7 | Am7 | D7 | Bm7b5 | E7alt |
+   Am7 | Cm7 F7 | Bm7 | E7b9 | A7 Eb7 | Am7 D7b9 | G6 | B7 |

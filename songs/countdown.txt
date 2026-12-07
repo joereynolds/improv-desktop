@@ -1,0 +1,10 @@
+title: Countdown
+composer: John Coltrane
+key: Bb
+tempo: 280
+feel: Swing
+
+Em7 F7 | Bbmaj7 Db7 | Gbmaj7 A7 | Dmaj7 |
+Dm7 Eb7 | Abmaj7 B7 | Emaj7 G7 | Cmaj7 |
+Cm7 Db7 | Gbmaj7 A7 | Dmaj7 F7 | Bbmaj7 |
+Em7 | F7 | Bbmaj7 | % |

@@ -1,0 +1,9 @@
+title: My Little Suede Shoes
+composer: Charlie Parker
+key: Eb
+tempo: 180
+feel: Bossa
+
+A: Fm7 Bb7 | Eb | Fm7 Bb7 | Eb | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 | Eb |
+B: Ab | Gm | Fm | Eb | Ab | Gm | Fm7 Bb7 | Eb |
+A: Fm7 Bb7 | Eb | Fm7 Bb7 | Eb | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 | Eb |

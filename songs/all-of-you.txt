@@ -1,0 +1,10 @@
+title: All of You
+composer: Cole Porter
+key: Eb
+tempo: 140
+feel: Swing
+
+A: Abm6 | Ebmaj7 | Fm7b5 | Bb7b9 | Abm6 | Ebmaj7 | Fm7b5 | Bb7 |
+B: Eb6/G | Gbdim7 | Fm7 | Bb7 | Ebmaj7 D7 | Gm7b5/Db C7 | Fm7 | Bb7 |
+A: Abm6 | Ebmaj7 | Fm7b5 | Bb7b9 | Abm6 | Ebmaj7 | Gm7 | C7 |
+C: Abmaj7 | Am7b5 D7b9 | Gm7 | C7b9 | Fm7 C7 | Fm7 Bb7 | Eb6 | Fm7 Bb7 |

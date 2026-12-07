@@ -1,0 +1,10 @@
+title: Little Sunflower
+composer: Freddie Hubbard
+key: Dm
+tempo: 120
+feel: Bossa
+
+A: Dm7 | % | % | % | % | % | % | % |
+A: Dm7 | % | % | % | % | % | % | % |
+B: Ebmaj7 | % | % | % | Dmaj7 | % | % | % |
+B: Ebmaj7 | % | % | % | Dmaj7 | % | % | % |

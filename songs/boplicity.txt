@@ -1,0 +1,10 @@
+title: Boplicity
+composer: Miles Davis (as Cleo Henry)
+key: F
+tempo: 150
+feel: Swing
+
+A: Gm7 F | F C7 | F | Cm7 F7alt | Bb | Gm7 | C7 | F |
+A: Gm7 F | F C7 | F | Cm7 F7alt | Bb | Gm7 | C7 | F |
+B: Cm7 F7alt | Cm7 B7 | Bb | % | Bbm7 Eb7alt | Bbm7 A7 | Ab Abm7 | Gm7 C7 |
+A: Gm7 F | F C7 | F | Cm7 F7alt | Bb | Gm7 | C7 | F |

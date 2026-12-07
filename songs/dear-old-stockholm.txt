@@ -1,0 +1,11 @@
+title: Dear Old Stockholm
+composer: Traditional (Swedish)
+key: Dm
+tempo: 150
+feel: Swing
+
+A: Dm | Em7b5 A7b9 | Dm A7#9 | Dm | Gm7 | Dm | Em7b5 | A7b9 | Dm7 | Dm6 | Dm7 | Dm6 |
+A: Dm | Em7b5 A7b9 | Dm A7#9 | Dm | Gm7 | Dm | Em7b5 | A7b9 | Dm7 | Dm6 | Dm7 | Dm6 |
+B: F | Gm7 C7 | F | Em7b5 Bb7 A7 |
+A: Dm | Em7b5 A7b9 | Dm A7#9 | Dm | Gm7 |
+Coda: Dm | C7sus4 | % | % | % | C7sus4 | C7sus4 A7alt | Gm7 A7b9 | Dm | % |

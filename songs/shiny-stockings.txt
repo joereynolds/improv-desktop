@@ -1,0 +1,10 @@
+title: Shiny Stockings
+composer: Frank Foster
+key: Ab
+tempo: 130
+feel: Swing
+
+A: Bbm7 | Eb7 | Bbm7 | E7 | Ab6 | Db7 | Ab6 | Bdim7 Bm7 |
+   Bbm7 | Eb7 Dbm7 | Cm7 | F7 | Dm7 | G7 | C6 | Cm7b5 F7b9 |
+A: Bbm7 | Eb7 | Bbm7 | E7 | Ab6 | Db7 | Ab6 | Bdim7 Bm7 |
+   Bbm7 | Eb7 Dbm7 | Cm7 | F7 | Bbm7/Eb Eb7 | Ab6 | % | % |

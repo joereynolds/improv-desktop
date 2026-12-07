@@ -1,0 +1,10 @@
+title: Stardust
+composer: Hoagy Carmichael
+key: C
+tempo: 66
+feel: Ballad
+
+A: F6 | % | Fm6 | % | C Dm7 | Em7 A7 | Dm7 C#dim7 | Dm7 |
+   G7 Gdim7 | G7 | C | Am7 | D9 | % | G7 G7sus4 | Gdim7 G7 C7alt |
+A: F6 | % | Fm6 | % | C Dm7 | Em7 A7 | Dm7 C#dim7 | Dm7 |
+   F | Fm6 | C | B7 E7 | F6 A7 D7 | G7 | C6 | % |

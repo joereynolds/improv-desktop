@@ -1,0 +1,12 @@
+title: I'll Remember April
+composer: Gene de Paul
+key: G
+tempo: 200
+feel: Swing
+
+A: Gmaj7 | G6 | Gmaj7 | G6 | Gm7 | Gm6 | Gm7 | Gm6 |
+   Am7b5 | D7 | Bm7b5 | E7 | Am7 | D7 | G | G7b9 |
+B: Cm7 | F7 | Bbmaj7 | Gm7 | Cm7 | F7 | Bbmaj7 | Bb6 |
+   Am7 | D7 | Gmaj7 | G6 | F#m7 | B7 | Emaj7 | Am7 D7 |
+A: Gmaj7 | G6 | Gmaj7 | G6 | Gm7 | Gm6 | Gm7 | Gm6 |
+   Am7b5 | D7 | Bm7b5 | E7 | Am7 | D7 | G | % |

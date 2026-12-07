@@ -1,0 +1,9 @@
+title: Spain
+composer: Chick Corea
+key: Bm
+tempo: 240
+feel: Bossa
+
+# The solo changes. The intro and the written-out head are not included.
+Gmaj7 | % | F#7 | % | % | % | Em7 | % | A7 | % | Dmaj7 | % |
+Gmaj7 | % | C#7 | % | F#7 | % | Bm | % | B7 | % |

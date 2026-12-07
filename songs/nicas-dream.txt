@@ -1,0 +1,15 @@
+title: Nica's Dream
+composer: Horace Silver
+key: Bbm
+tempo: 200
+feel: Swing
+
+# Latin A sections, swing bridge in Horace Silver's recording.
+A: BbmMaj7 | % | AbmMaj7 | % | BbmMaj7 | % | Ebm7 | Ab7 |
+   Abm7 | Db7 | Gbmaj7 | % | Cm7b5 | F7alt | BbmMaj7 | F7 |
+A: BbmMaj7 | % | AbmMaj7 | % | BbmMaj7 | % | Ebm7 | Ab7 |
+   Abm7 | Db7 | Gbmaj7 | % | Cm7b5 | F7alt | BbmMaj7 | Bbm |
+B: Ebm7 | Ab7 | Fm7b5 | Bb7b9 | Ebm7 | Ab7 | Dbmaj7 | Em7 A7 |
+   Ebm7 | Ab7 | Fm7b5 | Bb7b9 | Ebm7 | Ab7 | Dbmaj7 | Cm7b5 F7b9 |
+A: BbmMaj7 | % | AbmMaj7 | % | BbmMaj7 | % | Ebm7 | Ab7 |
+   Abm7 | Db7 | Gbmaj7 | % | Cm7b5 | F7alt | BbmMaj7 | Bbm |

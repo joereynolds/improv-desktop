@@ -9,5 +9,5 @@ feel: Swing
 # Two chords in a 5/4 bar split it 3 + 2.
 A: Ebm Bbm7 | % | % | % | % | % | % | % |
 A: Ebm Bbm7 | % | % | % | % | % | % | % |
-B: Cbmaj7 | Abm7 | Bbm7 | Ebm7 | Abm7 | Db7 | Gbmaj7 | Fm7b5 Bb7 |
+B: Cbmaj7 Abm6 | Bbm7 Ebm7 | Abm7 Db7 | Gbmaj7 | Cbmaj7 Abm6 | Bbm7 Ebm7 | Abm7 Db7 | Fm7 Bb7 |
 A: Ebm Bbm7 | % | % | % | % | % | % | % |

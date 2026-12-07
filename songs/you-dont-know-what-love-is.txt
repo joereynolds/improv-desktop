@@ -1,0 +1,10 @@
+title: You Don't Know What Love Is
+composer: Gene de Paul
+key: Fm
+tempo: 60
+feel: Ballad
+
+A: Fm7 | Db9 C7b9 | Fm C7b9 | Db7 | Gm7b5 C7b9 | Fm6 Ab7 | Db7 | Gm7b5 C7b9 |
+A: Fm7 | Db9 C7b9 | Fm C7b9 | Db7 | Gm7b5 C7b9 | Fm6 Ab7 | Db7 C7b9 | Fm6 |
+B: Bbm7 Eb7 | Abmaj7 | Bbm7 Eb7sus4 | Abmaj7 | Dm7 G7 | Cmaj7 | Db9 | C7b9 |
+A: Fm7 | Db9 C7b9 | Fm C7b9 | Db7 | Gm7b5 C7b9 | Fm6 Ab7 | Db7 C7b9 | Fm6 |

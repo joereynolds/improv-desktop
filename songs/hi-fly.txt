@@ -1,0 +1,10 @@
+title: Hi-Fly
+composer: Randy Weston
+key: Bb
+tempo: 140
+feel: Swing
+
+A: Dm7 | G7 | Cmaj7 F7 | Em7 Dm7 | Cm7 | F7 | Bb6 | B9 |
+A: Dm7 | G7 | Cmaj7 F7 | Em7 Dm7 | Cm7 | F7 | Dm7b5 | G7b9 |
+B: Cm7b5 | F7b9 | Dm7b5 | G7b9 | Cm7b5 | F7b9 | Em7 A7 | Ebm7 Ab7 |
+A: Dm7 | G7 | Cmaj7 F7 | Em7 Dm7 | Cm7 | F7 | Bb6 | B9 |

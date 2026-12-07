@@ -1,0 +1,11 @@
+title: My Funny Valentine
+composer: Richard Rodgers
+key: Cm
+tempo: 70
+feel: Ballad
+
+A: Cm | CmMaj7 | Cm7 | Cm6 | Abmaj7 | Fm7 | Dm7b5 | G7b9 |
+A: Cm | CmMaj7 | Cm7 | Cm6 | Abmaj7 | Fm7 | Abm6 | Bb7b9 |
+B: Ebmaj7 Fm7 | Gm7 Fm7 | Ebmaj7 Fm7 | Gm7 Fm7 | Ebmaj7 G7 | Cm Bbm7 A7 | Abmaj7 | Dm7b5 G7b9 |
+C: Cm | CmMaj7 | Cm7 | Cm6 | Abmaj7 | Dm7b5 G7b9 | Cm | Bbm7 A7#11 |
+   Abmaj7 | Fm7 Bb7b9 | Eb6 | Dm7b5 G7b9 |

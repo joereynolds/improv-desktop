@@ -1,0 +1,11 @@
+title: Triste
+composer: Antonio Carlos Jobim
+key: Bb
+tempo: 140
+feel: Bossa
+
+A: Bb | Bbmaj7 | Gbmaj7 | B7 | Bb | Bbmaj7 | Dm7 | G7b9 |
+   Cm7 | Am7 D7 | Gm7 | A7alt | Dmaj7 | Em7 A7 | Dm7 G7 | Cm7 F7 |
+B: Bb | Bbmaj7 | Bbm7 | Eb7 | Bb | Bbmaj7 | Fm7 | Bb7 |
+   Ebmaj7 | Ab7 | Dm7 Gm7 | C7 | Cm7 | F7 | Bbm7 Eb7 | % |
+   % | % |

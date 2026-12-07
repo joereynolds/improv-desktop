@@ -1,0 +1,12 @@
+title: Manteca
+composer: Dizzy Gillespie
+key: Bb
+tempo: 190
+feel: Straight 8s
+
+# Solo changes. The intro vamps on Bb7.
+A: Bb7 | % | % | % | % | % | Ab7 Db7 | Gb7 F7 |
+A: Bb7 | % | % | % | % | % | Ab7 Db7 | Gb7 F7 |
+B: Abm7 | Db7b9 | Gbmaj7 | Cm7b5 F7b9 | Bb7 | Eb9 A7 | Abmaj7 | % |
+   Abm7 | Db7#9 | Gbmaj7 | F#m7b5 B7 | Fm7b5 | Bb7b9 | Cm7b5 | F7b9 |
+A: Bb7 | % | % | % | % | % | Ab7 Db7 | Gb7 F7 |

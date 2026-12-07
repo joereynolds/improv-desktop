@@ -1,0 +1,10 @@
+title: Things Ain't What They Used to Be
+composer: Duke Ellington
+key: F
+tempo: 120
+feel: Swing
+
+# 12-bar blues.
+F7 | % | % | % |
+Bb7 | % | F7 | % |
+Gm7 | C7 | F7 Ab7 | G7 C7 |

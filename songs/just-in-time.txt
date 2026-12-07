@@ -1,0 +1,10 @@
+title: Just in Time
+composer: Jule Styne
+key: Bb
+tempo: 180
+feel: Swing
+
+A: Bbmaj7 | Amaj7 Bbmaj7 | D7 | C#7 D7 | G7 | G7 F#7 G7 | C7 | % |
+   F7 | % | Bb7 | A7 Bb7 | Ebmaj7 | Dmaj7 Ebmaj7 | Am7b5 | D7b9 |
+B: Gm | D7 | Gm7 F#dim7 Gm7 | C7 C#dim7 | Bb6 | % | Ab7 | Gm7 Db7 |
+   C7 | F7 F#7 F7 | Bb6 | Gm7 F#m7 Gm7 | C7 | Cm7 F7 | Bb6 | % |

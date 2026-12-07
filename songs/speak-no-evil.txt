@@ -1,0 +1,14 @@
+title: Speak No Evil
+composer: Wayne Shorter
+key: Cm
+tempo: 160
+feel: Swing
+
+A: Cm7 | Dbmaj7 | Cm7 | Dbmaj7 | Cm7 | Dbmaj7 | Cm7 | Dbmaj7 |
+   Em9 A7alt | Dm9 G7alt | Ab7#11 | Bbm7 | Ab7#11 | Bbm7 |
+A: Cm7 | Dbmaj7 | Cm7 | Dbmaj7 | Cm7 | Dbmaj7 | Cm7 | Dbmaj7 |
+   Em9 A7alt | Dm9 G7alt | Ab7#11 | Bbm7 | Ab7#11 | Bbm7 |
+B: Cm7 Cm7 Cm7 Ab7 | Ab7 | Gm7 Gm7 Gm7 Gb7#11 | Gb7#11 |
+   Fm7 Fm7 Fm7 Bb7#11 | Bb7#11 | Eb7#9 Eb7#9 Eb7#9 Db7 | Db7 |
+A: Cm7 | Dbmaj7 | Cm7 | Dbmaj7 | Cm7 | Dbmaj7 | Cm7 | Dbmaj7 |
+   Em9 A7alt | Dm9 G7alt | Ab7#11 | Bbm7 | Ab7#11 | Bbm7 |

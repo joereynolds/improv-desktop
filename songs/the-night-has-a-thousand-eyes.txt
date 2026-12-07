@@ -1,0 +1,13 @@
+title: The Night Has a Thousand Eyes
+composer: Jerry Brainin
+key: G
+tempo: 200
+feel: Swing
+
+# The first eight bars of each A are often played Latin.
+A: Gmaj7/D | % | D7sus4 | % | Gmaj7/D | % | D7sus4 | D7 |
+   Dm7 | G7 | Cmaj7 | F7 | Gmaj7/D | D7sus4 | G/D | D7sus4 |
+A: Gmaj7/D | % | D7sus4 | % | Gmaj7/D | % | D7sus4 | D7 |
+   Dm7 | G7 | Cmaj7 | F7 | Gmaj7/D | D7sus4 | G/D | Gmaj7 |
+B: Cm7 | F7 | Bbmaj7 | % | Bbm7 | Eb7 | Abmaj7 | % |
+   Am7 | D7sus4 | Gmaj7 | Em7 | Gmaj7/D | D7sus4 | Gmaj7/D | D7sus4 |

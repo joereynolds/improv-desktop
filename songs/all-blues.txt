@@ -7,5 +7,5 @@ feel: Waltz
 
 # Written in 6/8; here each 6/8 bar is two bars of 3/4.
 G7 | % | % | % | % | % | % | % |
-Cm7 | % | % | % | G7 | % | % | % |
-D7#9 | % | Eb7#9 D7#9 | % | G7 | % | % | % |
+C7 | % | % | % | G7 | % | % | % |
+D7#9 | % | Eb7#9 | D7#9 | G7 | % | % | % |

@@ -1,0 +1,10 @@
+title: Confirmation
+composer: Charlie Parker
+key: F
+tempo: 200
+feel: Swing
+
+A: F | Em7b5 A7 | Dm | Cm7 F7alt | Fm7 Bb7 | Am7b5 D7 | G7 | C7b9 |
+A: F | Em7b5 A7 | Dm | Cm7 F7 | Fm7 Bb7 | Am7b5 D7 | Gm7 C7 | F |
+B: Cm CmMaj7 | Cm7 F7alt | Bbmaj7 | % | Ebm7 | Ab7 | Dbmaj7 | Gm7 C7alt |
+A: F | Em7b5 A7 | Dm | Cm7 F7 | Fm7 Bb7 | Am7b5 D7 | Gm7 C7 | F |

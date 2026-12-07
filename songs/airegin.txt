@@ -1,0 +1,11 @@
+title: Airegin
+composer: Sonny Rollins
+key: Fm
+tempo: 240
+feel: Swing
+
+A: Fm | C7alt | Fm | F7b9 | Bbm | F7alt | Bbm | Bb7 |
+B: Dbmaj7 | Dm7 G7 | Cmaj7 | Dbm7 Gb7 | Cbmaj7 | Cm7 F7 | Bbmaj7 | % |
+   Bbm7 | Eb7 | Abmaj7 | Gm7b5 C7 |
+A: Fm | C7alt | Fm | F7b9 | Bbm | F7alt | Bbm | Bb7 |
+C: Dbmaj7 | Dm7b5 G7 | Cm7b5 Gb7 | F7 B7 | Bbm7 | Eb7sus4 | Ab | Gm7b5 C7b9 |

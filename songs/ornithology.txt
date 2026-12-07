@@ -1,0 +1,10 @@
+title: Ornithology
+composer: Charlie Parker, Benny Harris
+key: G
+tempo: 220
+feel: Swing
+
+A: Gmaj7 | % | Gm7 C7 | Gm7 C7 | Fmaj7 | % | Fm7 | Bb7 |
+   Eb7 | D7 | Gm | Cm7b5 D7 | Bm7 | E7 | Am7 | D7 |
+B: Gmaj7 | % | Gm7 C7 | Gm7 C7 | Fmaj7 | % | Fm7 | Bb7 |
+   Eb7 | D7 | G | Am7 D7 | G/B Bb7 | Am7 Ab7 | Gmaj7 | Am7 D7 |

@@ -1,0 +1,11 @@
+title: Daahoud
+composer: Clifford Brown
+key: Eb
+tempo: 220
+feel: Swing
+
+A: Ebm7 Ab7 | Dbm7 Gb7 | Cbmaj7 | Fm7 Bb7 | Eb6 | Cb7 Bb7 | EbmMaj7 | % |
+A: Ebm7 Ab7 | Dbm7 Gb7 | Cbmaj7 | Fm7 Bb7 | Eb6 | Cb7 Bb7 | EbmMaj7 | % |
+B: Bbm7 | Eb7 | Abmaj7 | % | Abm7 | Db7 | Gbmaj7 | Fm7 Bb7 |
+A: Ebm7 Ab7 | Dbm7 Gb7 | Cbmaj7 | Fm7 Bb7 | Eb6 | Cb7 Bb7 | EbmMaj7 | Abm7 Db7 |
+   Gbmaj7 | Ebm7 Ab7 | Cb7 Bb7 | Ebmaj7 |

@@ -1,0 +1,9 @@
+title: Django
+composer: John Lewis
+key: Fm
+tempo: 70
+feel: Ballad
+
+Fm | Bbm6 | C7 | Fm | F7 | Bbm7 | Eb7 | Abmaj7 |
+Dbmaj7 | C7 | G7 | C7 | Fm | Bbm6 | C7 | Fm |
+Fm | Bbm | C7 | F7sus4 Fm |

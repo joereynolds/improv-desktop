@@ -1,0 +1,10 @@
+title: Blue Monk
+composer: Thelonious Monk
+key: Bb
+tempo: 120
+feel: Swing
+
+# 12-bar blues.
+Bb | Eb7 | Bb F7 | Bb Bb7 |
+Eb | Edim7 | Bb F7 | Bb |
+F7 | % | Bb | Bb F7 |

@@ -1,0 +1,10 @@
+title: Pannonica
+composer: Thelonious Monk
+key: C
+tempo: 66
+feel: Ballad
+
+A: Cmaj7 | Ebm7 Ab7 | Dm7 Bb7 | Eb Eb7 | Ab7 Db7 | Gbmaj7 F7alt | Ebm7 Ab7 G7 | Dbmaj7 |
+A: Cmaj7 | Ebm7 Ab7 | Dm7 Bb7 | Eb Eb7 | Ab7 Db7 | Gbmaj7 F7alt | Ebm7 Ab7 G7 | Dbmaj7 |
+B: Gm7 C7b9 | Cm7 F7sus4 | Gb7sus4 | Bmaj7 | Dm7 G7b9 | C7 Gm7 | Bmaj7 E7 | A7 Ab7 G7b9 |
+A: Cmaj7 | Ebm7 Ab7 | Dm7 Bb7 | Eb Eb7 | Ab7 Db7 | Gbmaj7 F7alt | Ebm7 Ab7 G7 | Dm7 G7b9 | Dbmaj7 |

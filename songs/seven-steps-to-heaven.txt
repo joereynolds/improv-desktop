@@ -1,0 +1,10 @@
+title: Seven Steps to Heaven
+composer: Victor Feldman, Miles Davis
+key: F
+tempo: 260
+feel: Swing
+
+A: Fmaj7 Bb7 | Em7b5 A7 | Dm7 Ab7 | G7 | Gm7 | C7 | Ebmaj7 E | Fmaj7 |
+A: Fmaj7 Bb7 | Em7b5 A7 | Dm7 Ab7 | G7 | Gm7 | C7 | Ebmaj7 E | Fmaj7 |
+B: Cmaj7 | Dm7 | Em7 | Fm7 Bb7 | Ebmaj7 | Abm7 Db7 | Gbmaj7 | Gm7 C7 |
+A: Fmaj7 Bb7 | Em7b5 A7 | Dm7 Ab7 | G7 | Gm7 | C7 | Ebmaj7 E | Fmaj7 |

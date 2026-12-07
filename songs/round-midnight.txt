@@ -1,0 +1,10 @@
+title: 'Round Midnight
+composer: Thelonious Monk
+key: Ebm
+tempo: 60
+feel: Ballad
+
+A: Ebm Cm7b5 | Fm7b5 Bb7alt | Ebm7 Ab7 | Bm7 E7 Bbm7 Eb7 | Abm7 Db7 | Ebm7 Ab7 | B7 | Bb7 |
+A: Ebm Cm7b5 | Fm7b5 Bb7alt | Ebm7 Ab7 | Bm7 E7 Bbm7 Eb7 | Abm7 Db7 | Ebm7 Ab7 | B7 Bb7 | Ebm7 |
+B: Cm7b5 F7b9 | Bb7 | Cm7b5 F7b9 | Bb7 | Abm7 Db7 Gbmaj7 Gbmaj7 | Cb7 Bb7 | Eb7 Db7 | Cb7 Bb7 |
+A: Ebm Cm7b5 | Fm7b5 Bb7alt | Ebm7 Ab7 | Bm7 E7 Bbm7 Eb7 | Abm7 Db7 | Ebm7 Ab7 | Cb7 Bb7 | Ebm |

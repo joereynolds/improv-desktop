@@ -4,8 +4,8 @@ key: Bb
 tempo: 200
 feel: Swing
 
-# Rhythm changes.
-A: Bb6 G7 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Fm7 Bb7 | Eb7 Ab7 | Dm7 G7 | Cm7 F7 |
-A: Bb6 G7 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Fm7 Bb7 | Eb7 Ab7 | Cm7 F7 | Bb6 |
+# Head changes. Solos are on rhythm changes.
+A: Bb Bb7/D | Eb7 Edim7 | Bb/F F7alt | Cm7 F7 | Bb Bb7/D | Eb7 Edim7 | Bb | % |
+A: Bb Bb7/D | Eb7 Edim7 | Bb/F F7alt | Cm7 F7 | Bb Bb7/D | Eb7 Edim7 | Bb | % |
 B: D7 | % | G7 | % | C7 | % | F7 | % |
-A: Bb6 G7 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Fm7 Bb7 | Eb7 Ab7 | Cm7 F7 | Bb6 |
+A: Bb Bb7/D | Eb7 Edim7 | Bb/F G7 | Cm7 F7 | Bb Bb7/D | Eb7 Edim7 | Bb | % |

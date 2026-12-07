@@ -1,0 +1,11 @@
+title: A Foggy Day
+composer: George Gershwin
+key: F
+tempo: 140
+feel: Swing
+
+A: Fmaj7 | Am7b5 D7b9 | Gm7 | C7 | F6 | Dm7b5 | G7 | Gm7 C7 |
+B: Fmaj7 | Cm7 F7 | Bb6 | Bbm6 | Fmaj7 | Am7 D7 | G7 | Gm7 C7 |
+A: Fmaj7 | Abm7 | Gm7 | C7 | F6 | Dm7b5 | G7 | Gm7 C7 |
+C: Cm7 | F7 | Bb6 | Eb7 | F6 Gm7 | Am7 Bbm6 | Am7 D7 | Gm7 C7 |
+   F6 | Gm7 C7 |

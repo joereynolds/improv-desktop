@@ -1,0 +1,10 @@
+title: A Fine Romance
+composer: Jerome Kern
+key: C
+tempo: 150
+feel: Swing
+
+A: C6 | Am7 | G7 | D#dim7 | Em7 | Am7 | Dm7 | G7 |
+B: C6 | Em7 Ab7 | Dm7 G7 | % | Am7 | Em7 F | E7 A7 | Dm7 G7 |
+A: C6 | Am7 | G7 | D#dim7 | Em7 | Am7 | Dm7 | G7 |
+C: Cmaj7 | Gm7 C7 | Fmaj7 A7/E | Dm7 D#dim7 | Em7 | G7 | C6 | Dm7 G7 |

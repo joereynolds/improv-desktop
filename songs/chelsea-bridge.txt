@@ -1,0 +1,10 @@
+title: Chelsea Bridge
+composer: Billy Strayhorn
+key: Db
+tempo: 60
+feel: Ballad
+
+A: Eb7 | Db7 | Eb7 Db7 | Bb7 | Ebm7 | Ab7 | Db6 | Db6 C7 B7 Bb7 |
+A: Eb7 | Db7 | Eb7 Db7 | Bb7 | Ebm7 | Ab7 | Db6 | Db6 Db6 Db6 B7 |
+B: F#m7 B7 | Emaj7 G7 | F#m7 F7 | Bm7 E7 | Amaj7 Amaj7 Am7 D7 | Gmaj7 | Gm7 | Db7 C7 B7 Bb7 |
+A: Eb7 | Db7 | Eb7 Db7 | Bb7 | Ebm7 | Ab7 | Db6 | % |

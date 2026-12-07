@@ -1,0 +1,14 @@
+title: Love for Sale
+composer: Cole Porter
+key: Bbm
+tempo: 200
+feel: Swing
+
+A: Ebmaj7 | % | BbmMaj7 | % | Ebmaj7 | % | BbmMaj7 | % |
+   Ebmaj7 | Ebm7 D7 | Db | Dbm7 Gb7 | Cm7b5 | B7 | Bbm | % |
+A: Ebmaj7 | % | Bbmaj7 | % | Ebmaj7 | % | Bbmaj7 | % |
+   Eb | Ebm7 D7 | Db | Dbm7 Gb7 | Cm7b5 | B7 | Bbm7 | Bbm6 |
+B: Ebm7 | Ab7 | Db Ebm7 | Fm7 E7 | Ebm7 | Ab7 | Db Ebm7 | Fm7 Gbmaj7 |
+   Fm7 Bb7 | B7 Bb7 | Ebm6 | Ebm7 | Gm7b5 C7 | Gm7b5 C7 | F#m7 B7 | Fm7b5 E7 |
+A: Ebmaj7 | % | BbmMaj7 | % | Ebmaj7 | % | Bbmaj7 | % |
+   Eb | Ebm7 D7 | Db | Dbm7 Gb7 | Cm7b5 | B7 | Bbm7 | % |

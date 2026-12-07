@@ -1,0 +1,10 @@
+title: Girl Talk
+composer: Neal Hefti
+key: Eb
+tempo: 100
+feel: Swing
+
+A: Ebmaj9 A9 | Abmaj7 Abmaj7 Fm7 Bb7b9 | Gm7 C7b9 | Fm7 Gm7 Ab6 Bb9 | Ebm7 Abm7 | F7alt F7alt Fm7 Bb7b9 | Gm7 C7b9 | Gm7 Abm6 Bbm6 C7 |
+   Cm7 F9 | Fm7/Bb Abm7 | Gm7 Cm9 | Fm7 Bb9 |
+A: Ebmaj9 A9 | Abmaj7 Abmaj7 Fm7 Bb7b9 | Gm7 C7b9 | Fm7 Gm7 Ab6 Bb9 | Ebm7 Abm7 | F7alt F7alt Fm7 Bb7b9 | Gm7 C7b9 | Gm7 Abm6 Bbm6 C7 |
+   Cm7 F9 | Fm7/Bb Abm7 | Gm7 Cm9 | Fm7 Bb9 | Ebmaj7 | Gbmaj7 | Fm7 Bb7b9 |

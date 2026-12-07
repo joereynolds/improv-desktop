@@ -1,0 +1,11 @@
+title: West Coast Blues
+composer: Wes Montgomery
+key: Bb
+tempo: 140
+time: 6/4
+grouping: 3+3
+feel: Waltz
+
+A: Bb7 | Ab7 | Bb7 | Bm7 E7 | Eb7 | % | Bb7 | % | F7 | Eb7 | Bb7 | % |
+# The Real Book's alternative solo changes.
+B: Bb7 | Ab7 | Bb7 | Bm7 E7 | Bbm7 Eb7 | Ebm7 Ab7 | Dm7 G7 | Dbm7 Gb7 | Cm7 F7 | Cm7 F7 | Bb Db7 | Gbmaj7 Bmaj7 |

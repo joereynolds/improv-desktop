@@ -1,0 +1,10 @@
+title: I Could Write a Book
+composer: Richard Rodgers
+key: C
+tempo: 150
+feel: Swing
+
+A: Cmaj7 Am7 | Dm7 G7 | Cmaj7 | G7 | Cmaj7 G7 | Cmaj7 C#dim7 | Dm7 | G7 |
+B: C/E Ab7/Eb | Dm7 G7 | Am7 D7b9 | Gmaj7 B7 | Em | Am7 D7 | Dm7 | G7 |
+A: Cmaj7 Am7 | Dm7 G7 | Cmaj7 | G7 | Cmaj7 G7 | Cmaj7 C#dim7 | Dm7 | G7 |
+C: Am AmMaj7 | Am7 Am6 | Gm7 C7 | Fmaj7 Fmaj7 Fm7 Bb7 | Cmaj7 A7 | Dm7 G7 | C6 | Dm7 G7 |

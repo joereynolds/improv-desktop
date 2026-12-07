@@ -1,0 +1,10 @@
+title: Whisper Not
+composer: Benny Golson
+key: Cm
+tempo: 150
+feel: Swing
+
+A: Cm Cm/Bb | Am7b5 D7b9 | Gm Gm/F | Em7b5 A7b9 | Dm Bm7b5 | Em7 A7b9 | Dm7 Em7 | Fm7 G7b9 |
+A: Cm Cm/Bb | Am7b5 D7b9 | Gm Gm/F | Em7b5 A7 | Dm Dm/C | Em7 A7b9 | Dm Em7 | Fm7 Bb7 |
+B: Am7b5 | D7b9 | Gm7 | C7 | Em7b5 | A7b9 | Dm7b5 | G7b9 |
+A: Cm Cm/Bb | Am7b5 D7 | Gm Gm/F | Em7b5 A7 | Dm Bm7b5 | Em7 A7b9 | Dm | Ab7 G7alt |

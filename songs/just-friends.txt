@@ -5,6 +5,6 @@ tempo: 180
 feel: Swing
 
 A: Cmaj7 | % | Cm7 | F7 | Gmaj7 | % | Bbm7 | Eb7 |
-   Am7 | D7 | Bm7 | E7 | A7 | % | Am7 | D7 |
+   Am7 | D7 | Bm7 | Em7 | A7 | % | Am7 | D7 Db7 |
 B: Cmaj7 | % | Cm7 | F7 | Gmaj7 | % | Bbm7 | Eb7 |
-   Am7 | D7 | Bm7 | E7 | Am7 | D7 | G6 | Am7 D7 |
+   Am7 | D7 | Bm7 | Em7 | A7 | Am7 D7 | G6 | Dm7 G7 |

@@ -1,0 +1,10 @@
+title: Nardis
+composer: Miles Davis
+key: Em
+tempo: 180
+feel: Swing
+
+A: Em | Fmaj7 | B7 | Cmaj7 | Am7 | Fmaj7 | Emaj7 | Em |
+A: Em | Fmaj7 | B7 | Cmaj7 | Am7 | Fmaj7 | Emaj7 | Em |
+B: Am7 | Fmaj7 | Am7 | Fmaj7 | Dm7 | G7 | Cmaj7 | Fmaj7 |
+A: Em | Fmaj7 | B7 | Cmaj7 | Am7 | Fmaj7 | Emaj7 | Em |

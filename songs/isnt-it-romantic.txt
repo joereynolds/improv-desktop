@@ -1,0 +1,10 @@
+title: Isn't It Romantic?
+composer: Richard Rodgers
+key: Eb
+tempo: 140
+feel: Swing
+
+A: Eb6 Cm7 | Fm7 Bb7 | Ebmaj7 Edim7 | Fm7 Bb7 | Eb6/G C7 | Fm7 Bb7 | Ebmaj7 | Bbm7 Eb7 |
+B: Abmaj7 | Bb7 G7 | Cm G7/B | Bbm7 Eb7 | Abmaj7 C7/G | Fm Dm7b5 G7 | Cm F9 | Bb7alt Bb7 |
+A: Eb6 Cm7 | Fm7 Bb7 | Ebmaj7 Edim7 | Fm7 Bb7 | Eb6/G C7 | Fm7 Bb7 | Ebmaj7 | Bbm7 Eb7 |
+C: Fm Fm/Eb | Dm7b5 G7 | Cm Cm/Bb | Cm/A Abm6 | Gm7 Gb7 | Fm7 Bb7 | Eb Abm6 | Eb Bb7 |

@@ -1,0 +1,10 @@
+title: Dearly Beloved
+composer: Jerome Kern
+key: C
+tempo: 160
+feel: Swing
+
+A: Dm7/G | G7 | Dm7/G | G7 | Dm7/G | G7 | Dm7/G | G7 |
+B: Cmaj7 | Am7 | Dm7 G7 | Dm7 G7 | Cmaj7 | Am7 | Abm7 | Db7 |
+A: Dm7/G | G7 | Dm7/G | G7 | Dm7/G | G7 | Dm7/G | G7 |
+C: Cmaj7 | Am7 | D7 | % | Dm7 G7 | Dm7 G7 | C6 | % |

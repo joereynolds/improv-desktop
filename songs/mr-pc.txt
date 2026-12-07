@@ -4,6 +4,7 @@ key: Cm
 tempo: 240
 feel: Swing
 
-Cm7 | % | % | % |
-Fm7 | % | Cm7 | % |
-Ab7 | G7 | Cm7 | G7alt |
+# Minor blues.
+Cm7 | % | Cm7 Bb | Cm7 |
+Fm7 | % | Cm7 Bb | Cm7 |
+G7 D7 | G7 | Cm7 Bb | Cm7 |

@@ -472,7 +472,7 @@ private slots:
         // Back-tab past the setlist to the songs.
         QTest::keyClick(box, Qt::Key_Backtab);
         QTest::keyClick(box, Qt::Key_Backtab);
-        QCOMPARE(list->item(0)->text(), QString("All Blues"));
+        QCOMPARE(list->item(0)->text(), QString("502 Blues (Drinkin' and Drivin')"));
         shot(picker, "tune-picker-songs");
 
         // Searching covers every category, under headings.
@@ -526,7 +526,7 @@ private slots:
             QVERIFY(!picker->isVisible());
         };
 
-        pick("autumn");
+        pick("autumn le");
         QCOMPARE(s->practice.progression, kSongProgression);
         QCOMPARE(s->practice.song, QString("autumn-leaves"));
         QCOMPARE(s->practice.key, 7);

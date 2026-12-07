@@ -1,0 +1,11 @@
+title: Body and Soul
+composer: Johnny Green
+key: Db
+tempo: 70
+feel: Ballad
+
+A: Ebm7 Bb7b9 | Ebm7 D7 | Dbmaj7 Gb7 | Fm7 Edim7 | Ebm7 | Cm7b5 F7 | Bbm7 Eb7 Ebm7 Ab7 | Db6 Bb7 |
+A: Ebm7 Bb7b9 | Ebm7 D7 | Dbmaj7 Gb7 | Fm7 Edim7 | Ebm7 | Cm7b5 F7 | Bbm7 Eb7 Ebm7 Ab7 | Db A7 |
+B: Dmaj7 Dmaj7 Em7 A7/E | D/F# D/F# Gm7 C7 | F#m7 Bm7 Em7 A7 | Dmaj7 |
+   Dm7 G7 | Cmaj7 Ebdim7 | Dm7 G7 | C7 B7 Bb7 Bb7 |
+A: Ebm7 Bb7b9 | Ebm7 D7 | Dbmaj7 Gb7 | Fm7 Edim7 | Ebm7 | Cm7b5 F7 | Bbm7 Eb7 Ebm7 Ab7 | Db6 Bb7 |

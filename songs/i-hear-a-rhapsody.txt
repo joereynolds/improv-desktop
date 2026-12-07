@@ -1,0 +1,10 @@
+title: I Hear a Rhapsody
+composer: George Fragos, Jack Baker, Dick Gasparre
+key: Eb
+tempo: 160
+feel: Swing
+
+A: Cm7 C7alt | Fm7 Bb7 | Ebmaj7 Ab7 | Gm7 C7alt | Fm7 Abm7 | Bm7 Bb7 | Ebmaj7 | Dm7b5 G7 |
+A: Cm7 C7alt | Fm7 Bb7 | Ebmaj7 Ab7 | Gm7 C7alt | Fm7 Abm7 | Bm7 Bb7 | Ebmaj7 Bbm7 | Am7b5 D7alt |
+B: Gm7 | Am7b5 D7alt | Gm7 | Cm7 F7 | Fm7 | Bb7 | Dm7b5 | G7 |
+A: Cm7 C7alt | Fm7 Bb7 | Ebmaj7 Ab7 | Gm7 C7alt | Fm7 Abm7 | Bm7 Bb7 | Ebmaj7 | Dm7b5 G7 |

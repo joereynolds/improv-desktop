@@ -1,0 +1,9 @@
+title: Stolen Moments
+composer: Oliver Nelson
+key: Cm
+tempo: 110
+feel: Swing
+
+# The head. Solos are on a C minor blues.
+Cm7 | Cm6 | Cm7 | Cm6 | Fm7 | Fm6 | Cm7 | Cm6 |
+Dm7 Ebm7 Em7 | Fm7 F#m7 | Fm7 Em7 | Ebm7 Dm7 | Dm7 D#dim7 | C/E Fm7 | Cm7 | G7alt |

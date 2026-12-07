@@ -1,0 +1,11 @@
+title: Star Eyes
+composer: Gene de Paul
+key: F
+tempo: 160
+feel: Swing
+
+A: Fmaj7 | Gm7 C7 | Fmaj7 | Fm7 Bb7 | Ebmaj7 | Am7b5 D7alt | Gmaj7 | Gm7b5 C7 |
+A: Fmaj7 | Gm7 C7 | Fmaj7 | Fm7 Bb7 | Ebmaj7 | Am7b5 D7alt | Gmaj7 | Gm7b5 C7 F7 |
+B: Bbmaj7 | % | Bbm7 | Eb7 | Abmaj7 | % | Gm7b5 | C7 |
+A: Fmaj7 | Gm7 C7 | Fmaj7 | Fm7 Bb7 | Ebmaj7 | Am7b5 D7alt | Gmaj7 | Gm7b5 C7 |
+   Fmaj7 | Eb9 D7 | Gm7 C7 | F |

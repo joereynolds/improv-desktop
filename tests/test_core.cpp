@@ -489,11 +489,11 @@ private slots:
         QCOMPARE(findSong("autumn-leaves")->key, 7); // G
         QVERIFY(findSong("blue-bossa")->minor);
         // Sorted by title, ignoring a leading "A", "An" or "The".
-        auto sortKey = [](QString t) { return t.remove(QRegularExpression("^(The|An|A) ")); };
+        auto sortKey = [](QString t) { return t.remove(QRegularExpression("^[^[:alnum:]]*")).remove(QRegularExpression("^(The|An|A) ")); };
         for (int i = 1; i < songLibrary().size(); ++i)
             QVERIFY2(QString::localeAwareCompare(sortKey(songLibrary()[i - 1].title), sortKey(songLibrary()[i].title)) <= 0,
                      qPrintable(songLibrary()[i].title));
-        QVERIFY(songLibrary().size() >= 67);
+        QVERIFY(songLibrary().size() >= 200);
     }
 
     void songFormat()

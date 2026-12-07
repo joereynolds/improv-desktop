@@ -1,0 +1,10 @@
+title: Sister Sadie
+composer: Horace Silver
+key: G
+tempo: 176
+feel: Swing
+
+A: G7 | % | % | % | % | % | % | % |
+A: G7 | % | % | % | % | % | % | % |
+B: C7 | % | G7 | % | C7 | Bb7 | A7 | Ab7 |
+A: G7 | % | % | % | % | % | % | % |

@@ -1,0 +1,14 @@
+title: I Get a Kick Out of You
+composer: Cole Porter
+key: Eb
+tempo: 200
+feel: Swing
+
+A: Fm7 | Bb7 | Eb Db7 | C7 | Fm7 | Bb7 | G7alt | C7 |
+   Fm7 | Bb7 | Gm7 | C7 | Fm7 | Bb7 | Eb | C7 |
+A: Fm7 | Bb7 | Eb Db7 | C7 | Fm7 | Bb7 | Gm7 | C7 |
+   Fm7 | Bb7 | Db7#11 | C7 | Fm7 | Bb7 | Eb | % |
+B: Bbm7 | % | % | % | Bbm7 | % | G7alt | C7alt |
+   Fmaj7 | % | G7alt | C7 | F7 | % | B7 | Bb7 |
+A: Fm7 | Bb7 | Gm7 | C7 | Fm7 | Bb7 | Eb G7 | Cm7 |
+   Fm7 | Bb7 Ab7 | G7 | C7 | Fm7 | Bb7 | Eb | Gm7b5 C7alt |

@@ -4,5 +4,5 @@ key: C
 tempo: 180
 feel: Straight 8s
 
-A: C6 A7 | Dm7 G7 | C6 A7 | Dm7 G7 | C6 C7 | F6 F#dim7 | C6 A7 | Dm7 G7 |
-A: C6 A7 | Dm7 G7 | C6 A7 | Dm7 G7 | C6 C7 | F6 F#dim7 | C6 A7 | Dm7 G7 |
+A: C F7 | Em7 A7 | Dm7 G7 | C G7alt | C F7 | Em7 A7 | Dm7 G7 | C G7alt |
+B: C Bb7 | A7 | Dm7 G7 | G7 | C C7 | F F#dim7 | Dm7 G7 | C |

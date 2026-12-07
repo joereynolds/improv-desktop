@@ -1,0 +1,10 @@
+title: My One and Only Love
+composer: Guy Wood
+key: C
+tempo: 66
+feel: Ballad
+
+A: Cmaj7 C/B Am7 Am/G | D7/F# G7/F | C/E Fmaj7 | G7 G7 Em7 A7 | Dm7 Dm7 G7 E7/G# | Am7 D7 | Dm7 G7 | Em7 A7 Dm7 G7 |
+A: Cmaj7 C/B Am7 Am/G | D7/F# G7/F | C/E Fmaj7 | G7 G7 Em7 A7 | Dm7 Dm7 G7 E7/G# | Am7 D7 | Dm7 G7 | C6 C6 F#m7b5 B7 |
+B: Em | F#m7 B7 | Em | F#m7 B7 | Em Em/D# | Em/D Em/C# | Dm7 A7 | Dm7 G7 |
+A: Cmaj7 C/B Am7 Am/G | D7/F# G7/F | C/E Fmaj7 | G7 G7 Em7 A7 | Dm7 Dm7 G7 E7/G# | Am7 D7 | Dm7 G7b9 | C6 |

@@ -1,0 +1,10 @@
+title: Nefertiti
+composer: Wayne Shorter
+key: Ab
+tempo: 110
+feel: Swing
+
+Abmaj7#11 | Dbmaj7#11 | Gm7b5 | C7b9 |
+Cbmaj7 | Bbm9 | Amaj7#11 | Eb7b9 |
+Emaj7#11 | A7sus4 | D7#9/Bb | E7#11 |
+B7sus4 | Eb7#11 | A7b9 | % |

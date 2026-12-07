@@ -1,0 +1,15 @@
+title: Lover
+composer: Richard Rodgers
+key: Eb
+tempo: 200
+time: 3/4
+feel: Waltz
+
+A: Ebmaj7 | % | Am7 | D7 | Abm7 | Db7 | Gm7 | C7 |
+   F#m7 | B7 | Fm7 | Bb7 | Gm7 | C7 | Fm7 | Bb7 |
+A: Ebmaj7 | % | Am7 | D7 | Abm7 | Db7 | Gm7 | C7 |
+   F#m7 | B7 | Fm7 | Bb7 | Ebmaj7 | Fm7/Bb | Ebmaj7 | Am7 D7 |
+B: Gmaj7 | Em7 | Am7 | D7 | Gmaj7 | Em7 | Am7 | D7 |
+   Bbmaj7 | Gm7 | Cm7 | F7 | Gm7 | C7 | Fm7 | Bb7 |
+A: Ebmaj7 | % | Am7 | D7 | Abm7 | Db7 | Gm7 | C7 |
+   F#m7 | B7 | Fm7 | Bb7 | Ebmaj7 | C7alt | Fm7 | Bb7 |

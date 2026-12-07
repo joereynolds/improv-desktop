@@ -1,0 +1,14 @@
+title: Up Jumped Spring
+composer: Freddie Hubbard
+key: Bb
+tempo: 180
+time: 3/4
+feel: Waltz
+
+A: Bbmaj7 | G7alt | Cm7 | F7 | Gm7 | Fm7 | Em7b5 | A7 |
+   Dm7 | Ebmaj7 | Dm7 | Ebmaj7 | Bm7b5 | E7 | Cm7b5 | F7 |
+A: Bbmaj7 | G7alt | Cm7 | F7 | Gm7 | Fm7 | Em7b5 | A7 |
+   Dm7 | Ebmaj7 | Dm7 | Ebmaj7 | Cm7 | F7 | Bbmaj7 | % |
+B: Gm7 | C7 | Fmaj7 | D7 | Abmaj7 | G7alt | Cm7 | F7 |
+A: Bbmaj7 | G7alt | Cm7 | F7 | Gm7 | Fm7 | Em7b5 | A7 |
+   Dm7 | Ebmaj7 | Dm7 | Ebmaj7 | Cm7 | F7 | Bbmaj7 | % |

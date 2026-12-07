@@ -1,0 +1,10 @@
+title: Jordu
+composer: Duke Jordan
+key: Cm
+tempo: 200
+feel: Swing
+
+A: D7 G7 | Cm | F7 Bb7 | Ebmaj7 | D7 G7 | Cm | Ab7 | G7 |
+A: D7 G7 | Cm | F7 Bb7 | Ebmaj7 | D7 G7 | Cm | Ab7 | G7 |
+B: G7 C7 | F7 Bb7 | Eb7 Ab7 | Db7 | F7 Bb7 | Eb7 Ab7 | Db7 Gb7 | G7 |
+A: D7 G7 | Cm | F7 Bb7 | Ebmaj7 | D7 G7 | Cm | Ab7 G7 | Cm |

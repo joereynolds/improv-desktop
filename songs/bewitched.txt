@@ -1,0 +1,10 @@
+title: Bewitched
+composer: Richard Rodgers
+key: C
+tempo: 90
+feel: Ballad
+
+A: C C#dim7 | Dm7 D#dim7 | C/E E7 | Fmaj7 F#dim7 | C/G D7 | G7 | Dm7 | G7 |
+A: C C#dim7 | Dm7 D#dim7 | C/E E7 | Fmaj7 F#dim7 | C/G D7 | G7 C7 | Fmaj7 | Em7 A7 |
+B: Dm | % | Am | % | Dm7 G7 | Dm7 G7 | Em7 A7#9 | Dm7 G7 |
+A: C C#dim7 | Dm7 D#dim7 | C/E E7 | Fmaj7 F#dim7 | C/G D7 | Dm7 G7 | C6 | Dm7 G7 |

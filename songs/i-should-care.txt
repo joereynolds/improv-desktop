@@ -1,0 +1,10 @@
+title: I Should Care
+composer: Axel Stordahl, Paul Weston
+key: C
+tempo: 80
+feel: Ballad
+
+A: Dm7 G7 | Em7 A7 | Dm7 G7 | Cmaj7 | Em7b5 | A7sus4 A7 | Dm7 | Fm7 Bb7 |
+B: Cmaj7 | Bm7b5 E7 | Gm7 C7 | Fmaj7 | Bm7b5 E7b9 | Am | Am7 D7 | Dm7 G7 |
+A: F#m7b5 B7b9 | Em7 A7 | Dm7 G7 | Cmaj7 | Em7b5 | A7sus4 A7 | Dm7 | Fm7 Bb7 |
+C: Am7 | Bm7b5 E7b9 | Am Am7/G | D7/F# | Dm7 | G7 | C6 | Em7 A7 |

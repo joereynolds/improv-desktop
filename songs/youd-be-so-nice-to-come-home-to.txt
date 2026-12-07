@@ -1,0 +1,10 @@
+title: You'd Be So Nice to Come Home To
+composer: Cole Porter
+key: Am
+tempo: 180
+feel: Swing
+
+A: Am6 | E7 | Am6 | % | Gm7 | C7 | Fmaj7 | % |
+   Bm7 | E7 | Am | Am/G | F#m7b5 | B7 | Bm7b5 | E7 |
+A: Am6 | E7 | Am6 | % | Gm7 | C7 | Fmaj7 | % |
+   Ebdim7 | Em7 | G#dim7 | Am7 | D7 | G7 | Cmaj7 | % |

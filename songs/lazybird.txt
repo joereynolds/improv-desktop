@@ -1,0 +1,10 @@
+title: Lazybird
+composer: John Coltrane
+key: G
+tempo: 200
+feel: Swing
+
+A: Am7 D7 | Cm7 F7 | Fm7 | Bb7 | Ebmaj7 | Am7 D7 | Gmaj7 | Abm7 Db7 |
+A: Am7 D7 | Cm7 F7 | Fm7 | Bb7 | Ebmaj7 | Am7 D7 | Gmaj7 | % |
+B: Bm7 | E7 | Amaj7 | Bbm7 Eb7 | Am7 | D7 | Gmaj7 | Abm7 Db7 |
+A: Am7 D7 | Cm7 F7 | Fm7 | Bb7 | Ebmaj7 | Am7 D7 | Gmaj7 | % |

@@ -1,0 +1,10 @@
+title: Good Bait
+composer: Tadd Dameron, Count Basie
+key: Bb
+tempo: 180
+feel: Swing
+
+A: Bbmaj7 Gm7 | Cm7 B7 | Bbmaj7 Gm7 | Cm7 F7 | Bbmaj7 Bb7 | Ebmaj7 Ab7 | Dm7 Dbm7 Cm7 B7 | Bbmaj7 B7 |
+A: Bbmaj7 Gm7 | Cm7 B7 | Bbmaj7 Gm7 | Cm7 F7 | Bbmaj7 Bb7 | Ebmaj7 Ab7 | Dm7 Dbm7 Cm7 B7 | Bbmaj7 Bb7alt |
+B: Ebmaj7 Cm7 | Fm7 E7 | Ebmaj7 Cm7 | Fm7 Bb7 | Ebmaj7 Eb7 | Abmaj7 Db7 | Gm7 Gb7 Fm7 E7 | Eb7 F9 |
+A: Bbmaj7 Gm7 | Cm7 B7 | Bbmaj7 Gm7 | Cm7 F7 | Bbmaj7 Bb7 | Ebmaj7 Ab7 | Dm7 Dbm7 Cm7 B7 | Bb F7 |

@@ -1,0 +1,10 @@
+title: Stompin' at the Savoy
+composer: Edgar Sampson, Chick Webb, Benny Goodman
+key: Db
+tempo: 180
+feel: Swing
+
+A: Dbmaj7 | Ab7 | Dbmaj7 | Ddim7 | Ebm7 | Ab7 | Db6 Bbm7 | Ebm7 Ab7 |
+A: Dbmaj7 | Ab7 | Dbmaj7 | Ddim7 | Ebm7 | Ab7 | Db6 | Db7 |
+B: Gb7 G7 | Gb7 | B7 F#m7b5 | B7 | E7 F7 | E7 | A7 | Ab7 |
+A: Dbmaj7 | Ab7 | Dbmaj7 | Ddim7 | Ebm7 | Ab7 | Db6 | Ab7 |

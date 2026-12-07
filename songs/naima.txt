@@ -1,0 +1,12 @@
+title: Naima
+composer: John Coltrane
+key: Ab
+tempo: 60
+feel: Ballad
+
+# Eb pedal under the A sections, Bb pedal under the bridge.
+A: Bbm7 | Ebm7 | B7#11 A7#11 | Abmaj7 |
+A: Bbm7 | Ebm7 | B7#11 A7#11 | Abmaj7 |
+B: Bmaj7 | Bb7b9 | Bmaj7 | Bb7b9 | E7#11 | Bmaj7 | Fm7 | Gb9 |
+A: Bbm7 | Ebm7 | B7#11 A7#11 | Abmaj7 |
+Coda: Abmaj7 Dbmaj7 | % | % | Abmaj7 |

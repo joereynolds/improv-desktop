@@ -1,0 +1,10 @@
+title: Red Clay
+composer: Freddie Hubbard
+key: Cm
+tempo: 120
+feel: Funk
+
+A: Cm9 | Bbm9 | Db7sus4 Eb7sus4 | F7sus4 G7sus4 | Cm9 | Bbm9 | Db7sus4 Eb7sus4 | F7sus4 G7sus4 |
+B: Cm9 | Bbm9 | Db7sus4 Eb7sus4 | F7sus4 G7sus4 |
+# Solo changes.
+C: Cm7 | Bbm7 Eb7 | Abmaj7 | Dm7b5 G7alt | Cm7 | Bbm7 Eb7 | Abmaj7 | Dm7b5 G7alt |

@@ -1,0 +1,10 @@
+title: How Insensitive (Insensatez)
+composer: Antonio Carlos Jobim
+key: Dm
+tempo: 120
+feel: Bossa
+
+A: Dm9 | % | C#dim7 | % | Cm6 | % | G7/B | % |
+   Bbmaj7 | % | Ebmaj7 | % | Em7b5 | A7b9 | Dm7 | Db9 |
+B: Cm7 | % | Bdim7 | % | Bbmaj7 | Em7b5 A7 | Dm7 | Dm7 Db7 |
+   Cm9 | F7 | Bm7 | E7b9 | Bbmaj7 | A7 | Dm7 | % |

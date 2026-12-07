@@ -4,7 +4,7 @@ key: G
 tempo: 132
 feel: Swing
 
-A: Am7 | D7 | Gmaj7 | Cmaj7 | F#m7b5 | B7b9 | Em6 | % |
-A: Am7 | D7 | Gmaj7 | Cmaj7 | F#m7b5 | B7b9 | Em6 | % |
-B: F#m7b5 | B7b9 | Em6 | % | Am7 | D7 | Gmaj7 | Cmaj7 |
-C: F#m7b5 | B7b9 | Em7 Eb7 | Dm7 Db7 | Cmaj7 | F#m7b5 B7b9 | Em6 | % |
+A: Am7 | D7 | Gmaj7 | Cmaj7 | F#m7b5 | B7 | Em | % |
+A: Am7 | D7 | Gmaj7 | Cmaj7 | F#m7b5 | B7 | Em | % |
+B: F#m7b5 | B7b9 | Em | % | Am7 | D7 | Gmaj7 | % |
+C: F#m7b5 | B7b9 | Em7 Eb7 | Dm7 Db7 | Cmaj7 | B7b9 | Em | % |

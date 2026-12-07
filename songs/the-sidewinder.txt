@@ -1,0 +1,10 @@
+title: The Sidewinder
+composer: Lee Morgan
+key: Eb
+tempo: 140
+feel: Funk
+
+# 24-bar blues. The D7–Eb7 hits come on the first bar of each line.
+D7 Eb7 | Eb7 | Eb7 | Eb7 | D7 Eb7 | Eb7 | Eb7 | Eb7 |
+G7 Ab7 | Ab7 | Ab7 | Ab7 | D7 Eb7 | Eb7 | Eb7 | Gm7b5 C7b9 |
+Fm7 Bb7 | % | % | % | D7 Eb7 | Eb7 | Eb7 | Eb7 |

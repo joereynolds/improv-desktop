@@ -1,0 +1,10 @@
+title: Mood Indigo
+composer: Duke Ellington
+key: Ab
+tempo: 90
+feel: Swing
+
+A: Abmaj7 | Bb7 | Bbm7 Eb7alt | Abmaj7 | Abmaj7 | Bb7 | E7 E7 Bm7 E7 | Eb7 |
+   Ab7 Ab7 Abdim7 Gdim7 | Ab7 | Db7 | Gb7 Gb7 Gb7 Eb7alt | Abmaj7 | Bb7 | Bbm7 Eb7alt | Abmaj7 |
+B: Abmaj7 F7 | Bb7 | Bbm7 Eb7 | Ab Ab Ab Eb7 | Abmaj7 F7 | Bb7 | E7 | Eb7 |
+   Ab7 | % | Db7 | E7 E7 E7 Eb7 | Abmaj7 F7 | Bb7 | Bbm7 Eb7 | Ab |

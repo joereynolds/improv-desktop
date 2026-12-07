@@ -1,0 +1,8 @@
+title: Work Song
+composer: Nat Adderley
+key: Fm
+tempo: 130
+feel: Swing
+
+A: Fm7 | % | % | % | Fm7 | % | G7 | C7 |
+   Fm7 | % | % | % | F7#9 | Bb7 | G7 C7 | Fm7 |

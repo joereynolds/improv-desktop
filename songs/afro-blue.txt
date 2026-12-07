@@ -1,0 +1,10 @@
+title: Afro Blue
+composer: Mongo Santamaria
+key: Fm
+tempo: 200
+time: 3/4
+feel: Waltz
+
+# Solos are often open on Fm, or on a 3/4 minor blues.
+A: Fm7 | Gm7 | Abmaj7 Gm7 | Fm7 | Fm7 | Gm7 | Abmaj7 Gm7 | Fm7 |
+B: Eb | % | Db Eb | Fm7 | Eb | % | Db Eb | Fm7 |

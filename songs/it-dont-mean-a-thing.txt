@@ -1,0 +1,10 @@
+title: It Don't Mean a Thing (If It Ain't Got That Swing)
+composer: Duke Ellington
+key: Gm
+tempo: 200
+feel: Swing
+
+A: Gm Gm/F# | Gm/F C7/E | Eb7 D7 | Gm | C7 | C#dim7 | Bb/D | D7alt |
+A: Gm Gm/F# | Gm/F C7/E | Eb7 D7 | Gm | C7 | C#dim7 | Bb/D | Bb |
+B: Fm7 | Bb7 | Ebmaj7 | % | Gm7 | C7 | F7 | D7 |
+A: Gm Gm/F# | Gm/F C7/E | Eb7 D7 | Gm | Gm | C7 | C#dim7 | D7alt |

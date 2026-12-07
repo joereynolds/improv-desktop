@@ -1,0 +1,8 @@
+title: Summertime
+composer: George Gershwin
+key: Am
+tempo: 90
+feel: Swing
+
+A: Am | % | Am E7 | Am7 A7 | Dm | % | F#m7 B7 | E7 |
+B: Am | % | Am | D7 | C Am | D7 E7 | Am | Bm7 E7 |

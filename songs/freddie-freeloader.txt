@@ -1,0 +1,9 @@
+title: Freddie Freeloader
+composer: Miles Davis
+key: Bb
+tempo: 130
+feel: Swing
+
+# 12-bar blues; the last four bars change on alternate choruses.
+A: Bb7 | % | % | % | Eb7 | % | Bb7 | % | F7 | Eb7 | Ab7 | % |
+A: Bb7 | % | % | % | Eb7 | % | Bb7 | % | F7 | Eb7 | Bb7 | % |

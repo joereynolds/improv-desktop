@@ -1,0 +1,11 @@
+title: Someday My Prince Will Come
+composer: Frank Churchill
+key: Bb
+tempo: 180
+time: 3/4
+feel: Waltz
+
+A: Bbmaj7 | D7alt | Ebmaj7 | G7alt | Cm7 | G7alt | C7 | F7 |
+B: Dm7 | C#dim7 | Cm7 | F7 | Dm7 | Dbdim7 | Cm7 | F7 |
+A: Bbmaj7 | D7alt | Ebmaj7 | G7alt | Cm7 | G7alt | C7 | F7 |
+C: Fm7 | Bb7 | Eb | Edim7 | Bb/F | Cm7/F F7 | Bb | % |

@@ -1,0 +1,10 @@
+title: Pent-Up House
+composer: Sonny Rollins
+key: G
+tempo: 220
+feel: Swing
+
+A: Am7 Ab7 | Am7 Ab7 Ab7 Ab7 | Gmaj7 Ab7 | Gmaj7 |
+A: Am7 Ab7 | Am7 Ab7 Ab7 Ab7 | Gmaj7 Ab7 | Gmaj7 |
+B: Dm7 Db7 | Dm7 Db7 Db7 Db7 | Cm7 | Cm7 F7 |
+A: Am7 Ab7 | Am7 Ab7 Ab7 Ab7 | Gmaj7 Ab7 | Gmaj7 |

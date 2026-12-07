@@ -1,0 +1,10 @@
+title: Time Remembered
+composer: Bill Evans
+key: C
+tempo: 70
+feel: Ballad
+
+Bm9 | Cmaj7#11 | Fmaj7 | Em9 | Am7 Dm7 | Gm7 | Ebmaj7 | Abmaj7 |
+Am9 | Dm9 | Gm7 | Cm7 | Fm9 | Em9 | Bm9 | % |
+Ebm9 | Am9 | Cm9 | F#m9 | Bm9 | Gm9 | Ebmaj7 | Dm9 |
+Cm9 | % |

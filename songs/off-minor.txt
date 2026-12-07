@@ -1,0 +1,10 @@
+title: Off Minor
+composer: Thelonious Monk
+key: Gm
+tempo: 160
+feel: Swing
+
+A: GmMaj7 | Db7 Gb7 | Bm7 Bb7 | Ebmaj7 D7 | GmMaj7 | Bb7#11 | D7 | Am7 D7 |
+A: GmMaj7 | Db7 Gb7 | Bm7 Bb7 | Ebmaj7 D7 | GmMaj7 | Bb7#11 | D7 | Am7 D7 |
+B: Dbmaj7 Dmaj7 | Bbm7 Eb7#11 | Bm7 | E7 | Em7 | Em7 A7 | Am7 | D7 |
+A: GmMaj7 | Db7 Gb7 | Bm7 Bb7 | Ebmaj7 D7 | GmMaj7 | Bb7#11 | D7 | % |

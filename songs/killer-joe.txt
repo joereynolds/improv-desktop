@@ -1,0 +1,10 @@
+title: Killer Joe
+composer: Benny Golson
+key: C
+tempo: 120
+feel: Swing
+
+A: C7 | Bb7 | C7 | Bb7 | C7 | Bb7 | C7 | Bb7 |
+A: C7 | Bb7 | C7 | Bb7 | C7 | Bb7 | C7 | Bb7 |
+B: Em7b5 | A7alt | Ebm7 | Ebm7/Ab Ab7b9 | A9 | Ebm7/Ab Ab7b9 | Em7 | A7b9 |
+A: C7 | Bb7 | C7 | Bb7 | C7 | Bb7 | C7 | Bb7 |

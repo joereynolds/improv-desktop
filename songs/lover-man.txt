@@ -1,0 +1,10 @@
+title: Lover Man
+composer: Jimmy Davis, Roger Ramirez, James Sherman
+key: F
+tempo: 66
+feel: Ballad
+
+A: Dm7 G7 | Dm7 G7 | Gm7 C7 | Gm7 C7 | F7 | Bb7 | Bbm7 Eb7 Gm7 C7 | Fmaj7 Fmaj7 Em7 A7 |
+A: Dm7 G7 | Dm7 G7 | Gm7 C7 | Gm7 C7 | F7 | Bb7 | Bbm7 Eb7 Gm7 C7 | Fmaj7 Bb7 |
+B: Am AmMaj7 | Am7 D7 | Gmaj7 Am7 | Bm7 Bm7 Am7 D7 | Gm GmMaj7 | Gm7 C7 | Fmaj7 Eb7 | Gm6/E A7 |
+A: Dm7 G7 | Dm7 G7 | Gm7 C7 | Gm7 C7 | F7 | Bb7 | Bbm7 Eb7 Gm7 C7 | Fmaj7 |

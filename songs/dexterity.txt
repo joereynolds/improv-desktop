@@ -4,8 +4,7 @@ key: Bb
 tempo: 220
 feel: Swing
 
-# Rhythm changes.
-A: Bb6 G7 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Fm7 Bb7 | Eb7 Ab7 | Dm7 G7 | Cm7 F7 |
-A: Bb6 G7 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Fm7 Bb7 | Eb7 Ab7 | Cm7 F7 | Bb6 |
-B: D7 | % | G7 | % | C7 | % | F7 | % |
-A: Bb6 G7 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Fm7 Bb7 | Eb7 Ab7 | Cm7 F7 | Bb6 |
+A: Bb | Cm7 F7b9 | Bb G7 | Cm7 F7 | Bb Bb7 | Eb Ab7 | Dm7 Db7 | Cm7 F7 |
+A: Bb | Cm7 F7b9 | Bb G7 | Cm7 F7 | Bb Bb7 | Eb Ab7 | Cm7 F7alt | Bb |
+B: Am7 D7 | Am7 D7 | Dm7 | G7 | Gm7 | C7 | Cm7 | F7 |
+A: Bb | Cm7 F7b9 | Bb G7 | Cm7 F7 | Bb Bb7 | Eb Ab7 | Cm7 F7alt | Bb |

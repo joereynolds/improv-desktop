@@ -1,0 +1,10 @@
+title: Four
+composer: Miles Davis
+key: Eb
+tempo: 200
+feel: Swing
+
+A: Ebmaj7 | % | Bbm7 | Eb7 | Abmaj7 | % | Abm7 | Db7 |
+   Ebmaj7 | F#m7 B7 | Fm7 | Bb7 | Ebmaj7 | F#m7 B7 | Fm7 | Bb7 |
+A: Ebmaj7 | % | Bbm7 | Eb7 | Abmaj7 | % | Abm7 | Db7 |
+   Ebmaj7 | F#m7 B7 | Fm7 | Bb7 | Gm7 Gbm7 | Fm7 Bb7 | Ebmaj7 | % |

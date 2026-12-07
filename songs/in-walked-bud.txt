@@ -1,0 +1,10 @@
+title: In Walked Bud
+composer: Thelonious Monk
+key: Ab
+tempo: 180
+feel: Swing
+
+A: Fm | C7alt | Fm7 | Bb7 | Abmaj7 | Bbm7 A7 | Ab6 | % |
+A: Fm | C7alt | Fm7 | Bb7 | Abmaj7 | Bbm7 A7 | Ab6 | % |
+B: Fm7 Bb7 | Fm7 Bb7 | Abm7 Db7 | Abm7 Db7 | Fm7 Bb7 | Fm7 Bb7 | Abm7 Db7 | Abm7 Db7 |
+A: Fm | C7alt | Fm7 | Bb7 | Abmaj7 | Bbm7 A7 | Ab6 | C7 |

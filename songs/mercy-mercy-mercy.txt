@@ -1,0 +1,9 @@
+title: Mercy, Mercy, Mercy
+composer: Joe Zawinul
+key: Bb
+tempo: 76
+feel: Funk
+
+A: Bb7 | Eb7 | Bb7 | Eb7 | Bb7 | Eb7 | Bb7 | Eb7 |
+B: Bb7 Eb7/Bb | Bb7 Eb7/Bb | Bb7 Eb7/Bb | Bb7 Eb7/Bb | Bb7 Eb7 | F7 Eb7 | Bb7 Eb7 | F7 |
+   Cm7 | Dm7 | Gm7 F Gm7 F | Gm7 |

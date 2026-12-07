@@ -1,0 +1,10 @@
+title: But Beautiful
+composer: Jimmy Van Heusen
+key: G
+tempo: 70
+feel: Ballad
+
+A: G6 | Bm7b5 E7b9 | Am7 | C#m7b5 F#7b9 | G6 | Bm7b5 E7 | A7 | % |
+B: D7 | Bm7 Em7 | Am7 D7 | G6 | Em EmMaj7 | Em7 A7 | Am7/D | D7 |
+A: G6 | Bm7b5 E7b9 | Am7 | C#m7b5 F#7b9 | G6 | Bm7b5 E7 | A7 | % |
+C: D7 | Bm7 Em7 | Cmaj7 Cmaj7 F#m7b5 B7 | Em7 F7 | Bm7 E7 | Am7 D7 | G6 | Am7 D7 |

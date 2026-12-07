@@ -1,0 +1,10 @@
+title: Maiden Voyage
+composer: Herbie Hancock
+key: D
+tempo: 130
+feel: Straight 8s
+
+A: D7sus4 | % | % | % | F7sus4 | % | % | % |
+A: D7sus4 | % | % | % | F7sus4 | % | % | % |
+B: Eb7sus4 | % | % | % | Db7sus4 | % | % | % |
+A: D7sus4 | % | % | % | F7sus4 | % | % | % |

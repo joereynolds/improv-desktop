@@ -1,0 +1,15 @@
+title: Chega de Saudade (No More Blues)
+composer: Antonio Carlos Jobim
+key: Dm
+tempo: 140
+feel: Bossa
+
+A: Dm | Dm7/C | E7/B | E7b9 | Em7b5 | A7b9 | Dm | Em7b5 A7b9 |
+   Dm Dm7/C | E7/B E7 | Am | % | Bbmaj7 | % | Em7b5 | A7b9 |
+   Dm | Dm7/C | E7/B | E7 | Em7b5 | A7b9 | Dm | D7b9 |
+   Gm Gm7/F | A7b9/E | Dm | Dm7/C | Bm7b5 | Em7b5 A7b9 | Dm | A7 |
+B: Dmaj7 | B7alt/D# | Em7 | % | Em7 | A7 | Ddim7 | Dmaj7 |
+   F#m7 | Fdim7 | Em7 | % | E7 | % | Em7b5 | A7b9 |
+   Dmaj7 Dmaj7/C# | Bm7 | E7 | % | F#7 | % | Bm7 Bbm7 | Am7 D7b9 |
+   Gmaj7 | C7 | F#m7 | B7 | E7 | Em7 A7/G | F#m7 | B7 |
+   E7 | Em7 A7 | D | Em7b5 A7b9 |

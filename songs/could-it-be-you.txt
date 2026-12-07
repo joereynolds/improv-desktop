@@ -1,0 +1,10 @@
+title: Could It Be You
+composer: Cole Porter
+key: Bb
+tempo: 120
+feel: Swing
+
+A: Bbmaj7 | Cm7 F7 | Bbmaj7 | Gm7 Gbm7 Fm7 Bb7 | Ebmaj7 | Fm7 Bb7 | Ebmaj7 | Gm7 C7 |
+B: Fmaj7 | A7b9 | Dm7 G7 | Am7b5 D7b9 | Gm Gm7 | C7 | F7 | C9 C9 Cm7 F7 |
+A: Bbmaj7 | Cm7 F7 | Bbmaj7 | Gm7 Gbm7 Fm7 Bb7 | Ebmaj7 | Fm7 Bb7 | Ebmaj7 | Gm7 C7 |
+C: Bbmaj7 | D7 | Ebmaj7 C7 G7 | Ebm7 Ab7 | Bbmaj7 | C9 Cm7 F7 | Bb6 | Cm7 F7 |

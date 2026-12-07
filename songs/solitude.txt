@@ -1,0 +1,10 @@
+title: Solitude
+composer: Duke Ellington
+key: Db
+tempo: 66
+feel: Ballad
+
+A: Dbmaj7 | Dbmaj7 Bbm7 | Eb7 | % | Ebm7 | Ab7 | Dbmaj7 | A7alt Ab7 |
+A: Dbmaj7 | Dbmaj7 Bbm7 | Eb7 | % | Ebm7 | Ab7 | Dbmaj7 | Dbmaj7 Db7 |
+B: Gbmaj7 | Gdim7 | Db6/Ab | Abm7 Db7 | Gbmaj7 | Gdim7 | Db6/Ab Bb7b9 | Ebm7 Ab7alt |
+A: Dbmaj7 Dbmaj7 Ebm7 Edim7 | Dbmaj7/F G7#11 | Gbmaj7 | Eb7 Eb7 Eb7 Bb7 | Ebm7 | Ab7 | Dbmaj7 | Ebm7 Ab7 |

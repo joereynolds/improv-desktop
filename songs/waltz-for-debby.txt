@@ -1,0 +1,16 @@
+title: Waltz for Debby
+composer: Bill Evans
+key: F
+tempo: 160
+time: 3/4
+feel: Waltz
+
+A: Fmaj7 | Dm7 | Gm7 | E7 | A7/C# | D7/C | G7/B | C7 | F7 | Bbmaj7 |
+   Gm7 | C7 C7/Bb | Am7 | D7 | Gm7 | C7 |
+A: Fmaj7 | Dm7 | Gm7 | E7 | A7/C# | D7/C | G7/B | C7 | F7 | Bbmaj7 |
+   Bm7 | E7 | Amaj7 | Bm7 | C#m7 | Bm7 |
+B: Gm7 | C7 | Am7 | D7 | Gm7 | A7 | Dm7 | F7 |
+   Bbmaj7 | A7 | Dm7 | E7 | Am7 | Ab7 | Gm7 | Gb7 |
+A: Fmaj7 | Dm7 | Gm7 | E7 | A7/C# | D7/C | G7/B | C7 | F7 | Bbmaj7 |
+   Bb6 | Eb7 | Am7 | D7 | Bm7 | E7 | Am7 | % | Bbmaj7 | Eb7 |
+   Am7 | Abdim7 | Am7 | Abdim7 | Gm7 | C7 | F6 | % | % | % |

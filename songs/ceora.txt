@@ -1,0 +1,10 @@
+title: Ceora
+composer: Lee Morgan
+key: Ab
+tempo: 140
+feel: Bossa
+
+A: Abmaj7 | Bbm7 Eb7 | Abmaj7 | Ebm7 Ab7 | Dbmaj7 | Dm7 G7 | Cm7 | F7 |
+   Bbm7 | Eb7 | Cm7 | F7 | Dm7 | G7 | Cm7 F7 | Bbm7 Eb7 |
+B: Abmaj7 | Bbm7 Eb7 | Abmaj7 | Ebm7 D7alt | Dbmaj7 | Dm7 G7 | Cm7 | F7 |
+   Bbm7 | Eb7 | Cm7b5 | F7 | Bbm7 | Eb7sus4 | Abmaj7 | Bbm7 Eb7 |

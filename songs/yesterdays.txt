@@ -1,0 +1,11 @@
+title: Yesterdays
+composer: Jerome Kern
+key: Dm
+tempo: 130
+feel: Swing
+
+A: Dm | Em7b5 A7b9 | Dm | Em7b5 A7b9 | Dm Dm/C# | Dm/C | Bm7b5 | E7 |
+   A7alt | D7 | G7 | C7 | Cm7 F7 | Bbmaj7 Ebmaj7 | Em7 | Eb7 |
+A: Dm | Em7b5 A7b9 | Dm | Em7b5 A7b9 | Dm Dm/C# | Dm/C | Bm7b5 | E7 |
+   A7alt | D7 | G7 | C7 | Cm7 F7 | Bbmaj7 Ebmaj7 | Em7 | Eb7 |
+   Dm | Dm Eb7 |

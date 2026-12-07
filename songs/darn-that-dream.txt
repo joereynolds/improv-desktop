@@ -1,0 +1,10 @@
+title: Darn That Dream
+composer: Jimmy Van Heusen
+key: G
+tempo: 70
+feel: Ballad
+
+A: G6 G6 Bbm7 Eb7 | Am7 B7 | Em Em/D A7/C# Cm6 | Bm7b5 E7 | Am7 F7 | Bm7 Eb7/Bb | Am7 D7 | Bm7 E7 Am7 D7 |
+A: G6 G6 Bbm7 Eb7 | Am7 B7 | Em Em/D A7/C# Cm6 | Bm7b5 E7 | Am7 F7 | Bm7 Eb7/Bb | Am7 D7 | G6 G6 G6 Bb7 |
+B: Eb6 Cm7 | Fm7 Bb7 | Gm7 C7b9 | Fm7 Bb7 | Eb6 Cm7 | Gm6 | Am7 D7 | Eb7 D7 |
+A: G6 G6 Bbm7 Eb7 | Am7 B7 | Em Em/D A7/C# Cm6 | Bm7b5 E7 | Am7 F7 | Bm7 Eb7/Bb | Am7 D7 | G6 |

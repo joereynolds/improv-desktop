@@ -1,0 +1,10 @@
+title: Pennies from Heaven
+composer: Arthur Johnston
+key: C
+tempo: 140
+feel: Swing
+
+A: C | D7 | Dm7 G7 | Dm7 G7 | C | D7 | Dm7 G7 | Dm7 G7 |
+B: C7 | % | F | A7 F7alt A7 | D7 | % | G7 | % |
+A: C | D7 | Dm7 G7 | Dm7 G7 | C | C7 C7alt | F | % |
+C: Dm7 | F Fm | C | A7 | Dm7 | D7 G7 | C | Cm G7 |

@@ -1,0 +1,10 @@
+title: Bye Bye Blackbird
+composer: Ray Henderson
+key: F
+tempo: 140
+feel: Swing
+
+A: F | % | % | % | % | Abdim7 | Gm7 | C7 |
+B: Gm7 | GmMaj7 | Gm7 | C7 | Gm7 | C7 | F | % |
+C: F7 | % | Eb7 | D7 | Gm7 | % | Db7 | C7 |
+D: F | % | Am7 | D7 | Gm7 | C7 | F | % |

@@ -1,0 +1,10 @@
+title: In a Sentimental Mood
+composer: Duke Ellington
+key: F
+tempo: 60
+feel: Ballad
+
+A: Dm DmMaj7 | Dm7 Dm6 | Gm GmMaj7 | Gm7 Gm7 Gm6 A7 | Dm | D7 | Gm7 Gb7 | Fmaj7 |
+A: Dm DmMaj7 | Dm7 Dm6 | Gm GmMaj7 | Gm7 Gm7 Gm6 A7 | Dm | D7 | Gm7 Gb7 | Fmaj7 Ab7 |
+B: Dbmaj7 Bbm7 | Ebm7 Ab7 | Dbmaj7 Bb7 | Eb7 Ab7 | Dbmaj7 Bbm7 | Ebm7 Ab7 | Gm7 | C7 |
+A: Dm DmMaj7 | Dm7 Dm6 | Gm GmMaj7 | Gm7 Gm7 Gm6 A7 | Dm | D7 | Gm7 C7b9 | Fmaj7 |

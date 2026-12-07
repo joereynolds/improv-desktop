@@ -1,0 +1,10 @@
+title: Beautiful Love
+composer: Victor Young
+key: Dm
+tempo: 140
+feel: Swing
+
+A: Em7b5 | A7b9 | Dm | % | Gm7 | C7 | Fmaj7 | Em7b5 A7 |
+B: Dm | Gm7 | Bb7 | Em7b5 A7 | Dm | G7#11 | Em7b5 | A7b9 |
+A: Em7b5 | A7b9 | Dm | % | Gm7 | C7 | Fmaj7 | Em7b5 A7 |
+C: Dm | Gm7 | Bb7 | Em7b5 A7 | Dm | Bb7 A7 | Dm | % |
