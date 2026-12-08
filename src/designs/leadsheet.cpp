@@ -4,6 +4,8 @@
 // Today's routine (from the Coach design) runs on the same page with a countdown card on top.
 #include "designs.h"
 
+#include <optional>
+
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
@@ -1325,6 +1327,268 @@ private:
 
 // ------------------------------------------------------------------ today's routine
 
+// One exercise in the picker: click to choose it, double-click to take it straight away.
+class ExerciseCard : public QFrame {
+public:
+    std::function<void()> clicked, doubleClicked;
+
+protected:
+    void mousePressEvent(QMouseEvent* e) override
+    {
+        if (e->button() == Qt::LeftButton && clicked)
+            clicked();
+    }
+    void mouseDoubleClickEvent(QMouseEvent* e) override
+    {
+        if (e->button() == Qt::LeftButton && doubleClicked)
+            doubleClicked();
+    }
+};
+
+// Choose an exercise to add to the routine, or to put in place of one that's there. Every exercise is
+// shown as a card: what it works on, its goal, and what you'll hear (key, meter, tempo, feel, trainers).
+// Filter by focus or type to search; arrows move, Enter picks.
+class ExercisePicker : public QDialog {
+public:
+    ExercisePicker(const QVector<Exercise>& choices, const std::function<QString(int)>& noteName, const QString& heading,
+                   const QString& pickText, int current, QWidget* parent)
+        : QDialog(parent), choices_(choices), current_(current)
+    {
+        setObjectName("exercisePicker");
+        setWindowTitle(heading);
+        styleWidget(this, QString(kDialogCss) + kSelectionCss);
+        auto* outer = new QVBoxLayout(this);
+        outer->setContentsMargins(28, 22, 28, 22);
+
+        auto* title = new QLabel(heading);
+        title->setFont(serif(26, true));
+        outer->addWidget(title);
+
+        search_ = new QLineEdit;
+        search_->setObjectName("exerciseSearch");
+        search_->setPlaceholderText("Search: blues, 7/8, ballad, guide tones…");
+        search_->setClearButtonEnabled(true);
+        search_->installEventFilter(this);
+        connect(search_, &QLineEdit::textChanged, this, [this] { filter(); });
+        connect(search_, &QLineEdit::returnPressed, this, [this] { pick(selected_); });
+        outer->addWidget(search_);
+
+        // Focus filters: All, then each focus in the order they first appear.
+        auto* chips = new QHBoxLayout;
+        chips->setSpacing(4);
+        QStringList foci{"All"};
+        for (const auto& e : choices_)
+            if (!e.focus.isEmpty() && !foci.contains(e.focus))
+                foci << e.focus;
+        auto* group = new QButtonGroup(this);
+        for (const QString& f : foci) {
+            int n = 0;
+            for (const auto& e : choices_)
+                n += f == "All" || e.focus == f;
+            auto* b = new QPushButton(QString("%1  %2").arg(f).arg(n));
+            b->setObjectName("exerciseFocus" + f);
+            b->setCheckable(true);
+            b->setChecked(f == "All");
+            b->setFocusPolicy(Qt::NoFocus);
+            styleWidget(b, "QPushButton { background: transparent; color: #6a6253; border: 1px solid #cfc4a8;"
+                           "  border-radius: 11px; padding: 2px 10px; font-weight: normal; }"
+                           "QPushButton:hover { color: #b83228; border-color: #b83228; }"
+                           "QPushButton:checked { background: #1d1a16; color: #f6f0e1; border-color: #1d1a16; }");
+            group->addButton(b);
+            connect(b, &QPushButton::clicked, this, [this, f] {
+                focus_ = f == "All" ? QString() : f;
+                filter();
+            });
+            chips->addWidget(b);
+        }
+        chips->addStretch(1);
+        outer->addLayout(chips);
+        outer->addSpacing(4);
+
+        auto* scroll = scroll_ = new QScrollArea;
+        scroll->setWidgetResizable(true);
+        scroll->setFrameShape(QFrame::NoFrame);
+        scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        auto* host = new QWidget;
+        host->setObjectName("exerciseChoices");
+        styleWidget(host, "#exerciseChoices { background: transparent; }");
+        styleWidget(scroll->viewport(), "background: transparent;");
+        auto* list = new QVBoxLayout(host);
+        list->setContentsMargins(0, 0, 6, 0);
+        list->setSpacing(6);
+        for (int i = 0; i < choices_.size(); ++i) {
+            const Exercise& e = choices_[i];
+            auto* card = new ExerciseCard;
+            card->setObjectName(QString("exerciseChoice%1").arg(i));
+            card->setCursor(Qt::PointingHandCursor);
+            auto* v = new QVBoxLayout(card);
+            v->setContentsMargins(14, 10, 14, 10);
+            v->setSpacing(3);
+            auto* head = new QHBoxLayout;
+            auto* name = new QLabel(titleHtml(i));
+            name->setWordWrap(true);
+            names_ << name;
+            head->addWidget(name, 1);
+            auto* tag = new QLabel(e.focus.toUpper());
+            tag->setObjectName("exerciseTag");
+            styleWidget(tag, "#exerciseTag { color: #b83228; font-size: 11px; font-weight: bold; letter-spacing: 1px; }");
+            head->addWidget(tag, 0, Qt::AlignTop);
+            v->addLayout(head);
+            auto* goal = new QLabel(themed("<i style='color:#6a6253'>%1</i>").arg(e.goal.toHtmlEscaped()));
+            goal->setWordWrap(true);
+            v->addWidget(goal);
+            const QStringList facts = describeExercise(e, noteName);
+            auto* details = new QLabel(facts.join("  ·  "));
+            details->setObjectName("exerciseDetails");
+            details->setWordWrap(true);
+            styleWidget(details, "#exerciseDetails { color: #8a8478; font-size: 12px; }");
+            v->addWidget(details);
+            for (auto* l : card->findChildren<QLabel*>())
+                l->setAttribute(Qt::WA_TransparentForMouseEvents);
+            card->clicked = [this, i] { select(i); };
+            card->doubleClicked = [this, i] { pick(i); };
+            // Searchable: title, goal, focus and the facts.
+            haystack_ << QStringList{e.title, e.goal, e.focus, facts.join(' ')}.join(' ');
+            cards_ << card;
+            list->addWidget(card);
+        }
+        list->addStretch(1);
+        scroll->setWidget(host);
+        outer->addWidget(scroll, 1);
+
+        auto* h = new QHBoxLayout;
+        // Scales come in several patterns: pick one for the selected scale.
+        patternLabel_ = new QLabel("Pattern");
+        patternLabel_->setFont(serif(14, false, true));
+        h->addWidget(patternLabel_);
+        pattern_ = new QComboBox;
+        pattern_->setObjectName("exercisePattern");
+        pattern_->setToolTip("How the selected scale is played: up and down, in 3rds, groups of 4 …");
+        for (const auto& pat : scales::patterns())
+            pattern_->addItem(pat.name, pat.about);
+        for (int k = 0; k < pattern_->count(); ++k)
+            pattern_->setItemData(k, scales::patterns()[k].about, Qt::ToolTipRole);
+        connect(pattern_, &QComboBox::currentIndexChanged, this, [this](int p) {
+            if (selected_ < 0 || choices_[selected_].practice.scale < 0)
+                return;
+            setScalePattern(choices_[selected_], p);
+            names_[selected_]->setText(titleHtml(selected_));
+        });
+        h->addWidget(pattern_);
+        h->addStretch(1);
+        auto* cancel = new QPushButton("Cancel");
+        cancel->setProperty("flat", "1");
+        connect(cancel, &QPushButton::clicked, this, &QDialog::reject);
+        h->addWidget(cancel);
+        pickButton_ = new QPushButton(pickText);
+        pickButton_->setObjectName("exercisePick");
+        pickButton_->setMinimumWidth(140);
+        connect(pickButton_, &QPushButton::clicked, this, [this] { pick(selected_); });
+        h->addWidget(pickButton_);
+        outer->addLayout(h);
+
+        select(std::max(0, current));
+        resize(700, 660);
+        search_->setFocus();
+    }
+
+    // The exercise picked (with the pattern chosen, for a scale), or -1.
+    int chosen = -1;
+    Exercise chosenExercise() const { return choices_.value(chosen); }
+
+private:
+    QString titleHtml(int i) const
+    {
+        return QString("<b style='font-size:16px'>%1</b>%2")
+            .arg(choices_[i].title.toHtmlEscaped(), i == current_ ? themed("  <i style='color:#8a8478'>(current)</i>") : QString());
+    }
+
+    void select(int i)
+    {
+        selected_ = i;
+        const bool scale = i >= 0 && choices_[i].practice.scale >= 0;
+        patternLabel_->setVisible(scale);
+        pattern_->setVisible(scale);
+        if (scale) {
+            const QSignalBlocker block(pattern_);
+            pattern_->setCurrentIndex(choices_[i].practice.scalePattern);
+        }
+        for (int k = 0; k < cards_.size(); ++k)
+            styleWidget(cards_[k], QString("#%1 { background: %2; border: 1px solid %3; border-left: 4px solid %4; border-radius: 4px; }"
+                                           "#%1:hover { border-top-color: #b9b09c; border-right-color: #b9b09c; border-bottom-color: #b9b09c; }")
+                                       .arg(cards_[k]->objectName(), k == i ? "#fffdf6" : "#fbf7ec",
+                                            k == i ? "#b83228" : "#d8ceb4", k == i ? "#b83228" : "#d8ceb4"));
+        pickButton_->setEnabled(i >= 0);
+        if (i >= 0)
+            QTimer::singleShot(0, this, [this, i] {
+                if (i < cards_.size())
+                    scroll_->ensureWidgetVisible(cards_[i], 0, 8);
+            });
+    }
+
+    void pick(int i)
+    {
+        if (i < 0 || i >= choices_.size() || cards_[i]->isHidden())
+            return;
+        chosen = i;
+        accept();
+    }
+
+    // Shows the cards matching the focus and every word typed; keeps the selection on a visible card.
+    void filter()
+    {
+        const QStringList words = search_->text().split(' ', Qt::SkipEmptyParts);
+        int firstVisible = -1;
+        for (int i = 0; i < cards_.size(); ++i) {
+            bool show = focus_.isEmpty() || choices_[i].focus == focus_;
+            for (const QString& w : words)
+                show = show && haystack_[i].contains(w, Qt::CaseInsensitive);
+            cards_[i]->setVisible(show);
+            if (show && firstVisible < 0)
+                firstVisible = i;
+        }
+        if (selected_ < 0 || cards_[selected_]->isHidden())
+            select(firstVisible);
+        // Back to the top of the shorter list, then to the selection once it's laid out.
+        scroll_->verticalScrollBar()->setValue(0);
+        QTimer::singleShot(0, this, [this] {
+            if (selected_ >= 0 && !cards_[selected_]->isHidden())
+                scroll_->ensureWidgetVisible(cards_[selected_], 0, 8);
+        });
+    }
+
+    // Up / Down in the search box move through the visible cards.
+    bool eventFilter(QObject* o, QEvent* ev) override
+    {
+        if (o == search_ && ev->type() == QEvent::KeyPress) {
+            const int key = static_cast<QKeyEvent*>(ev)->key();
+            if (key == Qt::Key_Down || key == Qt::Key_Up) {
+                const int step = key == Qt::Key_Down ? 1 : -1;
+                for (int i = selected_ + step; i >= 0 && i < cards_.size(); i += step)
+                    if (!cards_[i]->isHidden()) {
+                        select(i);
+                        break;
+                    }
+                return true;
+            }
+        }
+        return QDialog::eventFilter(o, ev);
+    }
+
+    QVector<Exercise> choices_;
+    QVector<ExerciseCard*> cards_;
+    QVector<QLabel*> names_;
+    QStringList haystack_;
+    QLabel* patternLabel_;
+    QComboBox* pattern_;
+    int current_ = -1;
+    QLineEdit* search_;
+    QScrollArea* scroll_;
+    QPushButton* pickButton_;
+    QString focus_;
+    int selected_ = -1;
+};
+
 // The plan, as an index card: what you'll do today and why. Pick a length from 5 minutes to 2 hours.
 class RoutineDialog : public QDialog {
 public:
@@ -1364,7 +1628,7 @@ public:
         outer->addSpacing(8);
 
         // Long routines have up to 12 exercises, so the list scrolls.
-        auto* scroll = new QScrollArea;
+        auto* scroll = scroll_ = new QScrollArea;
         scroll->setWidgetResizable(true);
         scroll->setFrameShape(QFrame::NoFrame);
         scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -1385,6 +1649,27 @@ public:
             build();
         });
         h->addWidget(shuffle);
+
+        // Add any exercise to the end of the plan, 5 minutes to start with.
+        auto* add = new QPushButton("＋ Add exercise…");
+        add->setObjectName("routineAdd");
+        add->setProperty("flat", "1");
+        add->setToolTip("Choose another exercise to add to the end of the plan");
+        {
+            const PracticeSummary sum = summarize(s_->log().sessions(), QDate::currentDate());
+            QRandomGenerator rng(QRandomGenerator::global()->generate());
+            catalog_ = exerciseCatalog(sum, rng);
+        }
+        connect(add, &QPushButton::clicked, this, [this] {
+            const auto i = choose("Add an exercise", "Add", -1);
+            if (!i)
+                return;
+            plan << *i;
+            showPlan();
+            // Once the new row is laid out, scroll down to it.
+            QTimer::singleShot(0, this, [this] { scroll_->verticalScrollBar()->setValue(scroll_->verticalScrollBar()->maximum()); });
+        });
+        h->addWidget(add);
         h->addStretch(1);
         auto* cancel = new QPushButton("Not now");
         cancel->setProperty("flat", "1");
@@ -1408,14 +1693,10 @@ private:
     // length keeps the plan recognisable; Shuffle picks a new seed.
     void build()
     {
-        while (auto* item = list_->takeAt(0)) {
-            if (item->widget())
-                delete item->widget();
-            delete item;
-        }
         const PracticeSummary sum = summarize(s_->log().sessions(), QDate::currentDate());
         QRandomGenerator rng(seed_);
         plan = buildRoutine(sum, rng, length_->value());
+        key_ = plan.first().practice.key; // the warm-up is in the weakest key
 
         int keys = 0;
         for (int k : sum.weekKeySeconds)
@@ -1425,7 +1706,22 @@ private:
         stats << QString("%1 this week").arg(formatDuration(sum.weekSeconds));
         stats << QString("%1 of 12 keys").arg(keys);
         stats_ = stats.join(" · ");
+        showPlan();
+    }
 
+    // One row per exercise: what and why, − / + for its length, × to take it out.
+    void showPlan()
+    {
+        // Rows go now (not later), so their buttons' names are free for the new rows. A row whose ×
+        // was just clicked is still in its click handler, so it's deleted once that returns.
+        while (auto* item = list_->takeAt(0)) {
+            if (auto* w = item->widget()) {
+                w->hide();
+                w->setParent(nullptr);
+                w->deleteLater();
+            }
+            delete item;
+        }
         for (int i = 0; i < plan.size(); ++i) {
             auto* row = new QFrame;
             row->setObjectName("routineRow");
@@ -1440,13 +1736,13 @@ private:
             text->setWordWrap(true);
             h->addWidget(text, 1);
 
-            // − / + change this exercise's length by 5 minutes.
+            // − / + move this exercise's length to the next multiple of 5 minutes (7 → 10 or 5).
             auto* mins = new QLabel;
             mins->setObjectName(QString("routineMinutes%1").arg(i));
             mins->setMinimumWidth(52);
             mins->setAlignment(Qt::AlignCenter);
             auto step = [this, i, mins](int by) {
-                plan[i].minutes = std::clamp(plan[i].minutes + by, 1, kMaxRoutineMinutes);
+                plan[i].minutes = stepMinutes(plan[i].minutes, by > 0);
                 mins->setText(QString("%1 min").arg(plan[i].minutes));
                 refreshTotal();
             };
@@ -1458,17 +1754,81 @@ private:
                                "QPushButton:hover { border-color: #b83228; color: #b83228; }");
                 b->setFixedSize(28, 26);
                 b->setFocusPolicy(Qt::NoFocus);
-                b->setToolTip(by < 0 ? "5 minutes less" : "5 minutes more");
+                b->setToolTip(by < 0 ? "Less time (in 5-minute steps)" : "More time (in 5-minute steps)");
                 connect(b, &QPushButton::clicked, this, [step, by] { step(by); });
                 h->addWidget(b, 0, Qt::AlignTop);
                 if (by < 0)
                     h->addWidget(mins, 0, Qt::AlignTop);
             }
             mins->setText(QString("%1 min").arg(plan[i].minutes));
+
+            // ✎ puts a different exercise in its place, for the same time.
+            auto* change = new QPushButton("✎");
+            change->setObjectName(QString("routineChange%1").arg(i));
+            styleWidget(change, "QPushButton { background: transparent; color: #8a8478; border: none; padding: 0;"
+                                "  min-width: 26px; max-width: 26px; min-height: 24px; max-height: 24px; font-size: 17px; }"
+                                "QPushButton:hover { color: #b83228; }");
+            change->setFixedSize(28, 26);
+            change->setFocusPolicy(Qt::NoFocus);
+            change->setToolTip("Swap this for a different exercise (keeps its time)");
+            connect(change, &QPushButton::clicked, this, [this, i] {
+                if (i >= plan.size())
+                    return;
+                const auto k = choose(QString("Change exercise %1").arg(i + 1), "Use this", i);
+                if (!k)
+                    return;
+                const int minutes = plan[i].minutes;
+                plan[i] = *k;
+                plan[i].minutes = minutes;
+                showPlan();
+            });
+            h->addSpacing(4);
+            h->addWidget(change, 0, Qt::AlignTop);
+
+            auto* remove = new QPushButton("×");
+            remove->setObjectName(QString("routineRemove%1").arg(i));
+            styleWidget(remove, "QPushButton { background: transparent; color: #8a8478; border: none; padding: 0;"
+                                "  min-width: 26px; max-width: 26px; min-height: 24px; max-height: 24px; font-size: 18px; }"
+                                "QPushButton:hover { color: #b83228; }"
+                                "QPushButton:disabled { color: transparent; }");
+            remove->setFixedSize(28, 26);
+            remove->setFocusPolicy(Qt::NoFocus);
+            remove->setToolTip("Take this exercise out of today's plan");
+            remove->setEnabled(plan.size() > 1); // keep at least one
+            connect(remove, &QPushButton::clicked, this, [this, i] {
+                if (plan.size() <= 1 || i >= plan.size())
+                    return;
+                plan.remove(i);
+                showPlan();
+            });
+            h->addWidget(remove, 0, Qt::AlignTop);
             list_->addWidget(row);
         }
         list_->addStretch(1);
         refreshTotal();
+    }
+
+    // Opens the exercise picker. When changing plan[current], that exercise is offered as it is now
+    // (same progression, key and goal) in place of its kind in the catalogue, marked "current".
+    std::optional<Exercise> choose(const QString& heading, const QString& pickText, int current)
+    {
+        QVector<Exercise> choices = catalog_;
+        int mark = -1;
+        if (current >= 0 && current < plan.size()) {
+            for (int k = 0; k < choices.size() && mark < 0; ++k)
+                if (choices[k].id == plan[current].id) {
+                    choices[k] = plan[current];
+                    mark = k;
+                }
+            if (mark < 0) // not in the catalogue: offer it first
+                choices.prepend(plan[current]), mark = 0;
+        }
+        ExercisePicker picker(choices, [this](int pc) { return s_->note(pc); }, heading, pickText, mark, this);
+        if (picker.exec() != QDialog::Accepted)
+            return std::nullopt;
+        Exercise e = picker.chosenExercise();
+        e.minutes = 5;
+        return e;
     }
 
     // The total follows the per-exercise minutes.
@@ -1479,7 +1839,7 @@ private:
             total += e.minutes;
         sub_->setText(QString("%1 of practice around %2, your least-practised key.   %3")
                           .arg(formatMinutes(total))
-                          .arg(s_->note(plan.first().practice.key))
+                          .arg(s_->note(key_))
                           .arg(stats_));
         start_->setText(QString("Start  (%1)").arg(formatMinutes(total)));
     }
@@ -1488,8 +1848,11 @@ private:
     QSpinBox* length_;
     QLabel* sub_;
     QVBoxLayout* list_;
+    QScrollArea* scroll_;
     QPushButton* start_;
     QString stats_;
+    int key_ = 0;
+    QVector<Exercise> catalog_;
     quint32 seed_ = QRandomGenerator::global()->generate();
 };
 

@@ -1,5 +1,7 @@
 // Offscreen tests for the lead-sheet window: plays, writes the chart, runs a routine, keeps settings.
 // Set IMPROV_SCREENSHOT_DIR to save screenshots.
+#include <algorithm>
+
 #include <QtTest>
 #include <QAbstractItemView>
 #include <QCheckBox>
@@ -8,6 +10,7 @@
 #include <QAbstractSpinBox>
 #include <QLabel>
 #include <QListWidget>
+#include <QMenu>
 #include <QTabWidget>
 #include <QTimer>
 #include <QLineEdit>
@@ -21,6 +24,7 @@
 #include "designs/routine.h"
 #include "designs/session.h"
 #include "generator.h"
+#include "progressions.h"
 #include "scales.h"
 #include "theory.h"
 #include "setlist.h"
@@ -590,6 +594,43 @@ private slots:
             busy.weekMaterialSeconds.remove("Lydian scale");
             QCOMPARE(designs::buildRoutine(busy, rng, 30)[2].practice.scale, scales::indexOf("lydian"));
         }
+        // The catalogue for "Add exercise": one of each, 5 minutes apiece, every title different.
+        {
+            const auto cat = designs::exerciseCatalog(sum, rng);
+            QVERIFY(cat.size() >= 10);
+            QSet<QString> titles, ids;
+            for (const auto& e : cat) {
+                QCOMPARE(e.minutes, 5);
+                QVERIFY(!e.focus.isEmpty());
+                QVERIFY(!designs::describeExercise(e, [](int pc) { return QString::number(pc); }).isEmpty());
+                titles.insert(e.title);
+                ids.insert(e.id);
+            }
+            QCOMPARE(titles.size(), cat.size());
+            QCOMPARE(ids.size(), cat.size());
+            // Exhaustive: every scale, and round the keys with every progression and form.
+            for (const auto& sc : scales::all())
+                QVERIFY2(ids.contains("scales:" + sc.id), qPrintable(sc.name));
+            for (const auto& t : progressionTemplates())
+                QVERIFY2(ids.contains("round-the-keys:" + t.name), qPrintable(t.name));
+            // A scale's pattern can be changed, and its title follows.
+            auto dorian = *std::find_if(cat.begin(), cat.end(), [](const auto& e) { return e.id == "scales:dorian"; });
+            designs::setScalePattern(dorian, 1);
+            QCOMPARE(dorian.practice.scalePattern, 1);
+            QCOMPARE(dorian.title, "Scales: Dorian, " + scales::patterns()[1].name.toLower());
+            // Every exercise a routine uses is one the picker offers.
+            for (const auto& e : designs::buildRoutine(sum, rng, 120))
+                QVERIFY(ids.contains(e.id));
+        }
+        // − / + snap to multiples of 5 minutes.
+        QCOMPARE(designs::stepMinutes(7, true), 10);
+        QCOMPARE(designs::stepMinutes(10, true), 15);
+        QCOMPARE(designs::stepMinutes(7, false), 5);
+        QCOMPARE(designs::stepMinutes(10, false), 5);
+        QCOMPARE(designs::stepMinutes(5, false), 5);
+        QCOMPARE(designs::stepMinutes(3, false), 3);
+        QCOMPARE(designs::stepMinutes(3, true), 5);
+        QCOMPARE(designs::stepMinutes(designs::kMaxRoutineMinutes, true), designs::kMaxRoutineMinutes);
         QCOMPARE(designs::formatMinutes(90), QString("1 h 30 min"));
         QCOMPARE(designs::formatMinutes(120), QString("2 h"));
 
@@ -612,20 +653,152 @@ private slots:
                 QCOMPARE(len->window()->findChildren<QLabel*>().size() >= 10 + 3, true);
                 shot(len->window(), "routine-60");
 
-                // − / + adjust each exercise by 5 minutes; the total follows.
+                // − / + step each exercise to the next multiple of 5 minutes; the total follows.
                 auto* dlg = len->window();
-                auto* mins0 = dlg->findChild<QLabel*>("routineMinutes0");
-                const int m0 = mins0->text().split(' ').first().toInt();
+                auto minutesOf = [dlg](int row) {
+                    return dlg->findChild<QLabel*>(QString("routineMinutes%1").arg(row))->text().split(' ').first().toInt();
+                };
+                auto totalMinutes = [&] {
+                    int t = 0;
+                    for (int r = 0; dlg->findChild<QLabel*>(QString("routineMinutes%1").arg(r)); ++r)
+                        t += minutesOf(r);
+                    return t;
+                };
+                const int m0 = minutesOf(0);
                 dlg->findChild<QPushButton*>("routineMore0")->click();
+                QCOMPARE(minutesOf(0), designs::stepMinutes(m0, true));
+                QCOMPARE(minutesOf(0) % 5, 0);
                 dlg->findChild<QPushButton*>("routineMore0")->click();
-                QCOMPARE(mins0->text(), QString("%1 min").arg(m0 + 10));
-                QCOMPARE(start->text(), QString("Start  (1 h 10 min)"));
-                dlg->findChild<QPushButton*>("routineLess1")->click();
-                QCOMPARE(start->text(), QString("Start  (1 h 5 min)"));
-                for (int k = 0; k < 30; ++k) // never below a minute
+                QCOMPARE(minutesOf(0), designs::stepMinutes(m0, true) + 5);
+                QCOMPARE(start->text(), QString("Start  (%1)").arg(designs::formatMinutes(totalMinutes())));
+                for (int k = 0; k < 30; ++k) // never below 5 minutes
                     dlg->findChild<QPushButton*>("routineLess1")->click();
-                QCOMPARE(dlg->findChild<QLabel*>("routineMinutes1")->text(), QString("1 min"));
+                QCOMPARE(minutesOf(1), 5);
+                QCOMPARE(start->text(), QString("Start  (%1)").arg(designs::formatMinutes(totalMinutes())));
                 shot(dlg, "routine-adjusted");
+
+                // × takes an exercise out; the total follows and the rows renumber.
+                const int rows = dlg->findChildren<QFrame*>("routineRow").size();
+                const QString before = start->text();
+                const QString second = dlg->findChild<QLabel*>("routineMinutes1")->text();
+                dlg->findChild<QPushButton*>("routineRemove0")->click();
+                QCOMPARE(dlg->findChildren<QFrame*>("routineRow").size(), rows - 1);
+                QCOMPARE(dlg->findChild<QLabel*>("routineMinutes0")->text(), second);
+                QVERIFY(start->text() != before);
+                QVERIFY(!dlg->findChild<QPushButton*>(QString("routineRemove%1").arg(rows - 1)));
+
+                // ＋ opens the picker: search, filter by focus, pick. The pick goes on the end, 5 minutes to start with.
+                QTimer::singleShot(200, dlg, [this] {
+                    for (auto* top : QApplication::topLevelWidgets()) {
+                        if (top->objectName() != "exercisePicker" || !top->isVisible())
+                            continue;
+                        auto* search = top->findChild<QLineEdit*>("exerciseSearch");
+                        auto visible = [top] {
+                            int n = 0;
+                            for (auto* c : top->findChildren<QFrame*>(QRegularExpression("^exerciseChoice\\d+$")))
+                                n += c->isVisibleTo(top);
+                            return n;
+                        };
+                        const int all = visible();
+                        QVERIFY(all >= 10);
+                        // Every card says what you'll hear.
+                        QVERIFY(top->findChild<QLabel*>("exerciseDetails")->text().contains("BPM"));
+                        top->findChild<QPushButton*>("exerciseFocusTime")->click();
+                        QVERIFY(visible() > 0 && visible() < all);
+                        shot(top, "routine-picker-time");
+                        top->findChild<QPushButton*>("exerciseFocusAll")->click();
+                        search->setText("7/8");
+                        QCOMPARE(visible(), 1);
+                        search->setText("no such exercise at all");
+                        QCOMPARE(visible(), 0);
+                        QVERIFY(!top->findChild<QPushButton*>("exercisePick")->isEnabled());
+                        search->setText("dealer");
+                        QCOMPARE(visible(), 1);
+                        QTest::keyClick(search, Qt::Key_Return);
+                        return;
+                    }
+                    QFAIL("no exercise picker");
+                });
+                dlg->findChild<QPushButton*>("routineAdd")->click();
+                QCOMPARE(dlg->findChildren<QFrame*>("routineRow").size(), rows);
+                QCOMPARE(dlg->findChild<QLabel*>(QString("routineMinutes%1").arg(rows - 1))->text(), QString("5 min"));
+                QTest::qWait(100);
+                shot(dlg, "routine-edited");
+
+                // ⇄ swaps an exercise for another and keeps its time.
+                const QString keep = dlg->findChild<QLabel*>("routineMinutes0")->text();
+                QTimer::singleShot(200, dlg, [this] {
+                    for (auto* top : QApplication::topLevelWidgets()) {
+                        if (top->objectName() != "exercisePicker" || !top->isVisible())
+                            continue;
+                        shot(top, "routine-picker-change");
+                        bool current = false; // the exercise being changed is offered as it is, marked
+                        for (auto* l : top->findChildren<QLabel*>())
+                            current = current || l->text().contains("(current)");
+                        QVERIFY(current);
+                        top->findChild<QLineEdit*>("exerciseSearch")->setText("waltz");
+                        top->findChild<QPushButton*>("exercisePick")->click();
+                        return;
+                    }
+                    QFAIL("no exercise picker");
+                });
+                dlg->findChild<QPushButton*>("routineChange0")->click();
+                QCOMPARE(dlg->findChildren<QFrame*>("routineRow").size(), rows);
+                QCOMPARE(dlg->findChild<QLabel*>("routineMinutes0")->text(), keep);
+                bool waltz = false;
+                for (auto* l : dlg->findChildren<QLabel*>())
+                    waltz = waltz || l->text().contains("Waltz: turnaround in 3/4");
+                QVERIFY(waltz);
+
+                // Cancel leaves the plan alone.
+                const QString total = start->text();
+                QTimer::singleShot(200, dlg, [this] {
+                    for (auto* top : QApplication::topLevelWidgets())
+                        if (top->objectName() == "exercisePicker" && top->isVisible())
+                            static_cast<QDialog*>(top)->reject();
+                });
+                dlg->findChild<QPushButton*>("routineChange1")->click();
+                QCOMPARE(start->text(), total);
+
+                // Every scale is offered, each with a choice of pattern.
+                QTimer::singleShot(200, dlg, [this] {
+                    for (auto* top : QApplication::topLevelWidgets()) {
+                        if (top->objectName() != "exercisePicker" || !top->isVisible())
+                            continue;
+                        auto visible = [top] {
+                            QVector<QFrame*> v;
+                            for (auto* c : top->findChildren<QFrame*>(QRegularExpression("^exerciseChoice\\d+$")))
+                                if (c->isVisibleTo(top))
+                                    v << c;
+                            return v;
+                        };
+                        auto* pattern = top->findChild<QComboBox*>("exercisePattern");
+                        top->findChild<QPushButton*>("exerciseFocusScales")->click();
+                        QCOMPARE(visible().size(), int(scales::all().size()));
+                        QVERIFY(pattern->isVisibleTo(top));
+                        top->findChild<QLineEdit*>("exerciseSearch")->setText("Scales: Dorian,");
+                        QCOMPARE(visible().size(), 1);
+                        pattern->setCurrentIndex(1);
+                        QTest::qWait(100);
+                        shot(top, "routine-picker-scales");
+                        top->findChild<QPushButton*>("exercisePick")->click();
+                        return;
+                    }
+                    QFAIL("no exercise picker");
+                });
+                dlg->findChild<QPushButton*>("routineAdd")->click();
+                {
+                    bool dorian = false;
+                    for (auto* l : dlg->findChildren<QLabel*>())
+                        dorian = dorian || l->text().contains("Scales: Dorian, " + scales::patterns()[1].name.toLower());
+                    QVERIFY(dorian);
+                }
+
+                // Down to one exercise, which can't be removed.
+                while (dlg->findChildren<QFrame*>("routineRow").size() > 1)
+                    dlg->findChild<QPushButton*>("routineRemove0")->click();
+                QVERIFY(!dlg->findChild<QPushButton*>("routineRemove0")->isEnabled());
+                QVERIFY(start->text().startsWith("Start  (5 min)"));
                 return;
             }
         });
