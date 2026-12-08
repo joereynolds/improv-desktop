@@ -6,9 +6,10 @@
 
 class KeyCoverageWidget;
 class QLabel;
-class QTableWidget;
+class QTreeWidget;
 
-// Practice history: weekly summary, streak, which keys you've covered (and avoided), and a session list.
+// Practice history: weekly summary, streak, which keys you've covered (and avoided), and sessions grouped by day
+// (expand a day to see its sessions).
 class HistoryDialog : public QDialog {
     Q_OBJECT
 public:
@@ -22,7 +23,7 @@ private:
     QLabel* summary_;
     QLabel* keysNote_;
     KeyCoverageWidget* keys_;
-    QTableWidget* table_;
+    QTreeWidget* tree_;
     int transpose_ = 0;
     bool sharps_ = false;
 };

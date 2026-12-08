@@ -1,11 +1,15 @@
 #include "historydialog.h"
 
+#include <algorithm>
+
 #include <QDialogButtonBox>
 #include <QHeaderView>
 #include <QLabel>
 #include <QMessageBox>
 #include <QPushButton>
-#include <QTableWidget>
+#include <QMap>
+#include <QSet>
+#include <QTreeWidget>
 #include <QVBoxLayout>
 
 #include "keycoveragewidget.h"
@@ -31,15 +35,24 @@ HistoryDialog::HistoryDialog(PracticeLog* log, QWidget* parent) : QDialog(parent
     keysNote_->setStyleSheet("color: #9aa0a8;");
     v->addWidget(keysNote_);
 
-    table_ = new QTableWidget(0, 6);
-    table_->setHorizontalHeaderLabels({"When", "Length", "Mode", "What", "Tempo", "Keys"});
-    table_->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
-    table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
-    table_->verticalHeader()->hide();
-    table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    table_->setSelectionBehavior(QAbstractItemView::SelectRows);
-    table_->setAlternatingRowColors(true);
-    v->addWidget(table_, 1);
+    tree_ = new QTreeWidget;
+    tree_->setColumnCount(6);
+    tree_->setHeaderLabels({"When", "Length", "Mode", "What", "Tempo", "Keys"});
+    tree_->header()->setSectionResizeMode(QHeaderView::ResizeToContents);
+    tree_->header()->setSectionResizeMode(3, QHeaderView::Stretch);
+    tree_->header()->setStretchLastSection(false);
+    tree_->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    tree_->setSelectionBehavior(QAbstractItemView::SelectRows);
+    tree_->setAlternatingRowColors(true);
+    tree_->setUniformRowHeights(true);
+    tree_->setExpandsOnDoubleClick(false);
+    tree_->setToolTip("Click a day to see its sessions.");
+    // A single click on a day opens or closes it.
+    connect(tree_, &QTreeWidget::itemClicked, this, [](QTreeWidgetItem* item, int) {
+        if (item->childCount() > 0)
+            item->setExpanded(!item->isExpanded());
+    });
+    v->addWidget(tree_, 1);
 
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close);
     auto* clear = buttons->addButton("Clear history…", QDialogButtonBox::ResetRole);
@@ -96,20 +109,63 @@ void HistoryDialog::refresh(int transpose, bool sharps)
         keysNote_->setText("Not touched this week: " + untouched.join(", ") +
                            ". Try a cycled mode to get round them.");
 
-    table_->setRowCount(0);
-    for (int i = int(sessions.size()) - 1; i >= 0; --i) { // newest first
-        const PracticeSession& s = sessions[i];
-        const int row = table_->rowCount();
-        table_->insertRow(row);
-        QStringList keyNames;
-        for (int k : s.keys)
-            keyNames << theory::noteName(k + transpose, sharps);
-        const QString tempo = s.bpmStart == s.bpmEnd || s.bpmEnd == 0 ? QString::number(s.bpmStart)
-                                                                      : QString("%1→%2").arg(s.bpmStart).arg(s.bpmEnd);
-        const QStringList cells{s.start.toLocalTime().toString("ddd d MMM, HH:mm"), formatDuration(s.seconds), s.mode,
-                                s.material + (s.meter.isEmpty() || s.meter == "4/4" ? "" : "  (" + s.meter + ")"),
-                                tempo, keyNames.join(" ")};
-        for (int c = 0; c < cells.size(); ++c)
-            table_->setItem(row, c, new QTableWidgetItem(cells[c]));
+    tree_->clear();
+    const auto keyList = [&](const QVector<int>& keys) {
+        QStringList names;
+        for (int k : keys)
+            names << theory::noteName(k + transpose, sharps);
+        return names.join(" ");
+    };
+
+    // Group by local date, newest day first; sessions within a day newest first.
+    QMap<QDate, QVector<int>> byDay;
+    for (int i = int(sessions.size()) - 1; i >= 0; --i)
+        byDay[sessions[i].start.toLocalTime().date()].append(i);
+
+    const QDate today = QDate::currentDate();
+    QFont bold = tree_->font();
+    bold.setBold(true);
+    for (auto it = byDay.constEnd(); it != byDay.constBegin();) {
+        --it;
+        const QDate day = it.key();
+        int total = 0;
+        QStringList modes, materials;
+        QVector<int> keys;
+        for (int i : it.value()) {
+            const PracticeSession& s = sessions[i];
+            total += s.seconds;
+            if (!s.mode.isEmpty() && !modes.contains(s.mode))
+                modes << s.mode;
+            if (!s.material.isEmpty() && !materials.contains(s.material))
+                materials << s.material;
+            for (int k : s.keys)
+                if (!keys.contains(k))
+                    keys << k;
+        }
+        std::sort(keys.begin(), keys.end());
+
+        QString label = day == today ? "Today" : day == today.addDays(-1) ? "Yesterday" : day.toString("ddd d MMM");
+        if (day.year() != today.year())
+            label += day.toString(" yyyy");
+        const int n = int(it.value().size());
+        auto* dayItem = new QTreeWidgetItem(tree_, {label, formatDuration(total),
+                                                    QString("%1 session%2").arg(n).arg(n == 1 ? "" : "s"),
+                                                    materials.join(", "), QString(), keyList(keys)});
+        dayItem->setFont(0, bold); // date and total stand out; the rest stays readable
+        dayItem->setFont(1, bold);
+        dayItem->setToolTip(2, modes.join(", "));
+        dayItem->setToolTip(3, materials.join("\n"));
+
+        for (int i : it.value()) {
+            const PracticeSession& s = sessions[i];
+            const QString tempo = s.bpmStart == s.bpmEnd || s.bpmEnd == 0
+                                      ? QString::number(s.bpmStart)
+                                      : QString("%1→%2").arg(s.bpmStart).arg(s.bpmEnd);
+            const QString what = s.material + (s.meter.isEmpty() || s.meter == "4/4" ? "" : "  (" + s.meter + ")");
+            auto* item = new QTreeWidgetItem(dayItem, {s.start.toLocalTime().toString("HH:mm"),
+                                                       formatDuration(s.seconds), s.mode, what, tempo,
+                                                       keyList(s.keys)});
+            item->setToolTip(3, what);
+        }
     }
 }
