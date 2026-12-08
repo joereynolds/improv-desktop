@@ -1,0 +1,9 @@
+title: Nature Boy
+composer: eden ahbez
+key: Em
+tempo: 120
+time: 3/4
+feel: Waltz
+
+A: Em | Am7 | Em | Am7 | Em | % | % | Am7 | % | % | Em | % | F#7b9 | % | B7b9 | % |
+A: Em | Am7 | Em | Am7 | Em7 | % | % | Am7 | % | % | Em | % | F#7b9 | B7b9 | Em | % |

@@ -1,0 +1,9 @@
+title: Night Dreamer
+composer: Wayne Shorter
+key: Gm
+tempo: 170
+time: 3/4
+feel: Waltz
+
+A: Gm7 Gm7 Bb7 | Ebmaj7 Ebmaj7 D7 | Gm7 Gm7 Bb7 | Ebmaj7 Ebmaj7 D7 | Gm7 Gm7 Bb7 | Ebmaj7 Ebmaj7 D7 | Ebm7 | Ab7 |
+B: E7sus4 | % | F7sus4 | % | Gm7 Gm7 Bb7 | Ebmaj7 Ebmaj7 D7 | Gm7 Gm7 Bb7 | Ebmaj7 Ebmaj7 D7 |

@@ -1,0 +1,10 @@
+title: Dindi
+composer: Antonio Carlos Jobim
+key: Eb
+tempo: 120
+feel: Bossa
+
+A: Ebmaj7 | Dbmaj7 | Ebmaj7 | Bbm7 Eb7 | Abmaj7 | Db7#11 | Ebmaj7 | Bbm7 |
+A: Ebmaj7 | Dbmaj7 | Ebmaj7 | Bbm7 Eb7 | Abmaj7 | Db7#11 | Ebmaj7 | Am7b5 D7alt |
+B: Gm7 | Ebm7 Ab7 | Gm7 Ab7 | Gm7 C7b9 | Fm | Dbm7 Gb7 | Fm Gb7 | Fm7 Bb7 |
+A: Ebmaj7 | Dbmaj7 | Ebmaj7 | Bbm7 Eb7 | Abmaj7 | Db7#11 | Ebmaj7 | Bbm7 |

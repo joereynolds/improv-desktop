@@ -1,0 +1,11 @@
+title: I'm a Fool to Want You
+composer: Joel Herron, Frank Sinatra, Jack Wolf
+key: Fm
+tempo: 60
+feel: Ballad
+
+A: Fm7 | Fm7 F7alt | Bbm7 | % | Bbm7 Eb7 | Abm7 Db7 | Gm7b5 | C7alt |
+A: Fm7 | Fm7 F7alt | Bbm7 | % | Bbm7 Eb7 | Abm7 Db7 | Gm7b5 C7alt | Fm7 |
+B: Bbm7 | Eb7 | Abmaj7 | F7 | Bbm7 | Eb7 | Abmaj7 | % |
+C: Gm7b5 | C7alt | Fm7 | % | Abm7 | Db7 | Gm7b5 | C7alt |
+A: Fm7 | Fm7 F7alt | Bbm7 | % | Bbm7 Eb7 | Abm7 Db7 | Bbm7 | Gm7b5 C7alt | Fm7 | Gm7b5 C7alt |

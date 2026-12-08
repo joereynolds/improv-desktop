@@ -1,0 +1,10 @@
+title: Inchworm
+composer: Frank Loesser
+key: F
+tempo: 150
+time: 3/4
+feel: Waltz
+
+A: F | Eb | F | Eb | F F F7 | Bbmaj7 Bbmaj7 Bbm6 | F F G7 | C7 |
+A: F | Eb | F | Eb | F F F7 | Bbmaj7 Bbmaj7 Bbm6 | F6 F6 C7b9 | F |
+Solos: F9 | Eb9 | F9 | Eb9 |

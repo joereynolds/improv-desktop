@@ -1,0 +1,10 @@
+title: Oh, Lady Be Good!
+composer: George Gershwin
+key: G
+tempo: 200
+feel: Swing
+
+A: G | C9 | G | G#dim7 | Am7 | D7 | G G#dim7 | Am7 D7 |
+A: G | C9 | G | G#dim7 | Am7 | D7 | G | Dm7 G7 |
+B: C | D7 | G | % | Em | A9 | Am7 | D7 |
+A: G | C9 | G | G#dim7 | Am7 | D7 | G | Am7 D7 |

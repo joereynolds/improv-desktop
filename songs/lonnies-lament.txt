@@ -1,0 +1,9 @@
+title: Lonnie's Lament
+composer: John Coltrane
+key: Cm
+tempo: 66
+feel: Ballad
+
+# Solos are on Cm7.
+A: Cm7 Dm7 | Ebmaj7 Dm7 | Cm7 Dm7 | Ebmaj7 Dm7 | Cm7 Dm7 | Ebmaj7 Dm7 | Cm7 Dm7 | Ebmaj7 Dm7 |
+B: Cm7 Bb7 | Ebmaj7 Abmaj7 | Ab7 A7 | Ab7 G7alt | Cm7 Dm7 | Ebmaj7 Ebmaj7 Gm7 G7 | Cm7 Dm7 | Ebmaj7 Dm7 |

@@ -1,0 +1,10 @@
+title: It Had to Be You
+composer: Isham Jones
+key: G
+tempo: 160
+feel: Swing
+
+A: G D7alt | G | E7 | % | A7 | % | % | % |
+   D7 | Ebdim7 | Em | % | A7 | % | D7 Eb7#11 | D7 D7alt |
+B: G D7alt | G | E7 | % | A7 | % | % | Em |
+   Am7 | Adim7 D7 | G B7 | Em Gdim7 | D7 Gdim7 | D7 | G G Gdim7 Cm6 | D7 D7alt |

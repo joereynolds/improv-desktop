@@ -1,0 +1,10 @@
+title: Afternoon in Paris
+composer: John Lewis
+key: C
+tempo: 160
+feel: Swing
+
+A: Cmaj7 | Cm7 F7 | Bbmaj7 | Bbm7 Eb7 | Abmaj7 | Dm7 G7b9 | Cmaj7 | Dm7 G7 |
+A: Cmaj7 | Cm7 F7 | Bbmaj7 | Bbm7 Eb7 | Abmaj7 | Dm7 G7b9 | Cmaj7 | % |
+B: Dm7 | G7 | Cmaj7/E | A7 | Dm7 | G7 | Cmaj7 | Dm7 G7 |
+A: Cmaj7 | Cm7 F7 | Bbmaj7 | Bbm7 Eb7 | Abmaj7 | Dm7 G7b9 | Cmaj7 | Dm7 G7 |

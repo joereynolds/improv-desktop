@@ -1,0 +1,10 @@
+title: Ana Maria
+composer: Wayne Shorter
+key: G
+tempo: 150
+feel: Bossa
+
+# Intro and interlude: G Phrygian vamp.
+A: Gmaj7 | Cm7/G | G7sus4 | Cm7/G | Db/F | Gbmaj7#11 | Abm7 | Bb/Eb |
+B: Gm7 | C7sus4 | D/C | C7sus4 | Ab/C Bb/C | Ab/C | Gm7 | % | % | % |
+C: Gmaj7 | G7sus4 | F7sus4 C/E | Eb7sus4 | Dmaj7 F7 | Bbm7 | Abm7 | Bb/Ab |

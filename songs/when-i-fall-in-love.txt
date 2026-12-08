@@ -1,0 +1,10 @@
+title: When I Fall in Love
+composer: Victor Young
+key: Eb
+tempo: 60
+feel: Ballad
+
+A: Ebmaj7 C7alt | Fm7 Bb7 | Ebmaj7 Ab7 Db7 C7 | F7alt Bb7 | Ebmaj7 Ab7 | Db7 C7 | F7 B9 | Bb7 |
+   Ebmaj7 A7 | Abmaj7 Db7 | Gm7 Abmaj7 | Gm7b5 C7alt | Fm7 D7alt | Db7 C7 | Fm7 C7alt | Fm7 Bb7 |
+A: Ebmaj7 C7alt | Fm7 Bb7 | Ebmaj7 Ab7 Db7 C7 | F7alt Bb7 | Ebmaj7 Ab7 | Db7 C7 | F7 B9 | Bb7 |
+   Ebmaj7 A7alt | Abmaj7 D9 | Gm7 C7alt | Fm7 Db7 | Ebmaj7 Ab7 Db7 C7 | B7 Bb7 | Eb6 | Fm7 Bb7 |

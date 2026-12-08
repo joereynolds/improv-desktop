@@ -1,0 +1,10 @@
+title: Seven Come Eleven
+composer: Benny Goodman, Charlie Christian
+key: Ab
+tempo: 220
+feel: Swing
+
+A: Ab6 | % | % | % | % | % | % | % |
+A: Ab6 | % | % | % | % | % | % | % |
+B: G7 | % | C7 | % | F7 | % | Bb7 | Eb7 |
+A: Ab6 | % | % | % | % | % | % | % |

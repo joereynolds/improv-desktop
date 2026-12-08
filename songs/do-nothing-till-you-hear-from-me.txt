@@ -1,0 +1,10 @@
+title: Do Nothing Till You Hear from Me
+composer: Duke Ellington
+key: G
+tempo: 120
+feel: Swing
+
+A: Gmaj7 | Dm7 G7 | Cmaj7 | F7#11 | E7#9 Am7 | D7 | Gmaj7 | Am7 D7 |
+A: Gmaj7 | Dm7 G7 | Cmaj7 | F7#11 | E7#9 Am7 | D7 | Gmaj7 | Fm7 Bb7 |
+B: Ebmaj7 Fm7/Bb | Ebmaj7 Fm7/Bb | Ebmaj7 Fm7/Bb | Ebmaj7 Fm7/Bb | Gmaj7 Am7 | Bm7 E7 | A7 | Am7 D7 |
+A: Gmaj7 | Dm7 G7 | Cmaj7 | F7 | E7#9 Am7 | D7 | Gmaj7 Em7 | Am7 D7 |

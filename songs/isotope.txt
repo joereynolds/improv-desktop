@@ -1,0 +1,10 @@
+title: Isotope
+composer: Joe Henderson
+key: C
+tempo: 180
+feel: Swing
+
+# Solos are on a C blues, with C7 A7 | Gb7 Eb7 as the turnaround.
+C7 | Eb | Db7 C7 | E7 |
+F7 | Eb7 B7 | C7 | A7sus4 |
+Ab7sus4 | G7sus4 | C7 | A7 A7 Gb7 Eb7 |

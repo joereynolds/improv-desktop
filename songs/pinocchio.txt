@@ -1,0 +1,8 @@
+title: Pinocchio
+composer: Wayne Shorter
+key: Ab
+tempo: 240
+feel: Swing
+
+A: Ab9 | Ab9 G9 | Gb9 | Gb9 G9 | Gb7alt | % | F7b9 | % | Gb7alt |
+B: F9 A9 | Ab9 | % | Db9 | Gb7alt | F7#11 | Gb9 | Bb7alt | % |

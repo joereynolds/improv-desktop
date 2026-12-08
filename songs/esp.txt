@@ -1,10 +1,10 @@
 title: E.S.P.
 composer: Wayne Shorter
 key: F
-tempo: 240
+tempo: 260
 feel: Swing
 
-A: E7alt | % | Fmaj7 | % | Eb7alt | % | Ebmaj7 | % |
-B: D7alt | Eb7#11 | E7#9 | Fmaj7 Eb7 | Dm7 | G7 | Gm7 | F#7 |
-A: E7alt | % | Fmaj7 | % | Eb7alt | % | Ebmaj7 | % |
-C: D7alt | Eb7#11 | E7#9 | Fmaj7 Eb7 | Db7#11 | C7 | Db7 Gb7 | F7 |
+A: E7alt | % | Fmaj7 | % | E7alt | % | Ebmaj7 | % |
+   D7alt | Eb7#11 | E7#9 | Fmaj7 Eb7 | Dm7 | G7 | Gm7 | F#7 |
+A: E7alt | % | Fmaj7 | % | E7alt | % | Ebmaj7 | % |
+   D7alt | Eb7#11 | E7#9 | Fmaj7 Eb7 | Db7#11 | C7 | Db7 Gb7 | Fmaj7 |

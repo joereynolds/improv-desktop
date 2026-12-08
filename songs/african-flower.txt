@@ -1,0 +1,11 @@
+title: African Flower
+composer: Duke Ellington
+key: Ebm
+tempo: 120
+feel: Straight 8s
+
+A: Ebm7 | % | % | % | Abm7 | Gbm7 | Ebm7 | % | Bbm7 | % | Ebm7 | % |
+A: Ebm7 | % | % | % | Abm7 | Gbm7 | Ebm7 | % | Bbm7 | % | Ebm7 | % |
+B: Gbmaj7 | Gbmaj7 Gb7 | Cb7 | % | Gbmaj7 | % | Gb7#11 | % |
+   Ab7 | % | Gbm7 | Ebm7 | D7 | Bb7 | Ebm7 | % |
+A: Ebm7 | % | % | % | Abm7 | Gbm7 | Ebm7 | % | Bbm7 | % | Ebm7 | % |

@@ -1,0 +1,10 @@
+title: Israel
+composer: John Carisi
+key: Dm
+tempo: 160
+feel: Swing
+
+# 12-bar minor blues.
+Dm | Bb/D | Dm6 | D7b9 |
+Gm Eb/G | Gm6 A7alt | Dmaj7 | Fmaj7 |
+Bbmaj7 | A7 | Dm F7 | Bb7 A7 |

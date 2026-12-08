@@ -1,0 +1,10 @@
+title: Lament
+composer: J.J. Johnson
+key: F
+tempo: 66
+feel: Ballad
+
+A: Fm | Ebm7 Ab7 | Dbmaj7 | Gm7 C7 | F | Am7b5 D7 | Gm7 | Em7b5 A7 |
+B: Dm Dm C7 Bbm6 | Am7 Dm7 | Gm7 | Em7b5 A7 | Dm | Ebm7 Ab7 | Dbmaj7 | Gm7b5 C7#9 |
+A: Fm | Ebm7 Ab7 | Dbmaj7 | Gm7 C7 | F | Am7b5 D7 | Gm7 | Em7b5 A7 |
+Coda: Dm Dm C7 Bbm7 | Am7 Dm7 | Bm7b5 | Bbm7 Eb7 | F Dm7 | Db7 C7 | F | Gm7b5 C7b9 |

@@ -1,0 +1,10 @@
+title: Bouncing with Bud
+composer: Bud Powell
+key: Bb
+tempo: 220
+feel: Swing
+
+A: Bbmaj7 Gm7 | Cm7 Ab7 | Dm7 G7 | Cm7 D7 | Gm | C#dim7 | Cm7 F7 | Bbmaj7 B7 |
+   Bbmaj7 Gm7 | Cm7 Ab7 | Dm7 G7 | Cm7 D7 | Gm | C#dim7 | Cm7 F7 | Bbmaj7 |
+B: Gm | % | Ab7 | D7alt | G7#11 | Gb7 | Cm7 | F7alt |
+A: Bbmaj7 Gm7 | Cm7 Ab7 | Dm7 G7 | Cm7 D7 | Gm7 | C#dim7 | Cm7 F7 | Bb |

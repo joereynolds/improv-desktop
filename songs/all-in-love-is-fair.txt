@@ -1,0 +1,11 @@
+title: All in Love Is Fair
+composer: Stevie Wonder
+key: Dm
+tempo: 66
+feel: Ballad
+
+A: Dm | Dm/C | Bm7b5 | Bbmaj7 | Am7b5 | D7 | G7 | C7sus4 |
+A: Dm | Dm/C | Bm7b5 | Bbmaj7 | Am7b5 | D7#9 | Gm7 | A7sus4 A7alt |
+B: Dm | Dm/C | Bm7b5 | Bbm7 Eb9 | F/C D7 | G9 C7sus4 | F | F F F Ab7b9 |
+# Second time, end:
+Ending: Bbm7 Eb9 | F/C D7 | G7 C7sus4 | F | F/Eb | Bb/D A7/C# | Dm |

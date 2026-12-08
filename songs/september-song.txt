@@ -1,0 +1,10 @@
+title: September Song
+composer: Kurt Weill
+key: C
+tempo: 80
+feel: Ballad
+
+A: Am7b5 | Ab7 | Cmaj7 | % | D7 | Dm7b5 G7b9 | Cmaj7 | % |
+A: Am7b5 | Ab7 | Cmaj7 | % | D7 | Dm7 G7b9 | Cmaj7 | C7 |
+B: Fm | % | F#m7b5 | % | Fm | % | F#m7b5 | % |
+A: Am7b5 | Ab7 | Cmaj7 | % | D7 | G7sus4 | C6 | % |

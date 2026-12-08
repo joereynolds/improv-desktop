@@ -1,0 +1,15 @@
+title: Hello, Young Lovers
+composer: Richard Rodgers
+key: F
+tempo: 150
+feel: Swing
+
+A: Fmaj7 | Gm7 | Am7 | Gm7 | Fmaj7 | F#dim7 | Gm7 | C7 |
+   Gm7 | Eb/G | Gm6 | Eb/G | Gm7 | C7sus4 C7 | Fmaj7 Db9 | Gm7 C7 |
+A: Fmaj7 | Gm7 | Am7 | Gm7 | Fmaj7 | F#dim7 | Gm7 | C7 |
+   Gm7 | Eb/G | Gm6 | Eb/G | Gm7 | C7sus4 C7 | Cm7 | F7 |
+B: Bb | Cm7 | Dm7 | Cm7 | Bb | Cm7 | Dm7 Cm7 | Bbmaj7 |
+   Em7b5 | A7b9 | Dm7 | Dm7/C | Gm7 | D7alt | Db7 | C7b9 |
+A: Fmaj7 | Gm7 | Am7 | Gm7 | Fmaj7 | D7b9 | Gm7 | C7 |
+   Gm7 | Eb/G | Gm6 | Eb/G | Gm7 | C7sus4 C7 | Cm7 | F7 |
+   Bb | Bbm7 | A7 | D7 | Gm7 | Db7 C7 | F | Gm7 C7 |

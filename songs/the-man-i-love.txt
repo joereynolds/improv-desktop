@@ -1,0 +1,10 @@
+title: The Man I Love
+composer: George Gershwin
+key: Eb
+tempo: 72
+feel: Ballad
+
+A: Eb Eb7 | Ebm7 | Bbm7 | C7alt C7 | Abm6 | Bb7 | Eb Abmaj7 | Gm7 Bb7 |
+A: Eb Eb7 | Ebm7 | Bbm7 | C7alt C7 | Abm6 | Bb7 Bb7 Bb7sus4 Bb7 | Eb Ab | Eb Eb Ab7 G7 |
+B: Cm7 | D7 Bb7 Ddim7 | Cm | G7 | Cm7 | D7 Bb7 Ddim7 | Cm Gdim7 | Ab Bb7 |
+A: Eb Eb7 | Ebm7 | Bbm7 | C7alt C7 | Abm6 | Bb7 Bb7 Bb7sus4 Bb7 | Eb Ab | Eb Bb7 |

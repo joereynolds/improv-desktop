@@ -1,0 +1,10 @@
+title: Locomotion
+composer: John Coltrane
+key: Bb
+tempo: 260
+feel: Swing
+
+A: Bb7 | % | % | % | Eb7 | % | Bb7 | % | Cm7 | F7 | Bb7 | % |
+A: Bb7 | % | % | % | Eb7 | % | Bb7 | % | Cm7 | F7 | Bb7 | % |
+B: Dm7 | Ab7 | Dm7 | G7 | C#m7 | F#7 | Cm7 | F7 |
+A: Bb7 | % | % | % | Eb7 | % | Bb7 | % | Cm7 | F7 | Bb7 | % |

@@ -1,0 +1,10 @@
+title: Opus de Funk
+composer: Horace Silver
+key: Bb
+tempo: 300
+feel: Swing
+
+# 12-bar blues.
+Bb | % | % | Bb7 |
+Eb7 | % | Bb | % |
+Cm7 | F7 | Bb | % |

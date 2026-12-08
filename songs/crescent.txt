@@ -1,0 +1,9 @@
+title: Crescent
+composer: John Coltrane
+key: Cm
+tempo: 70
+feel: Ballad
+
+A: Em7b5 A7 | Dm7 | G7sus4b9 G7 | Cm7 | Bb7sus4 Bb7 | Ebm7 | Em7 A7alt | D7sus4b9 |
+   Em7b5 A7 | Dm7 | G7sus4b9 G7 | Cm7 | Bb7sus4 Bb7 | Ebmaj7 A7alt | Dm7b5 G7sus4b9 | Cm7 |
+Solos: Bb7sus4 | % | Ebm7 | % | Em7b5 | A7alt | Dm7 | % | G7sus4b9 | % | Cm7 | % |

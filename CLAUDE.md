@@ -31,7 +31,7 @@ Mark sections with `A:` or `B:` (e.g. `A: Dm7 G7 | Cmaj7 |`), and **save** your 
 - **Guide-tone lines:** a smooth line through the 3rds and 7ths, shown under the progression. It can also be played as long notes.
 - **Rhythm prompts:** a one-bar rhythm on an eighth-note grid to improvise with, changing every N bars or when you press R.
 - **Drums and more feels:** swing ride, straight 8ths, bossa nova and funk grooves, which follow the beat grouping in odd meters. Bossa, funk and waltz comping too.
-- **Practice log:** sessions over 30 s are logged automatically, with weekly time, a streak, and a 12-key map showing what you practised and avoided (press L).
+- **Practice log:** sessions over 30 s are logged automatically, with weekly time, a streak, and a 12-key map showing what you practised and avoided (press L). Sessions are grouped by day with the day's total; click a day to see its sessions.
 - **Key coverage:** in cycled modes, keys turn green as you complete them.
 - **Full screen (F11):** just the progression, chord and beat, big enough to read across the room.
 - **Live display:** big current chord, the next three chords, a beat indicator grouped for odd meters, and the bar count.

@@ -1,0 +1,8 @@
+title: Prince of Darkness
+composer: Wayne Shorter
+key: Cm
+tempo: 240
+feel: Swing
+
+A: Cm7 | % | Gm9 | % | Bbm7 | % | Gm9 | % |
+B: Gbmaj7 | % | Bbmaj7#11 | Bmaj7#11 | Bb7 | Ebm7 | Gm9 | % |

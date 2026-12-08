@@ -1,0 +1,8 @@
+title: Fall
+composer: Wayne Shorter
+key: C#m
+tempo: 70
+feel: Ballad
+
+A: C#m7 | B7b9 | E7sus4 | Cm6 | C#m7 | B7b9 | E7sus4 | Ebmaj7#11 |
+B: Dmaj7 | D7#11 | Gm9 | Bm9 Abmaj7#11 | F#7sus4 | B7b9 | Em9 Cmaj7#11 | % |

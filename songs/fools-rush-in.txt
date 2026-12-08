@@ -1,0 +1,10 @@
+title: Fools Rush In
+composer: Rube Bloom
+key: C
+tempo: 120
+feel: Swing
+
+A: Dm7 | G7 | C | Am7 | Dm7 | G7 | C | % |
+B: F | G7 | C | Am7 | D7#11 Am7 | D7 | Dm7 | G |
+A: Dm7 | G7 | C | Am7 | Dm7 | G7 | Bb7#11 | A7 |
+C: Dm | Fm6 | C | Am7 | Dm7 | G7 | C | % |

@@ -1,0 +1,10 @@
+title: I Let a Song Go Out of My Heart
+composer: Duke Ellington
+key: Eb
+tempo: 160
+feel: Swing
+
+A: Eb Ab7 | Eb Cm7 | Gm7 C7 | Gm7 C7 | Fm/Ab Gm Fm7 F#dim7 | Eb/G Ab7 | Eb Cm7 | Fm7b5 Bb7 |
+A: Eb Ab7 | Eb Cm7 | Gm7 C7 | Gm7 C7 | Fm/Ab Gm Fm7 F#dim7 | Eb/G Ab7 | Eb Cm7 | Eb Eb/G Gbdim7 Gbdim7 |
+B: Fm7 | Bb7 | Ebmaj7 | Eb6 Eb6 Dm7 G7 | Cm G7/B Cm/Bb Cm/A | Abm7 Db7 Gb7 Gb7 | B7 | Bb7alt |
+A: Eb Ab7 | Eb Cm7 | Gm7 C7 | Gm7 C7 | Fm/Ab Gm Fm7 F#dim7 | Eb/G Ab7 | Eb/Bb Fm7/Bb | Eb |

@@ -1,0 +1,11 @@
+title: All My Tomorrows
+composer: Jimmy Van Heusen
+key: G
+tempo: 70
+feel: Ballad
+
+A: Am7 | D7b9 | Bm7 | Bbm7 | Am7 | Bm7 E7b9 | Am7 D7b9 | Bm7 E7b9 |
+A: Am7 | D7b9 | Bm7 | Bbm7 | Am7 | Bm7 E7b9 | Am7 D7b9 | G7sus4 G7 |
+B: Cmaj7 | F7sus4 | Gmaj7 | C#m7b5 Cm6 | Gmaj7/B | Am7 D7 | Bm7 E7 | Am7 Am7 Bm7 E7b9 |
+A: Am7 | D7b9 | Bm7 | Bbm7 | Am7 | Bm7 E7b9 | Am7 D7b9 | Bm7 E7b9 |
+   Am7 Bm7 Cmaj7 Cmaj7 | Am7 D7b9 | G6 | % |

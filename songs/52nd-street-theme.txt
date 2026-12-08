@@ -1,0 +1,10 @@
+title: 52nd Street Theme
+composer: Thelonious Monk
+key: C
+tempo: 280
+feel: Swing
+
+A: C Am7 | Dm7 G7 | C Am7 | Dm7 G7 | C Am7 | Dm7 G7 | C C Ebdim7 Dm7 | C |
+A: C Am7 | Dm7 G7 | C Am7 | Dm7 G7 | C Am7 | Dm7 G7 | C C Ebdim7 Dm7 | C |
+B: C7alt | % | F C7alt | F | D7alt | % | G7 | % |
+A: C Am7 | Dm7 G7 | C Am7 | Dm7 G7 | C Am7 | Dm7 G7 | C C Ebdim7 Dm7 | C |

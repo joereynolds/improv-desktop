@@ -1,0 +1,12 @@
+title: Falling in Love with Love
+composer: Richard Rodgers
+key: Bb
+tempo: 200
+time: 3/4
+feel: Waltz
+
+A: Bbmaj7 | Bb6 | Bbmaj7 | Bb6 | Cm7 | F7 | Cm7 | F7 |
+B: Cm7 | F7 | Cm7 | F7 | Bbmaj7 | Bb6 | Bbmaj7 | Bb6 | Bbmaj7 | Bb6 | Bbmaj7 | Bb6 |
+C: Am7 | D7 | Am7 | D7 | Gm | GmMaj7 | Gm7 | C7 | Cm7 | % | % | F7 |
+B: Cm7 | F7 | Cm7 | F7 | Bbmaj7 | Bb6 | Bbmaj7 | Bb6 | Bbmaj7 | Bb6 | Bbmaj7 | Bb6 |
+D: Am7 | D7 | Ab7 | G7 | Cm7 | G7b9 | Cm7 | F7 | Bbmaj7 | % | % | Cm7 F7 |

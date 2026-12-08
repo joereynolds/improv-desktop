@@ -1,0 +1,9 @@
+title: Witch Hunt
+composer: Wayne Shorter
+key: Cm
+tempo: 160
+feel: Swing
+
+A: Cm7 | % | % | % | Cm7 | % | % | % |
+B: Eb7 | % | % | % | Cm7 | % | % | % |
+C: Gb7 | F7 | E7 Eb7 | Eb7 | Abm9 | A/Ab | Abm9 | G7alt |

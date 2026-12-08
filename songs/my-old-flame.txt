@@ -1,0 +1,10 @@
+title: My Old Flame
+composer: Arthur Johnston
+key: G
+tempo: 60
+feel: Ballad
+
+A: Gmaj7 | Bm7b5 E7 | Am7 Am/G | Cm7 Cm7 F7 D7 | G7 G7 C7 F7 | Bb7 Bb7 Eb7 Ab7 | Am7 | D9 D7alt |
+A: Gmaj7 | Bm7b5 E7 | Am7 Am/G | Cm7 Cm7 F7 D7 | G7 G7 C7 F7 | Bb7 Bb7 Eb7 Ab7 | Am7 | Cm7 F7 |
+B: Bbmaj7 | Am7b5 D7 | G7 | C7b9 | Cm7 F7 | Bbmaj7 Eb7 | Em7 A7 | Am7 D7 |
+A: Gmaj7 | Bm7b5 E7 | Am7 Am/G | Cm7 Cm7 F7 D7 | G7 G7 C7 F7 | Bb7 Bb7 Eb7 Ab7 | Am7 D7alt | Gmaj7 |

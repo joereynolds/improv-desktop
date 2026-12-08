@@ -1,0 +1,10 @@
+title: Don't Blame Me
+composer: Jimmy McHugh
+key: C
+tempo: 80
+feel: Ballad
+
+A: C6 C6 Fm7 Bb7 | Em7 A7 | Dm7 G7 | Cmaj7 Am7 | Dm7 G7 | Em7b5 A7 | Dm7 G7 | C6 C6 Dm7 G7 |
+A: C6 C6 Fm7 Bb7 | Em7 A7 | Dm7 G7 | Cmaj7 Am7 | Dm7 G7 | Em7b5 A7 | Dm7 G7 | C6 C6 Gm7 C7 |
+B: F | E7 | Am7 | % | D7 | % | Dm7 Ab7 | G7 |
+A: C Em7b5 | A7 | Dm7 G7 | Cmaj7 Am7 | Dm7 G7 | Em7b5 A7 | Dm7 G7 | C6 |

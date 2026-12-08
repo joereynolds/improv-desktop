@@ -1,0 +1,10 @@
+title: Nostalgia in Times Square
+composer: Charles Mingus
+key: F
+tempo: 120
+feel: Swing
+
+# 12-bar blues.
+F7 Eb7 | % | % | % |
+Abm7 Db7 | % | F7 Eb7 | % |
+Dm7 G7 | Cm7 F7 | Bbm7 Eb7 | F |

@@ -1,0 +1,10 @@
+title: Little Rootie Tootie
+composer: Thelonious Monk
+key: Ab
+tempo: 180
+feel: Swing
+
+A: Abmaj7 Fm7 | Bbm7 Eb7 | Cm7 Fm7 | Bbm7 Eb7 | Abmaj7 Ab7/C | Db7 Ddim7 | Abmaj7 Fm7 | Bbm7 Eb7 |
+A: Abmaj7 Fm7 | Bbm7 Eb7 | Cm7 Fm7 | Bbm7 Eb7 | Abmaj7 Ab7/C | Db7 Ddim7 | Abmaj7 Eb7/G | Abmaj7 |
+B: Am7 D7 | Dbmaj7 | Dm7 G7 | Gm7b5 C7 | F7 | Fm7 Bb7 | Dbm7 Gb7 | Bm7 E7 |
+A: Abmaj7 Fm7 | Bbm7 Eb7 | Cm7 Fm7 | Bbm7 Eb7 | Abmaj7 Ab7/C | Db7 Ddim7 | Abmaj7 Eb7/G | Ab |

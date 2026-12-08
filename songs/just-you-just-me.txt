@@ -1,0 +1,10 @@
+title: Just You, Just Me
+composer: Jesse Greer
+key: Eb
+tempo: 200
+feel: Swing
+
+A: Eb6 Gm7b5/Db | C7 | Fm7 | Bb7 | Eb7 | Ab6 Abm7 | Cm/Bb Bb7 | Eb6 |
+A: Eb6 Gm7b5/Db | C7 | Fm7 | Bb7 | Eb7 | Ab6 Abm7 | Cm/Bb Bb7 | Eb6 |
+B: Eb7 | % | Ab6 | Db7 | Eb6 | Cm7 | F7 | Bb7 |
+A: Eb6 Gm7b5/Db | C7 | Fm7 | Bb7 | Eb7 | Ab6 Abm7 | Cm/Bb Bb7 | Eb6 |

@@ -1,0 +1,10 @@
+title: Black Narcissus
+composer: Joe Henderson
+key: Abm
+tempo: 160
+time: 3/4
+feel: Waltz
+
+A: Abm7 | Db7 | Abm7 | Db7 | Abm7 | Db7 | Abm7 | Db7 |
+B: Gbm7 | Cb7 | Gbm7 | Cb7 | Gbm7 | Cb7 | Gbm7 | Cb7 |
+C: Ebmaj7#11 | Fmaj7#11 | Bbmaj7#11 | Cmaj7 | Ebmaj7#11 | Fmaj7#11 | Bbmaj7#11 | Cmaj7 |

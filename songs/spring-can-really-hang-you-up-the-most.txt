@@ -1,0 +1,10 @@
+title: Spring Can Really Hang You Up the Most
+composer: Tommy Wolf
+key: C
+tempo: 66
+feel: Ballad
+
+A: Cmaj7 Bbmaj7 | Cmaj7 Bbmaj7 | Cmaj7 Am7 Dm7 G7 | Em7 A7b9 | F#m7b5 Fm7 | Am7 D7 | Dm7 G7 | Cmaj7 Bbmaj7 |
+A: Cmaj7 Bbmaj7 | Cmaj7 Bbmaj7 | Cmaj7 Am7 Dm7 G7 | Em7 A7b9 | F#m7b5 Fm7 | Am7 D7 | Dm7 G7 | Cmaj7 |
+B: Gm7 Cmaj7 | Gm7 Cmaj7 | Gm7 Cmaj7 | Gm7 Cmaj7 | Cm7 Fmaj7 | Cm7 Fmaj7 | F#m7 B7 Emaj7 | Am7 D7 |
+A: Gmaj7 Fmaj7 | Cmaj7 Bbmaj7 | Cmaj7 Am7 Dm7 G7 | Em7 A7b9 | F#m7b5 Fm7 | Am7 D7 | Dm7 G7 | Em7 A7b9 | Dm7 G7 | Cmaj7 Bb9 |

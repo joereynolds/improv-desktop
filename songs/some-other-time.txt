@@ -1,0 +1,10 @@
+title: Some Other Time
+composer: Leonard Bernstein
+key: C
+tempo: 66
+feel: Ballad
+
+A: Cmaj7 G7sus4 | % | Cmaj9 G7sus4 | C/G C/G F#m7b5 Fm6 | Em7 A7sus4 | Dm7 Em7 Fmaj7 G7sus4 | Cmaj7 G7sus4 | Cmaj7 G7sus4 |
+A: Cmaj7 G7sus4 | % | Cmaj9 G7sus4 | C/G C/G F#m7b5 Fm6 | Em7 A7sus4 | Dm7 Em7 Fmaj7 G7sus4 | Cmaj7 G7sus4 | Cmaj7 Cmaj7 Bbm7 Eb7 |
+B: Abmaj7 Eb7sus4 | % | Abmaj7 Eb7b9 | Abmaj7 Amaj7#11 | Abmaj7 G7alt | Cmaj7 Em7 Am7 Eb7 | D7sus4 D7 | G7sus4 |
+A: Cmaj7 G7sus4 | % | Cmaj9 G7sus4 | C/G C/G F#m7b5 Fm6 | Em7 A7sus4 | Dm7 Em7 Fmaj7 G7sus4 | Cmaj7 G7sus4 | Cmaj7 G7sus4 |

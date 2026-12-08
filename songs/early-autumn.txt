@@ -1,0 +1,10 @@
+title: Early Autumn
+composer: Ralph Burns
+key: Bb
+tempo: 69
+feel: Ballad
+
+A: Bb | A7 | Ab | G7 | Gb | F7 | Bb | Cm7 F7 |
+A: Bb | A7 | Ab | G7 | Gb | F7 | Bb | Bb Db7 |
+B: Abm7 Db7 | Gb Ab7 | Abm7 Db7 | Gb | Gbm7 B7 | E Ab7 | G7alt Gb7 | Bmaj7 F7 |
+A: Bb | A7 | Ab | G7 | Gb | F7 | Bb | % |

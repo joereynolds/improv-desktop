@@ -1,0 +1,13 @@
+title: Cheesecake
+composer: Dexter Gordon
+key: Cm
+tempo: 200
+feel: Swing
+
+A: Cm6 | Dm7b5 G7alt | Cm6 | C7 | Fm6 | C7alt | Fm6 | % |
+   Dm7b5 | G7alt | Fm7 | Bb7 | Ebm7 Ab7 | Dm7b5 G7alt | Cm6 | Dm7b5 G7alt |
+A: Cm6 | Dm7b5 G7alt | Cm6 | C7 | Fm6 | C7alt | Fm6 | % |
+   Dm7b5 | G7alt | Fm7 | Bb7 | Ebm7 Ab7 | Dm7b5 G7alt | Cm6 | % |
+B: Gm7 | C7 | Fm7 | Bb7 | Ebm7 | Ab7 | Dm7b5 | G7alt |
+A: Cm6 | Dm7b5 G7alt | Cm7 | C7 | Fm6 | C7alt | Fm6 | % |
+   Dm7b5 | G7alt | Fm7 | Bb7 | Ebm7 Ab7 | Dm7b5 G7alt | Cm6 | % |

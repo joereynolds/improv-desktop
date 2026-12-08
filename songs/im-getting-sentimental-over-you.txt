@@ -1,0 +1,10 @@
+title: I'm Getting Sentimental Over You
+composer: George Bassman
+key: F
+tempo: 220
+feel: Swing
+
+# The Real Book writes this in long bars: each bar here is two bars of the song.
+A: F E7 | Cm Cm D7alt D7 | G7 C7 | F F Fdim7 C7 | F E7 | Cm Cm D7alt D7 | G7 C7 C7alt | F Bb F E7 |
+B: Am7 Dm7 | B7 Dm | E7 | % | Am Am Adim7 C7 |
+A: F E7 | Cm Cm D7alt D7 | G7 C7 | F Cm D7alt D7 | G7 C7 C7alt | F |

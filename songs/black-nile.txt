@@ -1,0 +1,10 @@
+title: Black Nile
+composer: Wayne Shorter
+key: Dm
+tempo: 220
+feel: Swing
+
+A: Dm7 | Eb7 | Dm7 | Cm7 B7 | Bbmaj7 | Em7b5 A7alt | Dm7 | A7alt |
+A: Dm7 | Eb7 | Dm7 | Cm7 F7alt | Bbmaj7 | Em7b5 A7alt | Dm7 | D7 Ab7 |
+B: Gm7 Ab7 | C7sus4 Gb7alt | Fm7 Bb7 | Ebmaj7 Ab7 | Gm7 Ab7 | G7alt Gb7alt | Fm7 Bb7 | Ebmaj7 A7alt |
+A: Dm7 | Eb7 | Dm7 | Cm7 F7alt | Bbmaj7 | Eb7 | Dm7 | A7alt |

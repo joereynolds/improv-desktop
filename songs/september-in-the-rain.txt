@@ -1,0 +1,10 @@
+title: September in the Rain
+composer: Harry Warren
+key: Eb
+tempo: 160
+feel: Swing
+
+A: Eb Gm7 | Cm7 Gm7 | Fm7 | Abmaj7 | Abm6 | Bb9 | Eb | Bb7alt |
+A: Eb Gm7 | Cm7 Gm7 | Fm7 | Abmaj7 | Abm6 | Bb9 | Eb Ab6 | Eb |
+B: Bbm7 Eb7 | Bbm7 Eb7 | Ab6 Abmaj7 | Ab6 | Cm7 F7 | Cm7 F7 | Bb7 Fm7 | Bb7 Bb7alt |
+A: Eb Gm7 | Cm7 Gm7 | Fm7 | Abmaj7 | Abm6 | Bb9 | Eb Ab6 | Eb Bb7alt |

@@ -1,0 +1,9 @@
+title: Gloria's Step
+composer: Scott LaFaro
+key: F
+tempo: 160
+feel: Swing
+
+A: Fmaj7 | Ebmaj7 Dmaj7 | Dbmaj7 | C7#9 | Fm7 |
+A: Fmaj7 | Ebmaj7 Dmaj7 | Dbmaj7 | C7#9 | Fm7 |
+B: Em7 | Fmaj7 | Am7b5 | Em7b5 | Gm7b5 | Dm7b5 | G7#9 | C7#9 | Eb7#9 | % |

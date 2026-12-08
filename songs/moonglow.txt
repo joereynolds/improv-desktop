@@ -1,0 +1,10 @@
+title: Moonglow
+composer: Will Hudson, Irving Mills
+key: G
+tempo: 100
+feel: Swing
+
+A: C | Cm | G | A7 | C | D7 | G Eb7 | G |
+A: C | Cm | G | A7 | C | D7 | G Eb7 | G |
+B: G7 | F#7 F7 | E7 | % | A7 | % | D7 Eb7 | D7 |
+A: C | Cm | G | A7 | C | D7 | G Eb7 | G D7 |

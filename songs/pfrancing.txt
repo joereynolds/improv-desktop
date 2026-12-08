@@ -1,0 +1,10 @@
+title: Pfrancing (No Blues)
+composer: Miles Davis
+key: F
+tempo: 140
+feel: Swing
+
+# 12-bar blues.
+F7 | % | % | % |
+Bb7 | % | F7 | Ab7 |
+Db7 | C7#9 | F7 | % |
