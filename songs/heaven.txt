@@ -1,0 +1,9 @@
+title: Heaven
+composer: Duke Ellington
+key: Bb
+tempo: 66
+feel: Ballad
+
+A: Amaj7 Bbmaj7 | G7alt | C7#11 | F7#5 | Amaj7 Bbmaj7 | G7alt | C7#11 | F7#5 |
+B: Fm7 Bb7sus4 | Ebmaj7 | Em7b5 A7b9 | Dm7 Dm7 Cm7 F7 |
+A: Amaj7 Bbmaj7 | G7alt | C7 C7 Cm7 B7 | Bbmaj7 |

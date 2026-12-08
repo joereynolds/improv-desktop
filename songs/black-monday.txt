@@ -1,0 +1,11 @@
+title: Black Monday
+composer: Andrew Hill
+key: Am
+tempo: 160
+feel: Swing
+
+A: Am6 | % | Fmaj7#11 | % | Bbmaj7#11 | A6 | Dm6 | % | Dm6 | % | Abmaj7#11 | % |
+   Abmaj7#11 | Bb7/Ab | F#7#11 | % | G#7#11 | % | Em7 Bm7 | % |
+A: Am6 | % | Fmaj7#11 | % | Bbmaj7#11 | A6 | Dm6 | % | Dm6 | % | Abmaj7#11 | % |
+   Abmaj7#11 | Bb7/Ab | F#7#11 | % | G#7#11 | % |
+Ending: Em7 | Bm | Em | Bm9 | Emaj7 | % |

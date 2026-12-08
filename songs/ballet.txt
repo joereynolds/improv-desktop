@@ -1,0 +1,10 @@
+title: Ballet
+composer: Michael Gibbs
+key: Eb
+tempo: 220
+time: 3/4
+feel: Waltz
+
+A: Eb7 | % | Ab7 | % | Eb7 | % | % | % |
+   Ab7 | % | % | % | Eb7 | % | % | % |
+   Eb7 | E7#9 | % | D7#9 | % | Eb7 | % | % | % |

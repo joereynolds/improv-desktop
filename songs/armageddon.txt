@@ -1,0 +1,8 @@
+title: Armageddon
+composer: Wayne Shorter
+key: Bbm
+tempo: 120
+feel: Swing
+
+A: Bbm7 | Gb7 | Bbm7 | Gb7 | Eb7 | E7 | Eb7 | Gb7 |
+   Bbm7 Abm7 | Abm7 Db7 | Eb7 | Gb7 | Bbm7 | Gb7 | Bbm7 | B7 |

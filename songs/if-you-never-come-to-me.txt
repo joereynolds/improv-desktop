@@ -1,0 +1,8 @@
+title: If You Never Come to Me
+composer: Antonio Carlos Jobim
+key: Eb
+tempo: 130
+feel: Bossa
+
+A: Ebmaj7 | Dmaj7 | Dbmaj7 | C7b9 | Fm | % | Abm | % |
+   G7 | C7 | F7b9 | Bb7#9 | Eb7 | Ab7 | Ebmaj7 | % |

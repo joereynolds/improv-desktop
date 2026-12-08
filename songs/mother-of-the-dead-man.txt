@@ -1,0 +1,10 @@
+title: Mother of the Dead Man
+composer: Carla Bley
+key: Bm
+tempo: 60
+feel: Ballad
+
+A: B7#9 | % | Bb7#9 | % | Bm7 | % | C#m7b5 | F#7 | Abdim7 | % | G7 | % | C#m7b5 | % | F#7 | % |
+B: B7#9 | % | Bb7#9 | % | Bm7 | % | C#m7b5 | F#7 | Abdim7 | % | G7 |
+# Section C (double time) continues on Gmaj7.
+C: Gmaj7 | % | % | % |

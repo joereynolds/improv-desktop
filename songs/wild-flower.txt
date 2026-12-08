@@ -1,0 +1,11 @@
+title: Wild Flower
+composer: Wayne Shorter
+key: Bb
+tempo: 160
+time: 3/4
+feel: Waltz
+
+A: Bbmaj7 | % | Abm7 | A7b9 | Dm7 | % | % | % | Bbmaj7 | % | Abm7 | A7b9 | Dm7 | % | % | % |
+B: Gm7 | % | Cm7 | F7 | Bbmaj7 | Ebmaj7 | % | % | Gm7 | % | C7b9 | % | Fm7 | % | E7#9 | % |
+A: Ebmaj7 | % | Abm7 | A7b9 | Dm7 | % | % | % | Bbmaj7 | % | Abm7 | A7b9 | Dm7 | % | % | % |
+C: Gm7 | % | Cm7 | F7 | Bbmaj7 | Eb7 | % | % | Abmaj7#11 | % | A7b9 | Eb7 | Dm7 | % | % | % |

@@ -1,0 +1,10 @@
+title: Orbits
+composer: Wayne Shorter
+key: Cm
+tempo: 260
+feel: Swing
+
+# The book has Dmaj7#5, written here as Dmaj7.
+A: C7 A7b9 | Ebm7 | Gm7b5 | C7 A7b9 | Ebm7 | % | C7 A7b9 | D7 Gm7 |
+B: Dbmaj7 | Ebmaj7 | Ebm7 | D7 | Dbm7 | Cm7 | Gb | Abmaj7 |
+C: Abm7 | Gm7 | Bbm7 | Fm7 | Dmaj7 | Gm7 | Bbm7 | Fm7 | Dmaj7 | Gm7 | Dmaj7 | Gm7 |

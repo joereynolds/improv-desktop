@@ -1,0 +1,9 @@
+title: Waltz
+composer: Pat Metheny
+key: C
+tempo: 120
+time: 3/4
+feel: Waltz
+
+A: C | Bbm | Gb | Em | G | Abm | E | Dm | Gb | Fm | Gb | Fm | Dmaj7#11 | % | % | % |
+B: A | G | F#m F | Fmaj7#11 | E7sus4 | % | % | % | % | % | % | % |

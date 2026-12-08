@@ -1,0 +1,9 @@
+title: Lakes
+composer: Pat Metheny
+key: D
+tempo: 240
+feel: Straight 8s
+
+# The solo changes. The head is busier, with many slash chords.
+A: D | A/D | G/D | A/D |
+B: Dmaj7 C7sus4 | Fmaj7 Ab7sus4 | Dbmaj7 B7sus4 | Emaj7 D7sus4 | Gmaj7 F7sus4 | Bbmaj7 Db7sus4 | Gbmaj7 G7sus4 | Cmaj7 A7sus4 |

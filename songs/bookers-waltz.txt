@@ -1,0 +1,9 @@
+title: Booker's Waltz
+composer: Eric Dolphy
+key: Ab
+tempo: 160
+time: 3/4
+feel: Waltz
+
+A: Abmaj7 | % | C7#9 | % | Fm7 | Db7b9 | Bb7 | Bdim7 | Abmaj7 | Bbm7 | % | Eb7 | Abmaj7 | % | Amaj7 | % |
+A: Abmaj7 | Gm7b5 | C7#9 | % | Fm7 | Db7b9 | Bb7 | Bdim7 | Abmaj7 | Bbm7 | % | Eb7 | Abmaj7 | % | Amaj7 | % |

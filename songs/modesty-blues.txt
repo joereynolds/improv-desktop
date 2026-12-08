@@ -1,0 +1,8 @@
+title: Modesty Blues
+composer: Cal Tjader
+key: F
+tempo: 220
+feel: Bossa
+
+# The solo changes.
+A: F7 | Eb7 | F7 | Eb7 | Bb7 | Ab7 | Bb7 | Ab7 |

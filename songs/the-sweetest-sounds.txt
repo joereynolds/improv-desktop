@@ -1,0 +1,11 @@
+title: The Sweetest Sounds
+composer: Richard Rodgers
+key: Eb
+tempo: 160
+feel: Swing
+
+A: Cm7 | % | Fm7 | % | D7 | G7 | Cm7 | % | % | % |
+B: Fm7 | % | % | Bb7 | Ebmaj7 | Dm7 G7 | Cm7 | % | Fm7 | % |
+C: D7 | G7 | C7sus4 | C7#5 | Fm7 | F#dim7 | Gm7 | C7 | Fm7 | Bb7 |
+D: Ebmaj7 | Eb7sus4 | Abmaj7 Gm7 | Fm7 | Bb7sus4 |
+Tag: Emaj7#11 | % | Dbmaj7#11 | % |

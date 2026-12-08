@@ -1,0 +1,11 @@
+title: Hey There
+composer: Richard Adler, Jerry Ross
+key: Eb
+tempo: 100
+feel: Swing
+
+A: Eb Cm7 | Fm7 Bb7 | Eb Cm7 | Fm7 Bb7 | C7 | Fm7 Bb7 | Ebmaj7 Cm7 | Am7 D7 |
+B: G Em7 | Am7 D7 | G Em7 | Am7 D7 | G7 | C7 | Fm Db7 | Fm Bb7 |
+A: Eb Cm7 | Fm7 Bb7 | Eb Cm7 | Fm7 Bb7 | C7 | Fm7 Bb7 | Bbm7 | Eb9 Eb9 Bbm7 Eb7 |
+C: Abmaj7 | Am7b5 D7 | Ebmaj7 Gm | Gm7b5 C7 | Fm7 | Abm7 Db7 | Ebmaj7 Db7 | Gm7b5 C7 |
+   Fm7 | Bb7 | Eb | Fm7 Bb7 |

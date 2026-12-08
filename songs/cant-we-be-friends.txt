@@ -1,0 +1,10 @@
+title: Can't We Be Friends?
+composer: Kay Swift / Paul James
+key: Eb
+tempo: 160
+feel: Swing
+
+A: F7 | Bb7 | Ebmaj7 B7 | Cm7 Cm7 Gm7 Gbm7 | Fm7 | Bb7 | Ebmaj7 | Edim7 |
+A: F7 | Bb7 | Ebmaj7 B7 | Cm7 Cm7 Gm7 Gbm7 | Fm7 | Bb7 | Ebmaj7 | Bbm7 Eb7 |
+B: Ab7 | Adim7 | Eb6 | % | Bbm7 | Eb7 | Am7 D7 | Gm7 C7 |
+A: F7 | Bb7 | Ebmaj7 B7 | Cm7 Cm7 Gm7 Gbm7 | Fm7 | Bb7 | Ebmaj7 | Edim7 |

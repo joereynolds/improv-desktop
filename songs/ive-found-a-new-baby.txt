@@ -1,0 +1,10 @@
+title: I've Found a New Baby
+composer: Jack Palmer / Spencer Williams
+key: Dm
+tempo: 220
+feel: Swing
+
+A: Dm | A7 | Dm | D7 | G7 | C7 | F | A7 |
+A: Dm | A7 | Dm | D7 | G7 | C7 | F | % |
+B: A7 | % | Dm | % | G7 | % | C7 | A7 |
+A: Dm | A7 | Dm | D7 | G7 | C7 | F | A7 |

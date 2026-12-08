@@ -1,0 +1,7 @@
+title: Exercise #3 (Missouri Uncompromised)
+composer: Pat Metheny
+key: A
+tempo: 240
+feel: Swing
+
+A: A | % | % | % | Bb/A | Db/Ab | Eb/G | D/F# | E | D | A | % |

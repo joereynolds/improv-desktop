@@ -1,0 +1,10 @@
+title: Journey to Recife
+composer: Richard Evans
+key: Eb
+tempo: 140
+feel: Bossa
+
+A: Ebmaj7 | % | Fm7 | Bb7alt Bb7 | F7 | Fm7 Bb7 | Bbm7 | Eb7 |
+   Abmaj7 | % | Db7 | Cm7 G7 | Cm7 | Adim7 Ab7 | Gm7 Gb7 | Fm7 Bb7 |
+A: Ebmaj7 | % | Fm7 | Bb7alt Bb7 | F7 | Fm7 Bb7 | Bbm7 | Eb7 |
+   Abmaj7 | % | Db7 | Cm7 G7 | Cm7 | Adim7 Ab7 | Gm7 Gb7 | C7 E7 | Ebmaj7 | Fm7 Bb7 |

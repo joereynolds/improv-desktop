@@ -1,0 +1,10 @@
+title: Lucky Southern
+composer: Keith Jarrett
+key: D
+tempo: 140
+feel: Bossa
+
+A: Dmaj7 | % | E7 | % | Gmaj7 | Bb7 A7 | Dmaj7 | Ebmaj7 |
+A: Dmaj7 | % | E7 | % | Gmaj7 | Bb7 A7 | Dmaj7 | % |
+B: F#m7 | % | Em7 | % | F#m7 | % | Am7 | D7 |
+C: Gmaj7 | Gm7 | D/F# | Fdim7 | Em7 | Bb7 A7 | Dmaj7 | Ebmaj7 |

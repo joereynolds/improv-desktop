@@ -1,0 +1,10 @@
+title: For Minors Only
+composer: Jimmy Heath
+key: Cm
+tempo: 220
+feel: Swing
+
+A: Cm G7b9/D | Cm G7b9 | Cm | Cm C7#5 | Fm C7b9/G | Fm C7b9 | Fm | % |
+B: Dm7 G7 | Ebm7 Ab7 | Dm7 | G7 | Cm7 Am7b5 | Ab7 G7#5 | Cm7 | G7#5 |
+A: Cm G7b9/D | Cm G7b9 | Cm | Cm C7#5 | Fm C7b9/G | Fm C7b9 | Fm | % |
+B: Dm7 G7 | Ebm7 Ab7 | Dm7 | G7 | Cm7 Am7b5 | Ab7 G7 | Cm7 | Dm7b5 G7 |

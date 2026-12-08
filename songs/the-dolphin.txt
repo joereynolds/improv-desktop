@@ -1,0 +1,12 @@
+title: The Dolphin
+composer: Luiz Eça
+key: A
+tempo: 140
+feel: Bossa
+
+# Intro: F#maj7 | G7#11 (vamp).
+A: Amaj7 | B7/A | Ab7alt | Db7alt | Cmaj7 | Cmaj7/G | F#m7b5 | B7 |
+   Em7 | A7sus4 | Dmaj7 | F7alt | BbmMaj7 | Bbm7 | Bbm6 | A7alt |
+   Dmaj7 | Em7 | C#m7 | F#7alt | Bm7b5 | E7sus4b9 | Dm7 | G7 |
+   Bm7 | E7 | C#7alt | F#7alt | B7alt | E7alt |
+Coda: Amaj7 | B7/A | G#7alt | C#7alt | F#7 | B7 | Emaj7 | C7/E | Emaj7 | C7/E | Bmaj7 | Emaj7 |

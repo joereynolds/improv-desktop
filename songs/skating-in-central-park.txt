@@ -1,0 +1,11 @@
+title: Skating in Central Park
+composer: John Lewis
+key: C
+tempo: 140
+time: 3/4
+feel: Waltz
+
+A: Cmaj7 | G7 | Cmaj7 | G7 | Dm7 | G7 | Cmaj7 | C7#5 | Fmaj7 | B7 | Em7 | Am7 | Dm7 | G7 | Cmaj7 | G7 |
+A: Cmaj7 | G7 | Cmaj7 | G7 | Dm7 | G7 | Cmaj7 | C7#5 | Fmaj7 | B7 | Em7 | Am7 | Dm7 | G7 | Cmaj7 | C7#5 |
+B: Fm | Fm/E | Fm/Eb | Fm/D | Ebmaj7 | Eb/D | Eb/C | Eb/Bb | Am | Am/G | F#m7b5 | % | Fm7 | % | Db7 | G7 |
+A: Cmaj7 | G7 | Cmaj7 | G7 | Dm7 | G7 | Cmaj7 | C7#5 | Fmaj7 | B7 | Em7 | Am7 | Dm7 | G7 | Cmaj7 | % |

@@ -1,0 +1,10 @@
+title: Einbahnstrasse
+composer: Mal Waldron
+key: Bb
+tempo: 200
+feel: Swing
+
+A: Bb | % | Eb | Edim7 F7 | Dm7 G7 | Cm7 F7#5 | Bb | B7 |
+A: Bb | % | Eb | Edim7 F7 | Dm7 G7 | Cm7 F7#5 | Bb | Bb7#9 |
+B: D | % | Bb | Gb F7 |
+A: Bb | % | Eb | Edim7 F7 | Dm7 G7 | Cm7 F7#5 | Bb Gb |

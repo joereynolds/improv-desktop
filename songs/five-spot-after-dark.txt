@@ -1,0 +1,7 @@
+title: Five Spot After Dark
+composer: Benny Golson
+key: Bm
+tempo: 120
+feel: Swing
+
+A: Bm7 | % | % | Ebdim7 | Em7 | % | Bm7 | % | G9 | F#9 | Bm7 | C#m7 F#7 |

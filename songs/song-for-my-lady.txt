@@ -1,0 +1,8 @@
+title: Song for My Lady
+composer: McCoy Tyner
+key: Dm
+tempo: 200
+time: 3/4
+feel: Waltz
+
+A: Dm | C | Bbmaj7 | A7b9 | Dm | C | Bbmaj7 | A7b9 | Dm | C | Bbmaj7 | A7b9 | Dm | C | Bbmaj7 | A7b9 |

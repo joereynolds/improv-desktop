@@ -1,0 +1,10 @@
+title: Kary's Trance
+composer: Lee Konitz
+key: Am
+tempo: 200
+feel: Swing
+
+A: Am6 | % | Dm6 | % | Bm7b5 | E7b9 | Am | Am6 |
+A: Am6 | % | Dm6 | % | Bm7b5 | E7 | Am6 | % |
+B: G7 | G7b9 | Cmaj7 Dbmaj7 | Cmaj7 | B7 | % | E7 | % |
+A: Am6 | % | Dm6 | % | E7b9 | % | Am6 | % |

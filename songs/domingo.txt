@@ -1,0 +1,11 @@
+title: Domingo
+composer: Benny Golson
+key: Cm
+tempo: 200
+feel: Swing
+
+A: Cm | % | G7/B | % | Bbm | F/A | Abm | % | Cm | % | D7 | Dm7b5 G7b9 | Cm | Eb7 | Ab7 | G7b9 |
+A: Cm | % | G7/B | % | Bbm | F/A | Abm | % | Cm | % | D7 | Dm7b5 G7b9 | Cm | Dm7 | Ebm7 | Em7 A7 |
+B: Fm7 | Bb7 | Eb | Ab | Am7b5 | D7 | Gm Ab7 | Dm7b5 G7b9 |
+A: Cm | % | G7/B | % | Bbm | F/A | Abm | % | Cm | % | D7 | Dm7b5 G7b9 |
+Coda: Cm | Eb7 | Ab7 | G7b9 |

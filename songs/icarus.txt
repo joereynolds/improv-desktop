@@ -1,0 +1,11 @@
+title: Icarus
+composer: Ralph Towner
+key: G
+tempo: 140
+feel: Straight 8s
+
+A: G | % | G7sus4 | % | % | % | Cm7/G | % | % | % |
+A: G | % | G7sus4 | % | % | % | G | % | G7sus4 | G7 |
+B: Cmaj7#11 | % | % | % | Fmaj7 | % | % | % | D | % | % | % |
+C: Bm9/F# | % | % | % | G7sus4 | % | % | % | C | % | Gm9/C | Gm9/Bb |
+   Ebmaj7#11 | % | F#maj7/G | % | % | % |

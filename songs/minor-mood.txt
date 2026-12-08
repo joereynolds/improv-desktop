@@ -1,0 +1,8 @@
+title: Minor Mood
+composer: Clifford Brown
+key: Fm
+tempo: 180
+feel: Swing
+
+# The solo changes.
+A: Fm | Gm7b5 C7b9 | Fm | Cm7b5 F7b9 | Bbm7 | Eb7#5 Abmaj7 | Gm7b5 C7b9 | Fm | Gm7b5 | C7b9 | Fm Abm7 | Db7 C7b9 |

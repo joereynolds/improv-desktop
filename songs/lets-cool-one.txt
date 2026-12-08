@@ -1,0 +1,10 @@
+title: Let's Cool One
+composer: Thelonious Monk
+key: Eb
+tempo: 160
+feel: Swing
+
+A: Ebmaj7 | Fm7 Bb7 | Ebmaj7 Fm7 Gm7 Gm7 | C7#11 | Fm7 | Bb7 | Eb C7 | Fm7 Bb7 |
+A: Ebmaj7 | Fm7 Bb7 | Ebmaj7 Fm7 Gm7 Gm7 | C7#11 | Fm7 | Bb7 | Eb | % |
+B: Bbm7 | Eb7 | Abmaj7 | % | Cm7 | F7 | Fm7 | Bb7 |
+A: Ebmaj7 | Fm7 Bb7 | Ebmaj7 Fm7 Gm7 Gm7 | C7#11 | Fm7 | Bb7 | Eb | % |

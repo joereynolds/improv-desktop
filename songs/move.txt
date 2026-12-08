@@ -1,0 +1,10 @@
+title: Move
+composer: Denzil Best
+key: Bb
+tempo: 300
+feel: Swing
+
+A: Bb | Eb7 | Bb | Fdim7 | Cm7 | F7 | Bb | % |
+A: Bb | Eb7 | Bb | Fdim7 | Cm7 | F7 | Bb | % |
+B: Bb7 | % | Ebmaj7 | % | C7 | % | Cm7 | F7 |
+A: Bb | Eb7 | Bb | Fdim7 | Cm7 | F7 | Bb | % |

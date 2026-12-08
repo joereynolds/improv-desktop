@@ -1,0 +1,7 @@
+title: Twisted
+composer: Wardell Gray
+key: Bb
+tempo: 160
+feel: Swing
+
+A: Bb | Eb7 | Bb | Bb7 | Eb7 | % | Bb | % | Cm | F7 | Bb G7 | Cm7 F7 |

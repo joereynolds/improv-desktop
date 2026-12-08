@@ -1,0 +1,10 @@
+title: The Duke
+composer: Dave Brubeck
+key: C
+tempo: 140
+feel: Swing
+
+A: Cmaj7 Fmaj7 | F#m7b5 B7 | Em7 Am9 | Dm7 Dm7 Fm7 Bb7 | Ebmaj7 Dbmaj7 | Cm7 Bm7 | Bbm7 Abmaj7 | Dm7 Db7 Cmaj7 Cmaj7 |
+A: Cmaj7 Fmaj7 | F#m7b5 B7 | Em7 Am9 | Dm7 Dm7 Fm7 Bb7 | Ebmaj7 Dbmaj7 | Cm7 Bm7 | Bbm7 Abmaj7 | Dm7 Db7 Cmaj7 Cmaj7 |
+B: Fmaj7 Em7 | Dmaj7 Cmaj7 | Bbm7 Abmaj7 | Gm7 C7 Fm7 Fm7 | Dm7 Db7 Cm7 Cm7 | Cm7 B7 Bbm7 Bbm7 | Ab G Gb F | Eb D Db Db |
+A: Cmaj7 Fmaj7 | F#m7b5 B7 | Em7 Am9 | Dm7 Dm7 Fm7 Bb7 | Ebmaj7 Dbmaj7 | Cm7 Bm7 | Bbm7 Abmaj7 | Dm7 Db7 Cmaj7 Cmaj7 |

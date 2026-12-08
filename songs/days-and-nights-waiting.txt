@@ -1,0 +1,9 @@
+title: Days and Nights Waiting
+composer: Keith Jarrett
+key: D
+tempo: 150
+feel: Bossa
+
+A: Cm7 | F7b9 | Bbmaj7 | A7 | F#m7 | B7 | Em7 A7 | Dmaj7 |
+B: Cm7 | F7 | Ebm7 | Ab7 | Cm7 | F7 | Dm7 G7 | Dbm7 Gb7 |
+A: Cm7 | F7b9 | Bbmaj7 | A7 | F#m7 | B7 | Em7 A7 | Dmaj7 |

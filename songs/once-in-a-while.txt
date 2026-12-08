@@ -1,0 +1,10 @@
+title: Once in a While
+composer: Michael Edwards
+key: Eb
+tempo: 120
+feel: Swing
+
+A: Eb | % | Gm6 C7 | Cdim7 C7 | Fm | Bb7 | Eb6 | Fm7 Bb7 |
+A: Eb | % | Gm6 C7 | Cdim7 C7 | Fm | Bb7 | Eb Ab6 | Eb6 D7 |
+B: G6 | Am7 D7 | G6 | Am7 D7 | G6 | Am7 Cm6 D7 D7 | G Gdim7 | Fm7 Bb7 |
+A: Eb | % | Gm6 C7 | Cdim7 C7 | Fm | F7 Bb7 | Eb Ab6 | Eb |

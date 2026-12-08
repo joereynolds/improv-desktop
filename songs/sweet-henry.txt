@@ -1,0 +1,10 @@
+title: Sweet Henry
+composer: Steve Swallow
+key: D
+tempo: 130
+feel: Straight 8s
+
+A: D F#m7/C# | Bm Bm7/A | G Cmaj7 | D | Bm Bm7/A | E7/G# A | G A7sus4 | D |
+B: A/E E | E/D D | A/C# | E/B | B E/B | B7 E/B | D G/D | D7 G | E/G# A7 | A7 | G/D D | D/C C | G/B | D/A |
+Vamp: A D | A7 D |
+Ending: D F#m7/C# | Bm Bm7/A | G Cmaj7 | D |

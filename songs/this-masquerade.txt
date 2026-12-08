@@ -1,0 +1,10 @@
+title: This Masquerade
+composer: Leon Russell
+key: Fm
+tempo: 100
+feel: Straight 8s
+
+Intro: Fm7 | Bb7 |
+A: Fm | FmMaj7 | Fm7 | Bb7 | Fm | Db7 | Gm7 | C7#5 | Fm | FmMaj7 | Fm7 | Bb7 | Db7 | C7#5 | Fm7 | Fm7 Fm7 Em7 A7 |
+B: Ebm7 | Ab7 | Dbmaj7 | Bb7 | Ebm7 | Ab7 | Dbmaj7 | % | Dm7 | G7#5 | Cmaj7 | % | Ebmaj7/Bb | G7/B | Gm7 | C7 |
+Coda: C7#5 | Fm7 | Bb7 |

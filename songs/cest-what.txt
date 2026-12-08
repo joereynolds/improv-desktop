@@ -1,0 +1,11 @@
+title: C'est What
+composer: Bud Shank
+key: C
+tempo: 220
+feel: Bossa
+
+Intro: Cmaj7 | % | Bbmaj7/C | % |
+A: Cmaj7 | % | Bbmaj7/C | % | Cmaj7 | % | Bbmaj7/C | Amaj7 |
+B: Abmaj7 | Gmaj7 | Gbmaj7 | Gmaj7 | Abmaj7 | Gmaj7 | Gbmaj7 | Gmaj7 | Abmaj7 Amaj7 | Bbmaj7 Bmaj7 |
+B: Abmaj7 | Gmaj7 | Gbmaj7 | Gmaj7 | Abmaj7 | Gmaj7 | Gbmaj7 | % |
+C: Dm7b5 | G7#5 | Dm7b5 | G7#5 | Dm7b5 | G7#5 | Cm7 | % |

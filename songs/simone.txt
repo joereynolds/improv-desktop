@@ -1,0 +1,10 @@
+title: Simone
+composer: Frank Foster
+key: Dm
+tempo: 180
+time: 3/4
+feel: Waltz
+
+A: Dm7 | Em7/A | Dm7 | Eb7#11 | Dm7 | Em7/A | Am7/D | D7 |
+B: Gm7 | Am7 | Bbm7 | Eb7#11 | Dm7 | Em7 | Fmaj7 | F#m7 |
+C: Fm7 | Bb7 | Em7 | A7 | Dm7 | Em7/A | Dm7 | Eb7#11 |

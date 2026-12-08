@@ -1,0 +1,9 @@
+title: Serenade to a Cuckoo
+composer: Roland Kirk
+key: Fm
+tempo: 120
+feel: Swing
+
+A: Fm Fm/Eb | Fm/Db Fm/C | Fm Fm/Eb | Fm/Db Fm/C | Fm Fm/Eb | Fm/Db Fm/C | Fm Fm/Eb | Fm/Db Fm/C |
+B: Bbm7 Eb7 | Abmaj7 Dbmaj7 | Gm7b5 C7 | Fm F7 | Bbm7 Eb7 | Abmaj7 Dbmaj7 | Gm7b5 C7 | Fm |
+Ending: Gm7b5 C7 | Fm |

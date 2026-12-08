@@ -1,0 +1,10 @@
+title: All God's Chillun Got Rhythm
+composer: Walter Jurmann / Bronisław Kaper / Gus Kahn
+key: F
+tempo: 280
+feel: Swing
+
+A: Fmaj7 Dm7 | Gm7 C7 | Am7 D7b9 | Gm7 C7 | Fmaj7 Dm7 | Gm7 C7 | Am7b5 | D7b9 |
+B: Bm7 E7 | Am7 D7 | Gm7 C7 | Fmaj7 | A7 | Dm7 | G7 | C7 |
+A: Fmaj7 Dm7 | Gm7 C7 | Am7 D7b9 | Gm7 C7 | Fmaj7 Dm7 | Gm7 C7 | Am7b5 | D7b9 |
+C: Bm7 E7 | Am7 D7 | Gm7 C7 | Eb7 | Gm7 | C7 | F D7 | Gm7 C7 |

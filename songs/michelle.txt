@@ -1,0 +1,11 @@
+title: Michelle
+composer: John Lennon, Paul McCartney
+key: D
+tempo: 100
+feel: Straight 8s
+
+A: D | Gm7 | C | Bb | A Bb | A |
+A: D | Gm7 | C | Bb | A Bb | A |
+B: Dm | % | C C C F7 | Bb | A7 Dm | Gm | Dm C#aug | Dm7 Dm6 | Gm | A |
+A: D | Gm7 | C | Bb | A Bb | A |
+Coda: A | Bb | Dm | Gm | A7 | D Gm | D |

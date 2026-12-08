@@ -1,0 +1,9 @@
+title: Hullo, Bolinas
+composer: Steve Swallow
+key: Am
+tempo: 120
+time: 3/4
+feel: Waltz
+
+A: C | G7 | E7 | Am | D7 | G7 | E7 | Fmaj7 | B7 | Cmaj7 | Am | Fmaj7 | B7 | Em |
+Ending: G7 | E7 | Am | % |

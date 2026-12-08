@@ -1,0 +1,8 @@
+title: Kentucky Oysters
+composer: David Baker
+key: F
+tempo: 110
+feel: Swing
+
+# A 24-bar blues.
+A: F7 | % | Bb7 | % | F7 | % | % | % | Bb7 | % | % | % | F7 | % | % | % | C7 | % | Bb7 | % | F7 | % | % | % |

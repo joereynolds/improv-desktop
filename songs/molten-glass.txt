@@ -1,0 +1,10 @@
+title: Molten Glass
+composer: Joe Farrell
+key: C
+tempo: 200
+feel: Swing
+
+A: Cmaj7 Fmaj7 | Bm7b5 E7 | Amaj7 | Abm7b5 Db7 | Ebm7 | Fm7b5 Bb7b9 | Ebmaj7 | Dm7b5 G7 |
+A: Cmaj7 Fmaj7 | Bm7b5 E7 | Amaj7 | Abm7b5 Db7 | Ebm7 | Fm7b5 Bb7b9 | Ebmaj7 | Dm7b5 G7 |
+B: Cmaj7 Ebmaj7 | Abmaj7 Bmaj7 | Gbmaj7 Amaj7 | Dmaj7 Dmaj7 Gmaj7 Dmaj7 |
+   C#maj7 Emaj7 | Emaj7 Dmaj7#11 | Cmaj7#11 Bbmaj7#11 | Abmaj7#11 |

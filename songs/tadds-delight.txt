@@ -1,0 +1,10 @@
+title: Tadd's Delight
+composer: Tadd Dameron
+key: Ab
+tempo: 240
+feel: Swing
+
+A: Bb7 | Bbm7 Eb7b9 | Abmaj7 | F7#5 | Bb7 | Bbm7 Eb7b9 | Abmaj7 | Ebm7 Ab7 |
+B: Dbmaj7 | Gb7#11 | Abmaj7 | F7#5 | Bb7 | % | Eb7 | Cm7 F7 |
+A: Bb7 | Bbm7 Eb7b9 | Abmaj7 | F7#5 | Bb7 | Bbm7 Eb7b9 | Abmaj7 | Ebm7 Ab7 |
+C: Dbmaj7 | Gb7 | Abmaj7 Db7 | Cm7 F7 | Fm7 Bb7 | Bbm7 Eb7 | Ab | % |

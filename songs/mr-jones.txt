@@ -1,0 +1,8 @@
+title: Mr. Jones
+composer: Elvin Jones
+key: Am
+tempo: 160
+feel: Swing
+
+# The solo changes. The head has a 2/4 bar.
+A: Am7 | % | % | % | Dm7 | % | Am7 | % | F7 | E7#9 | Am7 | Bm7b5 E7#9 |

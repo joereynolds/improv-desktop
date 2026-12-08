@@ -1,0 +1,10 @@
+title: It's a Raggy Waltz
+composer: Dave Brubeck
+key: G
+tempo: 160
+time: 3/4
+feel: Waltz
+
+A: G | D7 Gdim7 Gdim7 | G7 | % | C7 | C7 C#dim7 C#dim7 | G7 | G E7 E7 | A7b9 | D7b9 | G G7 C | G |
+B: Cmaj7 | Bm7 Em7 | Bbm7 Eb7 | Abmaj7 | Gm7 C7 | Fm7 Bb7 | Em7 Eb7 | D7 |
+A: G | D7 Gdim7 Gdim7 | G7 | % | C7 | C7 C#dim7 C#dim7 | G7 | G E7 E7 | A7b9 | D7b9 | G G7 C | G |

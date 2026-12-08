@@ -1,0 +1,13 @@
+title: Little Niles
+composer: Randy Weston
+key: Bbm
+tempo: 160
+time: 3/4
+feel: Waltz
+
+# Gb/Bb stands in for the book's Bbm(b6).
+A: Bbm | Bbm6 | Gb7 | F7 | Bbm | Gb/Bb | Bbm6 | Gb/Bb | D7#11 | G7 | C7#11 | F7 |
+A: Bbm | Bbm6 | Gb7 | F7 | Bbm | Gb/Bb | Bbm6 | Gb/Bb | D7#11 | G7 | C7#11 | F7 |
+B: Fdim7 | F#dim7 | Fdim7 | F#dim7 | Fdim7 | F#dim7 | Fdim7 | F#dim7 |
+A: Bbm | Bbm6 | Gb7 | F7 | Bbm | Gb/Bb | Bbm6 | Gb/Bb | D7#11 | G7 |
+Coda: C7#11 | F7 | Gbmaj7 | Bmaj7 | Bbm6 |

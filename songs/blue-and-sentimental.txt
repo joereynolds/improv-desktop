@@ -1,0 +1,10 @@
+title: Blue and Sentimental
+composer: Count Basie / Jerry Livingston / Mack David
+key: Eb
+tempo: 70
+feel: Ballad
+
+Intro: Eb6 B7 | Fm7 Bb7 | Eb6 B7 | Fm7 Bb7 |
+A: Eb6 Eb6 Db7 C7 | F7 Bb7 | F7 Bb7 | Eb6 Bb7#5 | Eb6 Eb6 Db7 C7 | F7 Bb7 | F7 Bb7 | Eb7 |
+B: Ab6 Adim7 | Eb6 | Ab6 Adim7 | Eb6 Bb7#5 |
+A: Eb6 Eb6 Db7 C7 | F7 Bb7 | F7 Bb7 | Eb6 D7 Db7 C7 | F7 Bb7 | Eb6 Bb7#5 |

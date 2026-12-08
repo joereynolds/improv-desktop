@@ -1,0 +1,7 @@
+title: Walter L.
+composer: Gary Burton
+key: G
+tempo: 120
+feel: Straight 8s
+
+A: G7 | C7 | G7 | % | C7 | % | G7 | % | Ab7 | D7 | G7 | % |

@@ -1,0 +1,10 @@
+title: Reincarnation of a Lovebird
+composer: Charles Mingus
+key: Gm
+tempo: 180
+feel: Swing
+
+A: Gm | Ebmaj7 | Am7b5 | D7#9 | Gm | Ebmaj7 | Am7b5 | D7 |
+   Gm | Ebmaj7 | Cm7 | F7 | Am7b5 | D7 | Gm | Am7b5 D7b9 |
+B: Gm | Ebmaj7 | Am7b5 | D7 | Gm | Ebmaj7 | Am7b5 | D7 |
+   Gm | Ebmaj7 | Cm7 | Dbm7 | Am7b5 | D7 | Gm7 | Gm |

@@ -1,0 +1,8 @@
+title: Boogie Stop Shuffle
+composer: Charles Mingus
+key: Bbm
+tempo: 260
+feel: Swing
+
+# The chart only says "minor blues" over the boogie bass line, so these are the usual minor-blues changes.
+A: Bbm7 | % | % | % | Ebm7 | % | Bbm7 | % | Gb7 | F7 | Bbm7 | F7 |

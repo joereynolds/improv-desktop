@@ -1,0 +1,11 @@
+title: Eclypso
+composer: Tommy Flanagan
+key: Eb
+tempo: 220
+feel: Bossa
+
+# Latin on the A sections, swing on the bridge; solos swing.
+A: Fm7 Bb7 | Ebmaj7 C7 | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 | Eb C7 |
+A: Fm7 Bb7 | Ebmaj7 C7 | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 | Eb |
+B: Bbm7 | Eb7 | Abmaj7 | % | Cm7 | F7 | Fm7 | Bb7 |
+A: Fm7 Bb7 | Ebmaj7 C7 | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 | Eb C7 |

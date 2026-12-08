@@ -1,0 +1,7 @@
+title: Tough Talk
+composer: The Jazz Crusaders
+key: F
+tempo: 110
+feel: Funk
+
+A: F7 | % | % | % | Bb7 | % | F7 | % | Bb7 A7 Ab7 G7 | C7sus4 C7 | F7 | % |

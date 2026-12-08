@@ -1,0 +1,10 @@
+title: A New Thing
+composer: Slide Hampton
+key: Dm
+tempo: 180
+feel: Swing
+
+A: Dm7 | Em7b5 A7#5 | Dm7 | Em7b5 A7#5 | Cm7 F7 | Bbmaj7 | Em7b5 A7#5 | A7#5 |
+B: Cm7 | F7b9 | Dm7 | G7b9 | Ebm7 | Ab7 | Dbmaj7 | Em7b5 A7#5 |
+A: Dm7 | Em7b5 A7#5 | Dm7 | Em7b5 A7#5 | Cm7 F7 | Bbmaj7 | Em7b5 A7#5 | % |
+C: Dm7 | Ebm7 | Dm7 G7 | Cm7 F7 | Bbmaj7 | A7#5 | Dm7 | % |

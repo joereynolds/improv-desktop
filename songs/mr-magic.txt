@@ -1,0 +1,8 @@
+title: Mister Magic
+composer: Ralph MacDonald / William Salter
+key: Cm
+tempo: 100
+feel: Funk
+
+A: Cm7 | F7 | Bb7sus4 | Cm7 | Bbm7 Eb7 | Ab G7 | Cm7 | F7 | Ebmaj7 |
+B: Abmaj7 | Ebmaj7 | Abmaj7 | Ebmaj7 | Dm7b5 G7b9 | Cm7 | F7 | Cm7 | F7 |

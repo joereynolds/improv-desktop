@@ -1,0 +1,12 @@
+title: Song
+composer: Stu Balcomb
+key: F
+tempo: 150
+time: 3/4
+feel: Waltz
+
+A: Fmaj7 Gbmaj7 | Fm7 Gbmaj7 | Fmaj7 Gbmaj7 | Fm7 Gbmaj7 | Eb7 Ab7 | Db7 Gbmaj7 | Eb7 Ab7 | Db7 C7sus4 |
+A: Fmaj7 Gbmaj7 | Fm7 Gbmaj7 | Fmaj7 Gbmaj7 | Fm7 Gbmaj7 | Eb7 Ab7 | Db7 Gbmaj7 | Eb7 Ab7 | Db7 C7 |
+B: Bmaj7#11 | % | C7#11 | % | Bmaj7#11 | % | C7sus4 | % |
+A: Fmaj7 Gbmaj7 | Fm7 Gbmaj7 | Fmaj7 Gbmaj7 | Fm7 Gbmaj7 | Eb7 Ab7 | Db7 Gbmaj7 |
+Coda: Eb7 Db7 | G7 Gbmaj7 | Eb7 Ab7 | Dm7 G7 | A7 D7 | Db7#9 |

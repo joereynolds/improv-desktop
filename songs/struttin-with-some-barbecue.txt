@@ -1,0 +1,8 @@
+title: Struttin' with Some Barbecue
+composer: Lil Hardin Armstrong
+key: Ab
+tempo: 180
+feel: Swing
+
+A: Abmaj7 | Ab | % | % | Abmaj7 | Ab Ab/Gb | F7 | % | Bbm7 | Eb7 Edim7 | Fm7 | % | Bb7 | % | Eb7 | % |
+A: Abmaj7 | Ab | % | % | Ab7 | % | Db | % | Dbm6 | % | Ab Ab/Gb F7 F7 | Cm7 F7 | Bbm7 | Eb7 | Ab | Eb7 |

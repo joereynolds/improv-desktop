@@ -1,0 +1,10 @@
+title: Elora
+composer: J.J. Johnson
+key: Bb
+tempo: 200
+feel: Swing
+
+A: Cm7 | F7 | Bbmaj7 Ebmaj7 | Dm7 Dbm7 | Cm7 | F7 | Bbmaj7 | Cm7 F7 |
+A: Cm7 | F7 | Bbmaj7 Ebmaj7 | Dm7 Dbm7 | Cm7 | F7 | Bbmaj7 | Fm7 Bb7 |
+B: Ebmaj7 | Ebm7 | Dm7 | Am7b5 D7#5 | Gm7 | C7 | Cm7 | F7 |
+A: Cm7 | F7 | Bbmaj7 Ebmaj7 | Dm7 Dbm7 | Cm7 | F7 | Bbmaj7 | % |

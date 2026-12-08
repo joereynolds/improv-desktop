@@ -1,0 +1,10 @@
+title: Basin Street Blues
+composer: Spencer Williams
+key: Bb
+tempo: 90
+feel: Swing
+
+Intro: Bbmaj7 Cm7 Dbdim7 Dm7 |
+A: Bb | F7#5 | Bb | Bb7/D | Eb7 | Edim7 | Bb/F | F7 |
+B: Bbmaj7 | D7 | G7 | Dm7 G7 | C7 | F7 | Dm7 Dbdim7 | Cm7 F7 |
+   Bbmaj7 | Am7 D7 | G7 | Ab7 G7 | C7 | F7 | Bb | % |

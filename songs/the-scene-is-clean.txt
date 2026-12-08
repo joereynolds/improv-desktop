@@ -1,0 +1,11 @@
+title: The Scene Is Clean
+composer: Tadd Dameron
+key: Ab
+tempo: 200
+feel: Swing
+
+Intro: Db7 | % | % | % |
+A: Cm7 F7b9 | Bbm7 Eb7 | Abm7 Db7 | Gm7b5 C7 | Bbm7 Eb7 | Cm7 F7b9 | Bbm7 Eb7 | Cm7 F7b9 |
+   Bbm7 | Dbm7 Gb7 | Gm7 | C7 | Fmaj7 | Cm7 F7 | Bbmaj7 Ebmaj7 | Dm7b5 G7b9 |
+A: Cm7 F7b9 | Bbm7 Eb7 | Abm7 Db7 | Gm7b5 C7 | Bbm7 Eb7 | Cm7 F7b9 | Bbm7 Eb7 | Cm7 F7b9 |
+   Bbm7 | Dbm7 Gb7 | Cm7 | F7b9 | Bbm7 | Eb7 | Abmaj7 Dbmaj7 | Dm7b5 G7b9 |

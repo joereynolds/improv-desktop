@@ -1,0 +1,10 @@
+title: Chicken Feathers
+composer: Steve Kuhn
+key: Gm
+tempo: 220
+feel: Swing
+
+A: Gm | Bb7 | Ebmaj7 | Am7b5 D7 | Gm | Em7b5 | Am7b5 | D7 |
+A: Gm | Bb7 | Ebmaj7 | Am7b5 D7 | Gm | Em7b5 | Am7b5 | D7 |
+B: Dm7b5 | % | Em7b5 | % | Fm7 | % | Am7b5 | D7b9 |
+A: Gm | Bb7 | Ebmaj7 | Am7b5 D7 | Gm | Em7b5 | Am7b5 | D7 | Gm |

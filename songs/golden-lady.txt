@@ -1,0 +1,11 @@
+title: Golden Lady
+composer: Stevie Wonder
+key: Eb
+tempo: 90
+feel: Straight 8s
+
+A: Ebmaj7 | Fm7 | Gm7 | Am7 D7sus4 | Ebmaj7 | Fm7 | Gm7 | Am7 D7sus4 |
+B: Ebmaj7 | Bbmaj7 | Abm7 Db9 | Gbmaj7 | F#m7 | B7sus4 B7 | Am9 | D7sus4 |
+C: Gm GmMaj7 | Gm7 Gm6 | Abmaj7 | % | Gm GmMaj7 | Gm7 Gm6 | Abmaj7 | % | Gmaj7 | % | Fm7 | Bb7sus4 |
+# Out-chorus: the vamp rises a half step.
+Coda: Abm AbmMaj7 | Abm7 Abm6 | Amaj7 | % | Am AmMaj7 | Am7 Am6 | Bbmaj7 | % |

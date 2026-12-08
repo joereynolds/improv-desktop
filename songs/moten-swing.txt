@@ -1,0 +1,10 @@
+title: Moten Swing
+composer: Bennie Moten / Buster Moten
+key: Ab
+tempo: 180
+feel: Swing
+
+A: Ab6 | % | Bbm7 Eb7 | % | Bb7 | Eb7 | Ab | Bb7 Eb7 |
+A: Ab6 | % | Bbm7 Eb7 | % | Bb7 | Eb7 | Ab | Dm7b5 G7 |
+B: C6 Am7 | Dm7 G7 | C6 Am7 | Dm7 G7 | C6 Am7 | F6 Em7 Dm7 G7 | Cmaj7 | Bbm7 Eb7 |
+A: Ab6 | % | Bbm7 | Eb7 | Bb7 | Eb7 | Ab6 | % |

@@ -1,0 +1,10 @@
+title: Elizete
+composer: Clare Fischer
+key: C
+tempo: 140
+feel: Bossa
+
+A: Am | Am/G | Dm7/F | E7alt | Ebmaj7 | Dm7 G7 | Cmaj7 | C7 |
+B: Bm7b5 | E7b9 | Em7b5 | A7b9 | Am7b5 | D7 | Bm7b5 | E7b9 |
+A: Am | Am/G | Dm7/F | E7alt | Ebmaj7 | Dm7 G7 | Cmaj7 | C7 |
+C: Bm7b5 | E7b9 | Am7 | D7 | Dbmaj7 | G7b9 | Cmaj7 | Bm7b5 E7b9 |

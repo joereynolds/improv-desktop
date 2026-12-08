@@ -1,0 +1,7 @@
+title: Sweet Georgia Bright
+composer: Charles Lloyd
+key: C
+tempo: 180
+feel: Swing
+
+A: C7 | % | Bb7 | % | C7 | % | Bb7 | % | Eb7 | % | % | % | D7 | Db7 | C7 | % |

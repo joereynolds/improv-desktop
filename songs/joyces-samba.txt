@@ -1,0 +1,8 @@
+title: Joyce's Samba
+composer: Durval Ferreira / Maurício Einhorn
+key: C
+tempo: 200
+feel: Bossa
+
+A: Cmaj7 | Cdim7 | Am7 | D7 | Gm7 | C7 | Fmaj7 | % | Dm7 | G7 | Cmaj7 | % | Fm7 | Bb7 | Ebmaj7 | Dm7b5 G7#5 |
+A: Cmaj7 | Cdim7 | Am7 | D7 | Gm7 | C7 | Fmaj7 | % | Dm7 | G7 | Em7b5 | A7 | D7 | G7 | C Am7 | Dm7 G7 |

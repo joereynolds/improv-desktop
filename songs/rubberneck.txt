@@ -1,0 +1,10 @@
+title: Rubberneck
+composer: Frank Rosolino
+key: Dm
+tempo: 240
+feel: Swing
+
+A: Dm | Bb7 A7 | Dm A7 | Dm | Bb7 A7 | A7 | Dm | % |
+A: Dm | Bb7 A7 | Dm A7 | Dm | Bb7 A7 | A7 | Dm | % |
+B: Gm7 | C7 | F | % | A7 | Dm | Bb7 | A7 |
+A: Dm | Bb7 A7 | Dm A7 | Dm | Bb7 A7 | A7 | Dm | % |

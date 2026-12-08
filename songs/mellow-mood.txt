@@ -1,0 +1,7 @@
+title: Mellow Mood
+composer: Jimmy Smith
+key: Cm
+tempo: 120
+feel: Swing
+
+A: Cm7 | % | % | % | % | % | % | % | Fm7 | % | % | % | Cm7 | % | % | % | Ab7 | % | G7 | % | Cm7 | % | % | % |

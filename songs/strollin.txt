@@ -1,0 +1,9 @@
+title: Strollin'
+composer: Horace Silver
+key: Db
+tempo: 140
+feel: Swing
+
+A: Dbmaj7 | % | Em7 A7 | Ebm7 Ab7 | Dbmaj7 | % | Abm7 Db7 | Gm7 C7 | Fm7 | Bbm7 | Ebm7 | Ab7 | Dbmaj7 | Bbm7 | Eb7 | Ab7 |
+A: Dbmaj7 | % | Em7 A7 | Ebm7 Ab7 | Dbmaj7 | % | Abm7 Db7 | Gm7 C7 | Fm7 | Bbm7 | Eb7 | F#m7 B7 | Fm7 Bb7 | Ebm7 Ab7 | Dbmaj7 Bbm7 | Ebm7 Ab7 |
+Coda: Dbmaj7 Gb7 | Fm7 Bb7#5 | Ebm7 Ab7 | Dbmaj7#11 |

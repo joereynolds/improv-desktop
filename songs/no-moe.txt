@@ -1,0 +1,10 @@
+title: No Moe
+composer: Sonny Rollins
+key: Bb
+tempo: 260
+feel: Swing
+
+A: Bb G7 | Cm7 F7#5 | Bb G7 | Cm7 F7#5 | Fm7 Bb7 | Ebmaj7 Edim7 | Dm7 G7#5 | Cm7 F7#5 |
+A: Bb G7 | Cm7 F7#5 | Bb G7 | Cm7 F7#5 | Fm7 Bb7 | Ebmaj7 Edim7 | Cm7 F7 | Bb |
+B: D7 | % | G7 | % | C7 | % | F7 | % |
+A: Bb G7 | Cm7 F7#5 | Bb G7 | Cm7 F7#5 | Fm7 Bb7 | Ebmaj7 Edim7 | Cm7 F7 | Bb |

@@ -1,0 +1,9 @@
+title: Blue Silver
+composer: Horace Silver
+key: Ebm
+tempo: 150
+feel: Swing
+
+A: Em7 | Ebm7 | E7 | Abm7 | E7 Bbm7 | Dbm7 Gb7 Bmaj7 Bmaj7 | E7 Gb7 | Ab7 Bb7#9 | Ebm | % | % | % |
+B: A7 Eb7b9 | Abm | E7 Bb7 | Ebm | Abm7 D7 | Gmaj7 | E7 Gb7 | Ab7 Bb7 |
+A: Em7 | Ebm7 | E7 | Abm7 | E7 Bbm7 | Dbm7 Gb7 Bmaj7 Bmaj7 | E7 Gb7 | Ab7 Bb7#9 | Ebm | % | % | % |

@@ -1,0 +1,7 @@
+title: Cousin Mary
+composer: John Coltrane
+key: Ab
+tempo: 220
+feel: Swing
+
+A: Ab7 | % | % | % | Db7 | % | Ab7 | % | D7 | Db7 | Ab7 | % |

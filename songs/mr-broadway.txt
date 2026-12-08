@@ -1,0 +1,9 @@
+title: Theme from Mr. Broadway
+composer: Dave Brubeck
+key: Eb
+tempo: 200
+time: 3/4
+feel: Waltz
+
+A: Eb9 | Ab7 | Eb9 | Bb7#9 | Eb9 | Ab7 | Eb9 | Eb7 | Ab7 | Ebm7 | Ab7 | % |
+B: Eb7 | Fm7 | Gb6 | C7 | F9 | % | E9 | % | Eb7#9 | Cm7 | F7#9 | Bb7 |

@@ -1,0 +1,12 @@
+title: Bright Boy
+composer: Kendall Bright
+key: Eb
+tempo: 220
+feel: Swing
+
+Intro: Ebmaj7 | Emaj7#11 | Ebmaj7 | Emaj7#11 |
+A: Ebmaj7 | Em7 A7 | Abmaj7 | Abm7 Db7 | Gm7 C7 | Fm7 Bb7#5 | Ebmaj7 | E7 |
+A: Ebmaj7 | Em7 A7 | Abmaj7 | Abm7 Db7 | Gm7 C7 | Fm7 Bb7#5 | Ebmaj7 | % |
+B: Am7 | D7 | Gmaj7 | % | Gm7 | C7 | Fmaj7 | Fm7 Bb7 |
+A: Ebmaj7 | Em7 A7#5 | Abmaj7 | Abm7 Db7 | Gm7 | C7 | Fm7 | Bb7 | Ebmaj7 |
+Coda: Abm7 Db7 | Gm7 C7 | Fm7 Bb7#5 | Eb7#11 | Eb |

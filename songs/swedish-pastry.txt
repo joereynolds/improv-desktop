@@ -1,0 +1,7 @@
+title: Swedish Pastry
+composer: Barney Kessel
+key: Bb
+tempo: 200
+feel: Swing
+
+A: Bb | Eb7 | Bb | Bb7 | Eb7 | Eb7 Ebm7 | Bb Cm7 | Bb Dbdim7 | Cm7 | F7 | Bb | % |

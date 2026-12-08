@@ -1,0 +1,8 @@
+title: Sunshine Express
+composer: Bud Shank
+key: F
+tempo: 200
+feel: Bossa
+
+# Solo changes: a two-bar samba vamp.
+A: F7 | Eb7 | F7 | Eb7 | F7 | Eb7 | F7 | Eb7 |

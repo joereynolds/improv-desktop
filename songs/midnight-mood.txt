@@ -1,0 +1,10 @@
+title: Midnight Mood
+composer: Joe Zawinul
+key: Db
+tempo: 110
+time: 3/4
+feel: Waltz
+
+A: Dbmaj7/Ab | Amaj7#11 | Dbmaj7/Bb | Amaj7#11 | Dbmaj7/Ab | Amaj7#11 | Dbmaj7/Bb | Db7/B |
+B: Ebm7 | Ab7 | Fm7 | Bb7#9 | Ebm7 | Ab7 | Db7sus4 | Db7 |
+   Ebm7 | Ab7 | Fm7 | Bb7#9 | Ebm7 | Ab7 | Dbmaj7/Ab | Amaj7#11 |

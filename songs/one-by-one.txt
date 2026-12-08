@@ -1,0 +1,10 @@
+title: One by One
+composer: Wayne Shorter
+key: Gm
+tempo: 180
+feel: Swing
+
+A: Am7b5 D7#5 | Gm7 | Cm7 F7 | Bbmaj7 | Am7b5 D7 | Gm7 Gm7/F | Em7b5 Em7b5 Eb7 D7 | Gm7 |
+A: Am7b5 D7#5 | Gm7 | Cm7 F7 | Bbmaj7 | Am7b5 D7 | Gm7 Gm7/F | Em7b5 Em7b5 Eb7 D7 | Gm7 |
+B: E7 A7 | Dm7 Bm7b5 | E7 A7 | Dm7 G7 | Am7b5 D7 | Gm7 Gm7/F | Em7b5 Em7b5 Eb7 D7 | Gm7 |
+A: Am7b5 D7#5 | Gm7 | Cm7 F7 | Bbmaj7 | Am7b5 D7 | Gm7 Gm7/F | Em7b5 Em7b5 Eb7 D7 | Gm7 |

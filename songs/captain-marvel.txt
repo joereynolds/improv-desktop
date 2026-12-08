@@ -1,0 +1,9 @@
+title: Captain Marvel
+composer: Chick Corea
+key: Bb
+tempo: 260
+feel: Bossa
+
+A: Em | % | Bm | % | F#m | % | Bbm | Bbm/Ab | Gm7b5 | C7 | Dbmaj7 | Gbmaj7 | F7 | % |
+B: Bb | % | Eb | % | Dm | Db7 | Cm7 | F7 | Gm | % | Abmaj7 | % |
+C: Dm | Ebmaj7 | Em7b5 | Ebmaj7 | Dm7 | Db7 | Cm7 | F7sus4 |

@@ -1,0 +1,7 @@
+title: Henniger Flats
+composer: David Pritchard
+key: G
+tempo: 120
+feel: Straight 8s
+
+A: G7 | % | % | % | Eb7 | % | C7 | % | A7b9 | % | G7 | % |

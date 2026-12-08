@@ -1,0 +1,10 @@
+title: Bright Size Life
+composer: Pat Metheny
+key: D
+tempo: 160
+feel: Straight 8s
+
+A: Gmaj7 | % | Bb/A | % | D | D/C | Bbmaj7 | G/A |
+A: Gmaj7 | % | Bb/A | % | D | D/C | G/B | G/B D |
+B: G/A | % | F/G | % | A/E | % | D/F# | % |
+Coda: A7 | D |

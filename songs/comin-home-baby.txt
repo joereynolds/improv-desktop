@@ -1,0 +1,7 @@
+title: Comin' Home Baby
+composer: Ben Tucker
+key: Gm
+tempo: 120
+feel: Funk
+
+A: Gm7 | % | % | % | Cm | % | Gm | % | % | Bb7 | A7 Ab7 | Gm |

@@ -1,0 +1,10 @@
+title: Jinrikisha
+composer: Joe Henderson
+key: Db
+tempo: 140
+feel: Bossa
+
+A: Dbmaj7#11 | % | Cm7 | % | Bbm9 | % | Abmaj7 | % | Gbmaj7#11 | % |
+B: Fm7 | % | % | % | Gm7b5 | C7#9 |
+A: Dbmaj7#11 | % | Cm7 | % | Bbm9 | % | Abmaj7 | % | Gbmaj7#11 | % |
+C: Fm7 | % | % | % | Bbm7 | Gbmaj7 | Bmaj7 | Gbmaj7 | Gm7b5 | C7alt |

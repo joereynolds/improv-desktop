@@ -1,0 +1,13 @@
+title: Conception
+composer: George Shearing
+key: Db
+tempo: 220
+feel: Swing
+
+A: Ebm7b5 | Ab7b9 | Dbmaj7 Bm7 | Amaj7 Abmaj7 Abm7 Abm7 | Db7 | Gb7 F7 | Bb7 A7 |
+   Ab7 G7 | F#7 B7 | Emaj7 Amaj7 | Ebm7 Ab7 | Dbmaj7 |
+A: Ebm7b5 | Ab7b9 | Dbmaj7 Bm7 | Amaj7 Abmaj7 Abm7 Abm7 | Db7 | Gb7 F7 | Bb7 A7 |
+   Ab7 G7 | F#7 B7 | Emaj7 Amaj7 | Ebm7 Ab7 | Dbmaj7 |
+B: F#m7 | B7alt | Emaj7 F#m7 | Abm7 Db7 | Gm7 C7 | F#m7 B7 | Em7 | A7 |
+A: Ebm7b5 | Ab7b9 | Dbmaj7 Bm7 | Amaj7 Abmaj7 Abm7 Abm7 | Db7 | Gb7 F7 | Bb7 A7 |
+   Ab7 G7 | F#7 B7 | Emaj7 Amaj7 | Ebm7 Ab7 | Dbmaj7 |

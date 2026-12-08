@@ -1,0 +1,9 @@
+title: Brownout
+composer: Gary Burton
+key: G
+tempo: 160
+feel: Straight 8s
+
+A: G7 | % | % | % | % | % | % | % |
+   % | Eb7 | % | D7alt | % | G7 | % | % | % |
+B: Gm7 | % | Em7 | % | Gm7/D | % | D7sus4 | % | D7alt | % |

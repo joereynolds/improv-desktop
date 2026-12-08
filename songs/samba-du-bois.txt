@@ -1,0 +1,10 @@
+title: Samba du Bois
+composer: Phil Woods
+key: Bbm
+tempo: 200
+feel: Bossa
+
+A: Bbm7 | Abmaj7 | Bbm7 | Abmaj7 | Ebm7 | Ab7 | Em7 | A7sus4 |
+B: Cm7 F7 | Bbmaj7 | Cm7 F7 | Bbmaj7 | Ebm7 | Ab7 | Dm7/G | % |
+A: Bbm7 | Abmaj7 | Bbm7 | Abmaj7 | Ebm7 | Ab7 | Em7 A7 | Fm7 Bb7 |
+C: Dm7 | G7 | Amaj7 | % | Gmaj7 | Amaj7 | Gmaj7 | % |

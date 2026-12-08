@@ -1,0 +1,9 @@
+title: Lie Awake
+composer: Mitch Coodley
+key: G
+tempo: 220
+feel: Bossa
+
+A: D7sus4 | % | D7sus4 B7sus4 | A7sus4 | Gmaj7#11 | F#7sus4 | Em9 | % |
+B: Fm7 | Bb7 | Dbmaj7 | % | Dbmaj7 Cm7 | Bbm7 | E7alt | % |
+A: D7sus4 | % | D7sus4 B7sus4 | A7sus4 | Gmaj7#11 | F#7sus4 | Em9 | % |

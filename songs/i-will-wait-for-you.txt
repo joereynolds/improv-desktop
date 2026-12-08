@@ -1,0 +1,8 @@
+title: I Will Wait for You
+composer: Michel Legrand
+key: Dm
+tempo: 120
+feel: Bossa
+
+A: Dm7 | D7 | Gm7 | % | Gm7/C | C7 | Fmaj7 | Em7b5 A7 |
+A: Dm7 | D7 | Gm7 | % | Dm7 | Em7b5 A7 | Dm7 | Em7b5 A7 |

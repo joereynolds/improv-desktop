@@ -1,0 +1,8 @@
+title: Hassan's Dream
+composer: Benny Golson
+key: Bbm
+tempo: 120
+feel: Swing
+
+A: Bbm | Cdim | Bbm | Ddim | Ebm7 | C7b9 F7 | Bbm | Bbm7 | Gb7 | C7alt C7b9 | Bbm Db7 | Cdim F7 |
+A: Bbm | Cdim | Bbm | Ddim | Ebm7 | C7b9 F7 | Bbm | Bbm7 | Gb7 | C7alt C7b9 | Bbm Db7 | Bbm |

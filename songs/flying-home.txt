@@ -1,0 +1,10 @@
+title: Flying Home
+composer: Lionel Hampton / Benny Goodman
+key: Eb
+tempo: 200
+feel: Swing
+
+A: Eb Eb7/Db | Cm7 Cm7 B7 Bb7 | Eb Eb7/Db | Cm7 Cm7 B7 Bb7 | Eb Eb7/Db | Cm7 Cm7 B7 Bb7 | Eb7 | Bb7 |
+A: Eb Eb7/Db | Cm7 Cm7 B7 Bb7 | Eb Eb7/Db | Cm7 Cm7 B7 Bb7 | Eb Eb7/Db | Cm7 Cm7 B7 Bb7 | Eb7 Bbm7 | Eb7 |
+B: Eb7 | % | Ab6 | % | F7 | % | Bb7 | % |
+A: Eb Eb7/Db | Cm7 Cm7 B7 Bb7 | Eb Eb7/Db | Cm7 Cm7 B7 Bb7 | Eb Eb7/Db | Cm7 Cm7 B7 Bb7 | Eb7 | Bb7 |

@@ -1,0 +1,8 @@
+title: The Sorcerer
+composer: Herbie Hancock
+key: Db
+tempo: 260
+feel: Swing
+
+A: Dbmaj7 | D7 B7 | Em7 | Dm7 | Dbmaj7 | Dmaj7 | A7#9 | D7b9 |
+B: Abm7 | Gm7 | EbmMaj7 | Am7 | Cm7 | Gm7 | A7sus4 Bbmaj7 | Abdim7 |

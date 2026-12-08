@@ -1,0 +1,9 @@
+title: Serenity
+composer: Joe Henderson
+key: Eb
+tempo: 160
+feel: Swing
+
+# 14 bars.
+A: Dm7b5 | G7#5 | Abmaj7#11 Gbmaj7#11 | Em7 A7 | Fm7 Bb7 | Ebmaj7 Ebmaj7 Dm7b5 G7 | Cm7 Cm7/Bb | Abm7 Db7 |
+   G7#5 Gb7 | F7 | Emaj7 | Fm7 Bb7#5 | Ebmaj7 | Dm7b5 G7#5 |

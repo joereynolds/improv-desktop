@@ -1,0 +1,7 @@
+title: The Jody Grind
+composer: Horace Silver
+key: Bbm
+tempo: 150
+feel: Swing
+
+A: Bbm7 | % | % | % | Eb7 | % | Bbm7 | % | A7#11 | B7#11 | Bbm7 | % |

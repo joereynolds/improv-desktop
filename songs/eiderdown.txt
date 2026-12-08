@@ -1,0 +1,9 @@
+title: Eiderdown
+composer: Steve Swallow
+key: G
+tempo: 200
+feel: Swing
+
+A: B7 | % | Em | % | C | % | G | % |
+A: B7 | % | Em | % | C | % | G | % |
+B: Gm7 C7 | % | Fmaj7 | % | Fm7 | Bb7 | Ebmaj7 | % |

@@ -1,0 +1,9 @@
+title: Son of Mr. Green Genes
+composer: Frank Zappa
+key: Dm
+tempo: 130
+feel: Straight 8s
+
+# The solo changes.
+A: Dm | G | Dm | G | Dm | G | Dm | G |
+B: Am | C | Am | C | F G | Am | Bb | % |

@@ -1,0 +1,10 @@
+title: Robbins' Nest
+composer: Sir Charles Thompson / Illinois Jacquet
+key: C
+tempo: 140
+feel: Swing
+
+A: Cmaj7 | % | Ab7 | % | C6/E Ebdim7 | Dm7 G7 | C6 Am7 | Dm7 G7 |
+A: Cmaj7 | % | Ab7 | % | C6/E Ebdim7 | Dm7 G7 | C6 | % |
+B: E7b9 | % | A7b9 | % | D7b9 | % | G7#5 G7 | G7 |
+A: Cmaj7 | % | Ab7 | % | C6/E Ebdim7 | Dm7 G7 | C6 | Dm7 G7 |

@@ -1,0 +1,9 @@
+title: Is It Really True?
+composer: Joanne Brackeen
+key: C
+tempo: 160
+time: 3/4
+feel: Waltz
+
+A: Gbmaj7 | G7 | C7 | B7 | Bbm7 | Dm7 | G7 | C | % | F7 | Dm7/E | Am7 | % | Bbm7 | A7 | Bbm7/Ab |
+B: D7 | G7 | C7 | F | Gm7 | F | Gm7 | F | Gm7 | F | Gm7 | % |

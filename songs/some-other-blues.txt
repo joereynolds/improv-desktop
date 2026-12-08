@@ -1,0 +1,7 @@
+title: Some Other Blues
+composer: John Coltrane
+key: F
+tempo: 220
+feel: Swing
+
+A: F7 | Bb7 | F7 | F7 B7 | Bb7 | Eb7 | Ab7 | Db7 | C7 | Bb7 | F7 | C7#9 |

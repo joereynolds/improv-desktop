@@ -1,0 +1,10 @@
+title: Here's That Rainy Day
+composer: Jimmy Van Heusen
+key: F
+tempo: 80
+feel: Ballad
+
+A: Fm C7/E | Ab/Eb D7 | Dbmaj7 Cm7 | Bbm Bbm7 | Gm7b5 | C7b9 | Fmaj7 | Cm7 F7 |
+B: Bbm7 | Eb7 | Abmaj7 | Dbmaj7 | Gm7b5 | C7 | Fmaj7 | Gm7b5 C7b9 |
+A: Fm C7/E | Ab/Eb D7 | Dbmaj7 Cm7 | Bbm Bbm7 | Gm7b5 | C7b9 | Fmaj7 | Cm7 F7 |
+C: Bbmaj7 | Gm7 C7 | Am7 | Abdim7 | Gm7 | C7 | Fmaj7 | Gm7b5 C7b9 |

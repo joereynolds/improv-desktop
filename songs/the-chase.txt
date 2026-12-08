@@ -1,0 +1,10 @@
+title: The Chase
+composer: Tadd Dameron
+key: Ab
+tempo: 240
+feel: Swing
+
+A: Abmaj7 | Bbm7 Eb7 | Abmaj7 | Bbm7 Eb7 | Abmaj7 F7b9 | Bbm7 Eb7b9 | Abmaj7 F7 | Bbm7 Eb7 |
+A: Abmaj7 | Bbm7 Eb7 | Abmaj7 | Bbm7 Eb7 | Abmaj7 F7b9 | Bbm7 Eb7b9 | Abmaj7 | Ab7 |
+B: Dbmaj7 | Dbm7 | Abmaj7 | F7 | Bb7 | % | Bbm7 | Eb7 |
+A: Abmaj7 | Bbm7 Eb7 | Abmaj7 | Bbm7 Eb7 | Abmaj7 F7b9 | Bbm7 Eb7b9 | Abmaj7 | Bbm7 Eb7 |

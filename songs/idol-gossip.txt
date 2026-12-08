@@ -1,0 +1,11 @@
+title: Idol Gossip
+composer: Gerry Mulligan
+key: Dm
+tempo: 220
+feel: Swing
+
+# The solo changes.
+A: Dm7 | % | Bb7 | % | Dm7 | A7 | Dm7 | % |
+A: Dm7 | % | Bb7 | % | Dm7 | A7 | Dm7 | % |
+B: Bbmaj7 Bdim7 | Cm7 F7 | Bbmaj7 Bdim7 | Cm7 F7 | Bbmaj7 Bdim7 | Cm7 F7 | Bbmaj7 | A7b9 |
+A: Dm7 | % | Bb7 | % | Dm7 | A7 | Dm7 | % |

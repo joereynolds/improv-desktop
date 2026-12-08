@@ -1,0 +1,10 @@
+title: Sugar
+composer: Stanley Turrentine
+key: Cm
+tempo: 120
+feel: Swing
+
+A: Cm7 | Dm7b5 G7#5 | Cm9 | G7#5 | Cm7 | Cm7 | Dm7b5 | G7#5 |
+   Cm9 | % | Fm9 | Eb9 | Dm7b5 | G7#5 | Ab7#11 | G7#5 |
+A: Cm7 | Dm7b5 G7#5 | Cm9 | G7#5 | Cm7 | Cm7 | Dm7b5 | G7#5 |
+   Cm9 | % | Fm9 | Eb9 | Dm7b5 | G7#5 | Cm9 | Dbmaj7 |

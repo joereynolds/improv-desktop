@@ -1,0 +1,13 @@
+title: Fables of Faubus
+composer: Charles Mingus
+key: Bbm
+tempo: 150
+feel: Swing
+
+# The book's solo changes add chromatic 7ths (G7 Ab7 A7 Bb7 B7 | C7 | Db7 … F7) after section B.
+A: Bbm7 | % | Db7#11 | % | Bbm7 | % | Db7#11 | % |
+B: Gm7b5 | C7#5 | FmMaj7 | Db7#11 | C7alt | Bb7#11 | FmMaj7 | % | % | % |
+C: BbmMaj7 | % | GbmMaj7 | % | BbmMaj7 | % | GbmMaj7 | % |
+   Dmaj7#11 | Gmaj7 | Cm7b5 | F7alt | Bb7#11 E7#11 | % | % | % |
+A: Bbm7 | % | Db7#11 | % | Bbm7 | % | Db7#11 | % |
+B: Gm7b5 | C7#5 | FmMaj7 | Db7#11 | C7alt | Bb7#11 | FmMaj7 | % | % | % |

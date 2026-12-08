@@ -1,0 +1,10 @@
+title: Brian's Song (The Hands of Time)
+composer: Michel Legrand
+key: A
+tempo: 110
+feel: Straight 8s
+
+A: A A/G# | D/F# E7/G# | A A/G# | D/F# E7/G# | A A/G# | F#m F#m/E | Dsus Dmaj7 | Bm7/E E7 |
+A: A A/G# | D/F# E7/G# | A A/G# | F#m6 | C#m7 | F#m7 | Bsus B7 | E7 |
+B: Em7 | E | Em7 | Bm7 Bm7/A | G | Bsus B | Bm7/A E7/G# | D/F# D/F# Bm7/E E7 | Bm7/E | % | % | % |
+Ending: A A/G# | D/F# E7/G# | A Amaj7 | Em7/A A7b9 | Dmaj7 | A/C# F#m7 | Bm7 E7 | A |

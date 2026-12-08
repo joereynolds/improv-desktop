@@ -1,0 +1,10 @@
+title: Down for Double
+composer: Freddie Green
+key: Bb
+tempo: 200
+feel: Swing
+
+A: Bb G7 | C7 F7 | Bb G7 | C7 F7 | Bb G7 | C7 F7 | Bb Gm7 | Cm7 F7 |
+A: Bb G7 | C7 F7 | Bb G7 | C7 F7 | Bb G7 | C7 F7 | Bb Cm7 | Bbdim7 Bb |
+B: Bb7 | % | Eb | % | C7 | % | F7 | % |
+A: Bb G7 | C7 F7 | Bb G7 | C7 F7 | Bb G7 | C7 F7 | Bb | % |

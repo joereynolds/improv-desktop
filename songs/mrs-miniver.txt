@@ -1,0 +1,10 @@
+title: Mrs. Miniver
+composer: Dexter Gordon
+key: Eb
+tempo: 160
+feel: Swing
+
+A: Bbm7 Eb7 | Bbm7 Eb7 | Abm7 Db7 | Abm7 Db7 | Fm7 Bb7 | Fm7 Bb7 | Ebmaj7 | Fm7 Bb7 F#m7 B7 |
+A: Bbm7 Eb7 | Bbm7 Eb7 | Abm7 Db7 | Abm7 Db7 | Fm7 Bb7 | Fm7 Bb7 | Ebmaj7 | Dm7b5 G7#5 |
+B: Cm7 | Dm7b5 G7#5 | Cm7 | Cm7 F7 | Bbm7 | Cm7b5 F7#5 | Bbm7 Ab7 | Gb7 E7 |
+A: Bbm7 Eb7 | Bbm7 Eb7 | Abm7 Db7 | Abm7 Db7 | Fm7 Bb7 | Fm7 Bb7 | Ebmaj7 | Fm7 Bb7 F#m7 B7 |

@@ -1,0 +1,9 @@
+title: Nutville
+composer: Horace Silver
+key: Cm
+tempo: 220
+feel: Bossa
+
+# Latin on the A section, swing on the B section.
+A: Cm9 | % | % | % | Cm9 | % | % | Dm7b5 C7#5 | Fm9 | % | % | Dbmaj7 | Cm7 | % | % | % |
+B: Ab9 | G9 | Gb9 | % | Ab9 | G9 | C9 | % |

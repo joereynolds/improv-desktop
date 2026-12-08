@@ -1,0 +1,11 @@
+title: Same Shame
+composer: Bobby Hutcherson
+key: Ab
+tempo: 120
+feel: Straight 8s
+
+# A sits over an Ab pedal, B over a G pedal. The book has Gbmaj7#5 in bars 5-6.
+A: Abaug | % | Gbmaj7 | % | Gbmaj7 | % | Bb7#5 | % |
+A: Abaug | % | Gbmaj7 | % | Gbmaj7 | % | Bb7#5 | % |
+B: F | A | Dm | A | F | A | Dm | A |
+A: Abaug | % | Gbmaj7 | % | Gbmaj7 | % | Bb7#5 | % |

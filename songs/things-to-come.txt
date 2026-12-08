@@ -1,0 +1,10 @@
+title: Things to Come
+composer: Dizzy Gillespie / Gil Fuller
+key: Fm
+tempo: 320
+feel: Swing
+
+A: Fm Gdim7 | Fm/Ab Gdim7 | Fm | Gm7b5 C7 | Fm Gdim7 | Fm/Ab Gdim7 | Fm | Gm7b5 C7 |
+A: Fm Gdim7 | Fm/Ab Gdim7 | Fm | Gm7b5 C7 | Fm Gdim7 | Fm/Ab Gdim7 | Fm | % |
+B: Fm9 | Bb7b9 | Ebmaj7 | % | Ebm9 | Ab7b9 | Dbmaj7 | Gm7b5 C7 |
+A: Fm Gdim7 | Fm/Ab Gdim7 | Fm | Gm7b5 C7 | Fm Gdim7 | Fm/Ab Gdim7 | Fm | % |

@@ -1,0 +1,7 @@
+title: Semblance
+composer: Keith Jarrett
+key: Ab
+tempo: 260
+feel: Swing
+
+A: E7sus4 | Dmaj7 D7 | Eb7 | Abmaj7 | Dbmaj7 | Ebmaj7 Eb7 | Dbmaj7 | C7 | FmMaj7 | F#7 | B7 | % |

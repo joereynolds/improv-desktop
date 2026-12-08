@@ -1,0 +1,12 @@
+title: Saga of Harrison Crabfeathers
+composer: Steve Kuhn
+key: Em
+tempo: 180
+time: 3/4
+feel: Waltz
+
+# The solo form: minor chords Aeolian, maj7#11 chords Lydian.
+A: Em7 | % | % | % | % | % | % | % | Cmaj7#11 | % | % | % | Em7 | % | % | % |
+B: Dm7 | % | % | % | % | % | % | % | Bbmaj7#11 | % | % | % | Dm7 | % | % | % |
+C: Abmaj7#11 | % | % | % | % | % | % | % |
+D: Cm7 | % | % | % | % | % | % | % | Abmaj7#11 | % | % | % | Cm7 | % | % | % |

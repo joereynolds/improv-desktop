@@ -1,0 +1,12 @@
+title: Island Birdie
+composer: McCoy Tyner
+key: Eb
+tempo: 200
+feel: Straight 8s
+
+A: Eb | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 | Dm7b5 G7 | Cm7 F7 | Fm7 Bb7 | Eb |
+A: Eb | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 | Dm7b5 G7 | Cm7 F7 | Fm7 Bb7 | Eb |
+B: Ab7 | % | F#m7 | B7 | Ab7 | % | Fm7 Bb7 | F#m7 B7 |
+B: Ab7 | % | F#m7 | B7 | Ab7 | % | Fm7 Bb7 | F#m7 B7 |
+Tag: Ab7 | Bb7 |
+A: Eb | Fm7 Bb7 | Gm7 C7 | Fm7 Bb7 | Dm7b5 G7 | Cm7 F7 | Fm7 Bb7 | Eb |

@@ -1,0 +1,9 @@
+title: Lunar Tune
+composer: Booker Ervin
+key: Fm
+tempo: 280
+feel: Swing
+
+A: Fm7 Gbmaj7 | Fm7 Gbmaj7 | % | % | Bbm7 Bmaj7 | Bbm7 Bmaj7 | % | % |
+B: E7 | % | D7 | % |
+A: Fm7 Gbmaj7 | Fm7 Gbmaj7 | % | % |

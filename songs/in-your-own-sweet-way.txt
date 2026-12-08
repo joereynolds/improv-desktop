@@ -1,0 +1,12 @@
+title: In Your Own Sweet Way
+composer: Dave Brubeck
+key: Bb
+tempo: 140
+feel: Swing
+
+A: Am7b5 D7b9 | Gm7 C7 | Cm7 F7 | Bb6 Ebmaj7 | Abm7 Db7 | Gbmaj7 Bmaj7 | Cm7b5 F7b9 | Bbmaj7#11 |
+A: Am7b5 D7b9 | Gm7 C7 | Cm7 F7 | Bb6 Ebmaj7 | Abm7 Db7 | Gbmaj7 Bmaj7 | Cm7b5 F7b9 | Bbmaj7#11 |
+B: Em7b5 A7b9 | Dmaj7 | Em7 A7 | Dmaj7 | Dm7 G7 | Cmaj7 | Ebm7 Ab7 | G7 |
+A: Am7b5 D7b9 | Gm7 C7 | Cm7 F7 | Bb6 Ebmaj7 | Abm7 Db7 | Gbmaj7 Bmaj7 | Cm7b5 F7b9 | Bbmaj7#11 |
+# Interlude between choruses: Eb Dorian.
+Interlude: Ebm7 | % |

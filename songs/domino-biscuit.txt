@@ -1,0 +1,8 @@
+title: Domino Biscuit
+composer: Steve Swallow
+key: Db
+tempo: 140
+time: 3/4
+feel: Waltz
+
+A: Db | % | Gbmaj7 | % | Cmaj7#11 | % | % | Gbmaj7 | Db | Ab7 |

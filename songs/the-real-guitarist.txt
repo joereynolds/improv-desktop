@@ -1,0 +1,8 @@
+title: The Real Guitarist (in the House)
+composer: Steve Kuhn
+key: G
+tempo: 200
+feel: Bossa
+
+A: Gmaj7#11 | % | % | % | Fmaj7#11 | % | % | % | Dmaj7#11 | % | Gmaj7#11 | G7 |
+B: Cmaj7 | % | Bbmaj7#11 | % | Am | % | % | % |

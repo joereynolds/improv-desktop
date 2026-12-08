@@ -1,0 +1,10 @@
+title: Doin' the Pig
+composer: Steve Swallow
+key: G
+tempo: 140
+feel: Straight 8s
+
+A: G | C C#dim7 D7 D7 | G | C C#dim7 D7 D7 | G | C C#dim7 D7 D7 | G7 | D7 G |
+B: Bm7b5 E7 | Am7 D7 | G7 | D7 | A7 |
+C: E7 | A7 Bbdim7 B7 B7 | E7 | A7 Bbdim7 B7 B7 | E7 | A7 Bbdim7 B7 B7 | D7 | A7 D7 |
+D: G | C C#dim7 D7 D7 | G | C C#dim7 D7 D7 | G | C C#dim7 D7 D7 | G7 | D7 G |

@@ -1,0 +1,11 @@
+title: Conference of the Birds
+composer: Dave Holland
+key: Dm
+tempo: 120
+time: 5/4
+grouping: 3+2
+feel: Straight 8s
+
+# Intro: open bass solo on D Aeolian.
+A: Dm Dm Dm F F | Bb Bb Bb Eb Eb | Dm Dm Dm F F | Bb Bb Bb Eb Eb |
+   Dm Dm Dm F F | Bb Bb Bb Eb Eb | Dm Dm C G/B G/B | Dm |

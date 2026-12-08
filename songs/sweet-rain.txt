@@ -1,0 +1,8 @@
+title: Sweet Rain
+composer: Michael Gibbs
+key: Db
+tempo: 66
+feel: Ballad
+
+A: A7#9 | F7alt | Gbmaj7 Ab7 | Dbmaj7 Dbmaj7 Dm7b5 G7 | C7#11 | B7#11 | Bb7#11 | A7#11 |
+   Dbmaj7 | Emaj7/Db | A7/Db | Gbmaj7/Db |

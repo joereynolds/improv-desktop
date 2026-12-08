@@ -1,0 +1,10 @@
+title: Tame Thy Pen
+composer: Richard Niles
+key: Em
+tempo: 160
+time: 3/4
+feel: Waltz
+
+A: B7alt | % | Em6 | % | Am7 Abm7b5 | G/B Cmaj7/E | Bbmaj7#11 |
+A: B7alt | % | Em6 | % | Am7 Abm7b5 | G/B Cmaj7/E | Bbmaj7#11 |
+B: B7alt | F#m7 | Em7 | F#m7 | Em7 | Abmaj7#11 | Cmaj7 | Fmaj7 | Bbmaj7#11 |

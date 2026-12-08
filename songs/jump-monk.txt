@@ -1,0 +1,12 @@
+title: Jump Monk
+composer: Charles Mingus
+key: Fm
+tempo: 200
+feel: Swing
+
+# Intro (repeat until cue): Fm Db7 | Gm7b5 C7.
+A: Fm | Db7 | Gm7b5 | C7 | Fm | Db7 | Gm7b5 | C7 |
+B: Fm7 | Eb7sus4 | Db7 | C7#5 | Bbm7 | Ab7 | Gm7b5 | Gb7 |
+A: Fm | Db7 | Gm7b5 | C7 | Fm | Db7 | Gm7b5 | C7 |
+B: Fm7 | Eb7sus4 | Db7 | C7#5 | Bbm7 | Ab7 | Gm7b5 | Gb7 F7 |
+C: Bbm6 | % | Cm7b5 | F7#5 | Bbm6 | BbmMaj7 | Cm7b5 | F7#5 |

@@ -1,0 +1,11 @@
+title: Beneath It All
+composer: Gary Anderson
+key: Ab
+tempo: 120
+time: 3/4
+feel: Ballad
+
+# Bar 7 is C diminished with a major 7th in the book.
+A: Abmaj7#11 | % | Gm7 | % | Abmaj7#11 | % | Cdim7 | % |
+B: Ebmaj7#11 | % | Dmaj7 | % | Bbmaj7#11 | % | A7#9 | % |
+C: Bbmaj7#11 | % | Cmaj7#11 | % | Dbmaj7#11 | % | % | % |

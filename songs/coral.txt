@@ -1,0 +1,7 @@
+title: Coral
+composer: Keith Jarrett
+key: Bb
+tempo: 66
+feel: Ballad
+
+A: Cm7 F7 | D/Bb Bbmaj7 | Am7b5 D7b9 | Gm7 C7 | Bmaj7 F#maj7/A# | G#m7 Bmaj7/F# | Gmaj7#11 Gb7sus4 | Fm7 Fm7 Dm7b5 G7b9 |

@@ -1,0 +1,10 @@
+title: Tippin'
+composer: Horace Silver
+key: Bb
+tempo: 200
+feel: Swing
+
+A: Bb G7b9 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Bb7 | Eb Edim7 | Dm7 G7b9 | C7 F7 |
+A: Bb G7b9 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Bb7 | Eb Edim7 | Dm7 G7 | Gm7 F7 Bb Bb |
+B: Am7 | D7 | Abm7 | Db7 | Gm7 | C7 | Cm7b5 | F7 |
+A: Bb G7b9 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Bb7 | Eb Edim7 | Dm7 G7 | Cm7 F7 Bb Bb |

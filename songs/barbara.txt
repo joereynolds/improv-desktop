@@ -1,0 +1,12 @@
+title: Barbara
+composer: Horace Silver
+key: Gb
+tempo: 160
+time: 3/4
+feel: Waltz
+
+A: Bb7alt | % | Ab7alt | % | Bb7alt | B7#11 Db7#11 | Bbm7/Db | % |
+   Abm7 | Abm7 Db7b9 | Gbmaj7 | % | Fm7 | Bb7 | Gm7 C7b9 | Fm7 Bb7b9 |
+A: Bb7alt | % | Ab7alt | % | Bb7alt | B7#11 Db7#11 | Bbm7/Db | % |
+   Abm7 | Abm7 Db7b9 | Gbmaj7 | % | Fm7 | Fm7 Bb7 | Gm7 | C7b9 |
+B: F#m7 B7 | Fm7 Bb7 | Ebmaj9 Dbmaj9 | Bmaj9 Dbmaj9 | Ebmaj9 Dbmaj9 | Bmaj9 Dbmaj9 |

@@ -1,0 +1,7 @@
+title: Las Vegas Tango
+composer: Gil Evans
+key: Em
+tempo: 70
+feel: Straight 8s
+
+A: Em7 | % | % | % | Am7 | % | Em7 | % | Am7 | % | Em7 | % |

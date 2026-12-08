@@ -1,0 +1,11 @@
+title: Three Flowers
+composer: McCoy Tyner
+key: Eb
+tempo: 160
+time: 3/4
+feel: Waltz
+
+A: Ebmaj7 | Dbmaj7 | Ebmaj7 | Dbmaj7 | Ebmaj7 | Dbmaj7 | Am7 | D7 |
+B: Gmaj7 | F7 | Gmaj7 | F7 | Emaj7 | D7 | Emaj7 | Fm7 Bb7 |
+A: Ebmaj7 | Dbmaj7 | Ebmaj7 | Dbmaj7 | Ebmaj7 | Dbmaj7 | Am7 | D7 |
+B: Gmaj7 | F7 | Gmaj7 | F7 | Emaj7 | D7 | Emaj7 | Fm7 Bb7 |

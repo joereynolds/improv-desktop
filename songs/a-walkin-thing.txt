@@ -1,0 +1,10 @@
+title: A Walkin' Thing
+composer: Benny Carter
+key: Dm
+tempo: 140
+feel: Swing
+
+A: Dm Dm/C | Bm7b5 Bbmaj7 | Dm/A Gm7 | Dm/F Dm/F Em7b5 A7 | Dm Dm/C | Bm7b5 Bbmaj7 | Dm/A Gm7 | Dm/F Dm/F Em7b5 A7 |
+A: Dm Dm/C | Bm7b5 Bbmaj7 | Dm/A Gm7 | Dm/F Dm/F Em7b5 A7 | Dm Dm/C | Bm7b5 Bbmaj7 | Dm/A Gm7 | Dm Gm Dm Dm |
+B: Cm7 F7 | Bbmaj7 | Cm7 F7 | Bbmaj7 | Cm7 F7 | Bbmaj7 | Bm7 E7 | A7 |
+A: Dm Dm/C | Bm7b5 Bbmaj7 | Dm/A Gm7 | Dm/F Dm/F Em7b5 A7 | Dm Dm/C | Bm7b5 Bbmaj7 | Dm/A Gm7 | Dm Dm Em7b5 A7 |

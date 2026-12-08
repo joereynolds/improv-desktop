@@ -1,0 +1,8 @@
+title: Mr. Sims
+composer: John Coltrane
+key: Cm
+tempo: 140
+feel: Swing
+
+# The solo changes: a minor blues. The head sits over a pedal.
+A: Cm | % | % | % | Fm7 | % | Cm7 | % | Dm7b5 | G7 | Cm | % |

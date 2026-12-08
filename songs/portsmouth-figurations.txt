@@ -1,0 +1,9 @@
+title: Portsmouth Figurations
+composer: Steve Swallow
+key: Em
+tempo: 260
+feel: Straight 8s
+
+Intro: Em7 | Cmaj7 Bm7 | Am7 Fmaj7 | Em7 |
+A: Em7 | % | % | % | Am7 | % | % | % |
+B: Gmaj7 | Cmaj7 | Bm7 | Am7 | Fmaj7 | Em7 | Cmaj7 Bm7 | Am7 Fmaj7 | Em7 |

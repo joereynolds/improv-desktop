@@ -1,0 +1,13 @@
+title: Crystal Silence
+composer: Chick Corea
+key: Am
+tempo: 60
+feel: Ballad
+
+A: Am | Em | Fmaj7#11 | Bm7 | Bbmaj7 | Am | Bm C D7sus4 Eb7b9 | Am | Bbmaj7#11 |
+A: Am | Em | Fmaj7#11 | Bm7 | Bbmaj7 | Am |
+B: Dm | E7#9 | Dm | E7#9 | Fmaj7 | G7sus4 | Am | % |
+C: D | Am | Bb | Fm7 | C | Gm7 | B7alt | E7sus4 E7 |
+   Am7 | Em | Fmaj7#11 | Bm7 | Bbmaj7 | Am | Bm C D7sus4 Eb7b9 | Am |
+   Bbmaj7 | Bm C D7sus4 Eb7b9 | Am |
+Ending: Fmaj7/A | Am |

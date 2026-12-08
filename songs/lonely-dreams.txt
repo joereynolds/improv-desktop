@@ -1,0 +1,10 @@
+title: Lonely Dreams
+composer: Terry Gibbs
+key: Bb
+tempo: 70
+feel: Ballad
+
+A: G7#11 | Dbm7 Gb7 | G7#11 | Dbm7 Gb7 | Cm7 F7 | B7#11 | Bb | Am7 D7 |
+A: G7#11 | Dbm7 Gb7 | G7#11 | Dbm7 Gb7 | Cm7 F7 | B7#11 | Bb | Am7 D7 |
+B: Am7 E7#11 | Am7 G#dim7 | Am7 E7b9 | Cm7 F7 | Bb Bdim7 | Cm7 F7 | Bb | Am7 Ab7#11 |
+A: G7#11 | Dbm7 Gb7 | G7#11 | Dbm7 Gb7 | Cm7 F7 | B7#11 | Bb | % |

@@ -1,0 +1,11 @@
+title: Long As You Know You're Living Yours
+composer: Keith Jarrett
+key: F
+tempo: 110
+feel: Funk
+
+# Intro: funk comping in F, piano solo. Solos are open on A7b9.
+A: F | % | Bb/F | F | C | Bb C | F | Bb |
+B: Am Bb | F/C | C7 | % | Bb C | F | Bb/F | % |
+C: Bb/F | Am Dm | G C7 | F | % | Bb | F | F C | Bb Am | F/C C7 | F | F C7 | F Bb |
+Solos: A7b9 | % |

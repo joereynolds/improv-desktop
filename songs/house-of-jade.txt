@@ -1,0 +1,10 @@
+title: House of Jade
+composer: Wayne Shorter
+key: Cm
+tempo: 90
+feel: Swing
+
+# Intro: Bbmaj7 | Amaj7 | Em7 | Ebmaj7#11.
+A: Dm7b5 Dbmaj7 | Cm7 Db7 | Eb7 F7 | Db7 Cm7 | Dm7b5 Dbmaj7 | Cm7 F7 | Eb7 F7 | Db7 Cm7 |
+B: Eb7sus4 | % | % | % | D7sus4 | D7sus4 D7sus4 D7sus4 Db7 | Cm7 | Eb7 |
+A: Dm7b5 Dbmaj7 | Cm7 Db7 | Eb7 F7 | Db7 Cm7 | Dm7b5 Dbmaj7 | Cm7 Db7 | Eb7 F7 | Db7 Cm7 |

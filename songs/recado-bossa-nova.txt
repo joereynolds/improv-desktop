@@ -1,0 +1,10 @@
+title: Recado Bossa Nova
+composer: Djalma Ferreira / Luiz Antônio
+key: Dm
+tempo: 160
+feel: Bossa
+
+A: Dm | % | A7 | % | D7 | % | Gm | % | Gm6/E | A7 | Dm | % | E7 | % | A7 | % |
+A: Dm | % | A7 | % | D7 | % | Gm | % | Gm6/E | A7 | Dm | % | Cm7 | A7 | Dm | % |
+B: D7 | % | Gm | % | E7 | % | Am | A7 |
+A: Dm | % | A7 | % | D7 | % | Gm | % | Gm6/E | A7 | Dm | % | Cm7 | A7 | Dm | % |

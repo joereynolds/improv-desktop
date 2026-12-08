@@ -1,0 +1,11 @@
+title: Little Waltz
+composer: Ron Carter
+key: Fm
+tempo: 120
+time: 3/4
+feel: Waltz
+
+A: Fm | Em7b5 | Ebm6 | Dbmaj7 | G7 | C7 | Fm | C7 |
+A: Fm | Em7b5 | Ebm6 | Dbmaj7 | G7 | C7 | Fm | C7 | Fm | % |
+B: Dm7b5 | G7 | C7 | F7 | Bbm7 | Eb7 | Ab | G C7 |
+C: F | Em7b5 | Ebm6 | Db | G7 | C7 | F | % |

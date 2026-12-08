@@ -1,0 +1,10 @@
+title: I Can't Get Started
+composer: Vernon Duke
+key: C
+tempo: 66
+feel: Ballad
+
+A: Cmaj7 Am7 | Dm7 G7 | E7 Am7b5 | D7b9 G7sus4 | Cmaj7 Am7 | Dm7 G7b9 | E7 A7 | D7 G7sus4 |
+A: Cmaj7 Am7 | Dm7 G7 | E7 Am7b5 | D7b9 G7sus4 | Cmaj7 Am7 | Dm7 G7b9 | C6 Bb7#11 | Cmaj7 |
+B: Em7 A7 | Em7 A7 | Dmaj7 Gmaj7 | Dmaj7 | Dm7 G7 | Dm7 G7 | Em7 A7 | D7 G7sus4 |
+A: Cmaj7 Am7 | Dm7 G7 | E7 Am7b5 | D7b9 G7sus4 | Cmaj7 A7b9 | Dm7 G7 | C6 | Dm7 G7 |

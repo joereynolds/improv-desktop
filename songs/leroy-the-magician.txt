@@ -1,0 +1,9 @@
+title: Leroy the Magician
+composer: Gary Burton
+key: F
+tempo: 140
+feel: Straight 8s
+
+A: F7 | % | % | % | Bb7 | % | F7 | % |
+Solos: E7 | A7 | D7 | G7 | C7 | F7 | Ab7 | Bb7 C7 | C7 | % |
+Ending: Db7 | D7 Eb7 E7 E7 | F7 | % |

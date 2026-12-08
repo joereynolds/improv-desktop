@@ -1,0 +1,9 @@
+title: Day Waves
+composer: Chick Corea
+key: Dm
+tempo: 150
+feel: Bossa
+
+A: Dm7 | Bb | Gm6 | E7 Fmaj7#11 | G7 Am | Dm7 | E7#9 | F |
+B: F#m7b5 | G7sus4 | % | Eb7#11/G | % | F#m7b5 | FmMaj7 | C/E |
+C: Bb7/D | G/D | A7/C# | F/C | Ab7sus4 | Ab7 Bbm | Bbm | Ebdim Ebmaj7 |

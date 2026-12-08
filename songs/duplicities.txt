@@ -1,0 +1,10 @@
+title: Duplicities
+composer: Jack Stock
+key: Eb
+tempo: 120
+feel: Straight 8s
+
+# The solo changes. "lyd." chords in the book are written as maj7#11.
+A: Ebmaj7/Bb | Gbmaj7/Bb | Am7 | Bb C/Bb | Abmaj7#11 | G7alt | Bmaj7/F# | Amaj7/E |
+B: Em7 | Am7 | Dm7 | Dbmaj7#11 | Emaj7/B | B7sus4 | % | % |
+C: Am7 | Abmaj7#11 | Cmaj7/G | G7sus4 | % | % |

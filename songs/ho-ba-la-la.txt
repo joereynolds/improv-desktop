@@ -1,0 +1,10 @@
+title: Ho-Ba-La-Lá
+composer: João Gilberto
+key: G
+tempo: 130
+feel: Bossa
+
+A: Am7 | D7 Ebdim7 | Em | C#dim7 | Am7 | D7 | G Em | Am7 E7b9 |
+A: Am7 | D7 Ebdim7 | Em | C#dim7 | Am7 | D7 | G | Db7#11 |
+B: Cm7 | F7 | Bbmaj7 | Bb6 Bbdim7 | Cm7 | F7 | Am7 | D7 |
+A: Am7 | D7 Ebdim7 | Em | C#dim7 | Am7 | D7 | G Gm | G |

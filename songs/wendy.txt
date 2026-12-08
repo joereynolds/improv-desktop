@@ -1,0 +1,10 @@
+title: Wendy
+composer: Paul Desmond
+key: Eb
+tempo: 160
+feel: Swing
+
+A: Ebmaj7 | C7sus4 C7 | Fm7 | Bb7 | Gm7 | C7 | Abm7 | Db7 | Gm7 | Gbdim7 | Fm7 | Dm7 G7#5 | Cm7 | F7 | Bb7sus4 | Bb7 |
+A: Ebmaj7 | C7sus4 C7 | Fm7 | Bb7 | Gm7 | C7 | Abm7 | Db7 |
+C: Ebmaj7 | Am7 D7 | G7sus4 G7 | C7 | Fm7 | Bb7sus4 Bb7 | Bmaj7 | Emaj7 |
+Coda: Eb |

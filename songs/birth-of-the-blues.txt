@@ -1,0 +1,10 @@
+title: The Birth of the Blues
+composer: Ray Henderson
+key: C
+tempo: 110
+feel: Swing
+
+A: C C#dim7 | Dm7 Ebdim7 | Em7 E7 | F6 F#dim7 | G7 F6 Em7 Ebm7 | Dm7 G7 | C6 Am7 | Dm7 Db7 |
+A: C C#dim7 | Dm7 Ebdim7 | Em7 E7 | F6 F#dim7 | G7 F6 Em7 Ebm7 | Dm7 G7 | C6 Dbmaj7 | C6 F7 |
+B: E7 Bm7b5 | E7 Bm7b5 | E7 F7 | E7 | Em7 A7 | Em7 A7 | Am7/D D7 | G7 |
+A: C C#dim7 | Dm7 Ebdim7 | Em7 E7 | F6 F#dim7 | G7 F6 Em7 Ebm7 | Dm7 G7 | C | Dm7 G7 |

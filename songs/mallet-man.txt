@@ -1,0 +1,8 @@
+title: Mallet Man
+composer: Gordon Beck
+key: F
+tempo: 180
+feel: Straight 8s
+
+# Intro: Ab7sus4 | % | Gbmaj7 | % | F7 vamp.
+A: Eb7 Db7 | B7 A7 | Ab7sus4 | % | Gbmaj7 | % | Emaj7#11 | F/Db | C7sus4 | % | % | % |

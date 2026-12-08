@@ -1,0 +1,10 @@
+title: Wow
+composer: Lennie Tristano
+key: F
+tempo: 260
+feel: Swing
+
+A: Gm9 | C7 | F6 Gm7 | Am7 Abmaj7 | Gmaj7 | Gbm7 | Fmaj7 | F#dim7 |
+A: Gm9 | C7 | F6 Gm7 | Am7 Abmaj7 | Gmaj7 | Gbm7 | Fmaj7 | % |
+B: Cm7 | F7 | Bbmaj7 | % | G7#11 | % | C7#11 | % |
+A: Gm9 | C7 | F6 Gm7 | Am7 Abmaj7 | Gmaj7 | Gbm7 | Fmaj7 | F#dim7 |

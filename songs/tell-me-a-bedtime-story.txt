@@ -1,0 +1,11 @@
+title: Tell Me a Bedtime Story
+composer: Herbie Hancock
+key: G
+tempo: 120
+feel: Straight 8s
+
+Intro: Gmaj7 | % | F#m7 | % | Gmaj7 | % | F#m7 | % |
+A: Gmaj7 | % | F#m7 | % | Gmaj7 | F#m7 | Cmaj7 | % |
+   Bmaj7 Gmaj7 | Emaj7 Cmaj7 | Bmaj7 Gmaj7 | Emaj7 Cmaj7 |
+B: F#m7 | B7#5 | Emaj7 E7#9 | Eb7#9 | Dmaj7 | C#m7 | Cmaj7 | % |
+   Bmaj7 Gmaj7 | Emaj7 Cmaj7 | Bmaj7 Gmaj7 | Emaj7 Cmaj7 |

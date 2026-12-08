@@ -1,0 +1,10 @@
+title: The Summer Knows
+composer: Michel Legrand
+key: Fm
+tempo: 80
+feel: Ballad
+
+A: Fm | Fm/E | Fm/Eb | Dm7b5 | Bbm7 | BbmMaj7 | Bbm7/Ab Gm7b5 | C7sus4 C7b9 |
+B: Fmaj7 | Bbm6/F | Fmaj7 | Cm7/F | Bbmaj7 | Bm7b5 E7b9 | Amaj7 E7b9 | Amaj7 Eb7b9 |
+C: Abmaj7 Eb7b9 | Abmaj7 D7b9 | G | Gm7b5 | Fmaj7/C | Gm7b5/C | Fmaj7/C | Bbm6/C |
+D: FmMaj7 Fdim7 | Gm7b5/C | Fm | % |

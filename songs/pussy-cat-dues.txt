@@ -1,0 +1,8 @@
+title: Pussy Cat Dues
+composer: Charles Mingus
+key: Eb
+tempo: 60
+feel: Ballad
+
+# Slow 12/8 blues. Solos are on an Eb blues.
+A: D7 Bb7 | D7 Bb7 | D7 Bb7 | D7 Ab7 | G7 | C7 | D7 Bb7 | D7 B7 | Em7 A7 | Fm7 Bb7 | Eb Eb7 Ab Adim7 | Eb7 |

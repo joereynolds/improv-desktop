@@ -1,0 +1,10 @@
+title: For Heaven's Sake
+composer: Elise Bretton, Sherman Edwards, Donald Meyer
+key: F
+tempo: 72
+feel: Ballad
+
+A: Gm7b5 C7b9 | Fmaj7 F#dim7 | Gm7b5 C7b9 | Fmaj7 F7 | Bbm7 | Am7 Abdim7 | Gm7 C7 | F6 |
+A: Gm7b5 C7b9 | Fmaj7 F#dim7 | Gm7b5 C7b9 | Fmaj7 F7 | Bbm7 | Am7 Abdim7 | Gm7 C7 | F6 |
+B: Ebm7 Gbm6 | Dbmaj7 Ddim7 | Ebm7 Gbm6 | Dbmaj7 | Fm Db/F | Fm6 Fm7 | Bbm7 | Gm7 C7 |
+A: Gm7b5 C7b9 | Fmaj7 F#dim7 | Gm7b5 C7b9 | Fmaj7 F7 | Bbm7 | Am7 Abdim7 | Gm7 C7 | F6 |

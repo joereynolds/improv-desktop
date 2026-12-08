@@ -1,0 +1,10 @@
+title: Jeannine
+composer: Duke Pearson
+key: Abm
+tempo: 220
+feel: Swing
+
+A: Abm7 | % | % | % | % | % | % | % | Gbm7 | B7 | Emaj7 | A7#11 | Bbm7 | Eb7 | Abmaj7 | % |
+A: Abm7 | % | % | % | % | % | % | % | Gbm7 | B7 | Emaj7 | A7#11 | Bbm7 | Eb7 | Abmaj7 | Ebm7 Ab7 |
+B: Dbmaj7 | Gm7 C7 | Fmaj7 | % | Fm7 | Bb7 | Bbm7 | Eb7 |
+A: Abm7 | % | % | % | % | % | % | % | Gbm7 | B7 | Emaj7 | A7#11 | Bbm7 | Eb7 | Abmaj7 | % |

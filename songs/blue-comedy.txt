@@ -1,0 +1,9 @@
+title: Blue Comedy
+composer: Michael Gibbs
+key: Eb
+tempo: 150
+feel: Swing
+
+A: Eb7 | Ab7 | Eb7 | D7 | Db7 | Db7 D7 | G7 | F#7alt | B7#9 | E7#9 | F7b9 | % |
+# Interlude between soloists, even 8ths.
+Interlude: Amaj7#11 | % | % | % | % | % | Bb7b9 | % |

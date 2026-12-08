@@ -1,0 +1,10 @@
+title: The More I See You
+composer: Harry Warren
+key: Eb
+tempo: 120
+feel: Swing
+
+A: Eb Fm7 | Gm7 C7b9 | Fm7 | Bb7 | Eb Fm7 | Gm7 C7b9 | Fm7 | Bb7 |
+B: Eb | Dbm7 Gb7 | Bmaj7 C7alt | Bmaj7 Bb7 | Eb | F7 | Fm7 | Bb7sus4 |
+A: Eb Fm7 | Gm7 C7b9 | Fm7 | Bb7 |
+C: Eb Fm7 | Gm7 Bbmaj7 | Bbm7 | Eb7 | Abmaj7 | Abm7 Db7 | Eb Gm7 | C7 F7 | Eb | Fm7 Bb7 | Eb | Fm7 Bb7 |

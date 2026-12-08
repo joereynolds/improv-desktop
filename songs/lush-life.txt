@@ -1,0 +1,13 @@
+title: Lush Life
+composer: Billy Strayhorn
+key: Db
+tempo: 60
+feel: Ballad
+
+# Usually played rubato. Ebm7/Gb stands in for the book's Gb-7 in bar 4.
+A: Db6 Cbmaj7 | Dbmaj7 Cbmaj7 | Dbmaj7 Cbmaj7 | Dbmaj7 Ebm7 Edim7 Ebm7/Gb | Abm7 A7 | Ebm7 D7 | Dbmaj7 D7 |
+A: Db6 Cbmaj7 | Dbmaj7 Cbmaj7 | Dbmaj7 Cbmaj7 | Dbmaj7 Ebm7 Edim7 Ebm7/Gb | Abm7 A7 | Ebm7 D7 | Dbmaj7 C7 |
+B: Fm Fm6 | Fm7 Fm6 | Fm | Gm7 Gb7 | Fm Fm6 | Fm7 Fm6 | Fm Edim7 | Ebm7 Ab7 |
+C: B7#11 | Bb7 | Eb7 | A7#11 | Ebm7 | Ab7 |
+D: Db6 D7 | Db6 D7 | Db6 Db6 Gb B7 | Emaj7 Ebmaj7 D7 D7 |
+   Db6 D7 | Db6 D7 | Db6 Db7 C7 C7 | Fmaj7 E7 Eb7 Eb7 |

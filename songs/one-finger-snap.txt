@@ -1,0 +1,10 @@
+title: One Finger Snap
+composer: Herbie Hancock
+key: Bbm
+tempo: 280
+feel: Swing
+
+# The Gm7 intro is used as the top of each chorus.
+Intro: Gm7 | % | % | % |
+A: Bbm7 | % | % | % | Ebm7 | % | % | % |
+B: Gm7b5 | C7b9 | Fm7b5 | Bb7b9 | Ebmaj7 | % | Dm7b5 | G7b9 |

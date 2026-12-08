@@ -1,0 +1,9 @@
+title: Grow Your Own
+composer: Keith Jarrett
+key: F
+tempo: 120
+feel: Straight 8s
+
+A: F Ab | C7 F7 | G7 | C7 Bbm7 | F | A7 | Dm Eb9 | Eb9 | Db9 | A7#11 | D7 Eb7 | Bb7 | Eb7 | G | F |
+# Solo on B, then on to the next chorus.
+B: G7 | C7 |

@@ -1,0 +1,11 @@
+title: Never Will I Marry
+composer: Frank Loesser
+key: Eb
+tempo: 220
+feel: Swing
+
+A: Abmaj7 | % | Gm7 | C7 | Fm7 | Bb7 | Ebmaj7 | Ab7 |
+B: Dbmaj7 | % | Dm7b5 G7alt | Abmaj7 | Am7 D7 | Gmaj7 | Am7 D7 | Gmaj7 |
+C: Abmaj7 | % | Gm7 | Cm7 | Fm7 | % | Fm7 Bb7 | Eb6 |
+D: Abmaj7 | % | Ebmaj7/G | % | Abmaj7 | % | Gm7 | Cm7 |
+Coda: Fm7 Bb7 | Ebmaj7 Abmaj7 | Fm7 Bb7sus4 | Ebmaj7 |

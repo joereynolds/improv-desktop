@@ -1,0 +1,9 @@
+title: Morning
+composer: Clare Fischer
+key: A
+tempo: 160
+feel: Bossa
+
+A: Bm7 E7 | Am7 D7 | Bm7 E7 | Am7 D7 | Dm7 G7 | Em7 A7 | Bm7 E7 | Am7 D7 |
+A: Bm7 E7 | Am7 D7 | Bm7 E7 | Am7 D7 | Dm7 G7 | Em7 A7 | Bm7 E7 | Am7 |
+B: Dm7 | % | C6 | % | Dm7 | % | % | % | E7 | % |

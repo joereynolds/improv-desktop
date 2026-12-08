@@ -1,0 +1,9 @@
+title: Memories of Tomorrow
+composer: Keith Jarrett
+key: C
+tempo: 120
+feel: Bossa
+
+A: Am | AmMaj7 | Am7 | Em7 | Fmaj7 Ebdim7 | Cmaj7/G | G7sus4 | Cmaj7 |
+B: Dmaj7/F# | Fmaj7 | Cmaj7/E | Ebmaj7 A7 | Abmaj7 | Fm7 | Bb7sus4 | Cmaj7 |
+C: Bm7 Bb7 | Am Fm/Ab | Gmaj7 Dmaj7/F# | Fmaj7 | Cmaj7/G | G7sus4 | C | Bm7 Bb7 |

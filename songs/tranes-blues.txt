@@ -1,0 +1,7 @@
+title: Trane's Blues
+composer: John Coltrane
+key: Bb
+tempo: 240
+feel: Swing
+
+A: Bb7 | Eb7 | Bb7 | % | Eb7 | Cm7b5 F7b9 | Bb7 | Em7b5 A7b9 | Dm7b5 G7b9 | Cm7b5 F7b9 | Bb7 | % |

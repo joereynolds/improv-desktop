@@ -1,0 +1,10 @@
+title: Tones for Joan's Bones
+composer: Chick Corea
+key: D
+tempo: 200
+feel: Swing
+
+A: Dmaj7 | % | Gm7/D | % | D7#9 | F7 | Bb Abm7 | Gb F7 | Bbm7b5 | % | % | Eb7#9 |
+   Abm7 | Abm7/Gb | Bb7/F | Emaj7 | Ebmaj7 | Gbmaj7 | Fmaj7 | Abmaj7 | Cmaj7 | Ebmaj7 | Dbm7 | A7#11 |
+B: Dmaj7 | % | Gm7/D | % | D7#9 | F7#9 | Bb Abm7 | Gb F7 | Em7 | A7 Bbdim7 | Bm7 | E7 |
+   Em7 F#m7 | Fm7 Bb7 | Gb Dm7 | Cm7 F7 | Em7 F#m7 | G Fm7b5 | Ebmaj7#11 | % |

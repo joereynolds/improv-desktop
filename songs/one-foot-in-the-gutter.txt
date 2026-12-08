@@ -1,0 +1,10 @@
+title: One Foot in the Gutter
+composer: Clark Terry
+key: F
+tempo: 140
+feel: Swing
+
+A: F7 | % | Bb7 | Bdim7 | F | Am7b5 Am7b5 Eb7 D7 | G7 | C7 |
+A: F7 | % | Bb7 | Bdim7 | F D7 | Gm7 C7 | F Bb | F |
+B: C7 | % | F Gm7 | F7 | Bb6 | Bdim7 E7 | Am7 D7 | Gm7 C7 |
+A: F7 | % | Bb7 | Bdim7 | F D7 | Gm7 C7 | F Bb | F C7 |

@@ -1,0 +1,18 @@
+title: Desert Air
+composer: Chick Corea
+key: F
+tempo: 170
+time: 3/4
+feel: Waltz
+
+A: Gbmaj7/F | AbmMaj7/F | % | Gbmaj7/F | Fm | % | Cmaj7 | Dbmaj7 |
+   E7#9 | % | Fm7 | % | % | Fm7 | Gmaj7 | CmMaj7 | % |
+B: Gmaj7 | Abmaj7 | % | Emaj7 | Am/E | % | Emaj7 | Am/E | % |
+   Bmaj7 | Cmaj7#11/B | % | % | Bbm7b5 | % | % | C7b9 |
+A: Gbmaj7/F | AbmMaj7/F | % | Gbmaj7/F | Fm | % | Cmaj7 | Dbmaj7 |
+   E7#9 | % | Fm7 | % | % | Fm7 | Gmaj7 | CmMaj7 | % |
+B: Gmaj7 | Abmaj7 | % | Emaj7 | Am/E | % | Emaj7 | Am/E | % |
+   Bmaj7 | Cmaj7#11/B | % | % |
+C: Bbm7b5 | Eb7b9 | Abm7b5 | Db7b9 | F#m7b5 | Am7 | CmMaj7 | Ebdim7 |
+   Em | Gm | Bbm6 | Dbm7b5 | Dm | Bm7b5 | Bbmaj7#11 | Bbm7 |
+   Fm | % | % | % | % | % | % | % |

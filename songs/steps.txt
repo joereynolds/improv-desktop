@@ -1,0 +1,8 @@
+title: Steps
+composer: Chick Corea
+key: Cm
+tempo: 300
+feel: Swing
+
+# Minor blues.
+A: Cm | % | % | % | Fm | % | Cm | % | Ab7 | E7 | Db7 | B7 |

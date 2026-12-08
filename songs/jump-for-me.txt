@@ -1,0 +1,10 @@
+title: Jump for Me
+composer: Count Basie
+key: G
+tempo: 240
+feel: Swing
+
+A: G Em7 | Am7 D7 | G Em7 | Am7 D7 | G7 | C Cm | G Em7 | D7 D7#5 |
+A: G Em7 | Am7 D7 | G Em7 | Am7 D7 | G7 | C Cm | G Em7 | D7 G |
+B: Dm7 | G7 | C | % | Em7 | A7 | Am7 | D7 |
+A: G Em7 | Am7 D7 | G Em7 | Am7 D7 | G7 | C Cm | G Em7 | D7 G |

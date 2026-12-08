@@ -1,0 +1,11 @@
+title: Equipoise
+composer: Stanley Cowell
+key: Gm
+tempo: 120
+feel: Bossa
+
+A: Ebmaj7 F | Gm7 | Ebmaj7 F | Gm7 | B7#11 Cm7 | B7#11 Cm7 | B7#11 Cm7 | Dm7 Dm7 Cm7 Bbmaj7 |
+   Bbmaj7 Bbmaj7 Am7 D7 | Gm7 F6 | Ebmaj7 | Gm7 |
+A: Ebmaj7 F | Gm7 | Ebmaj7 F | Gm7 | B7#11 Cm7 | B7#11 Cm7 | B7#11 Cm7 | Dm7 Dm7 Cm7 Bbmaj7 |
+   Bbmaj7 Bbmaj7 Am7 D7 | Gm7 F6 | Ebmaj7 | Gm7 |
+Coda: Gm7 | Abmaj7 | % | % | Gm |

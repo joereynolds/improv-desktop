@@ -1,0 +1,10 @@
+title: Gary's Waltz
+composer: Gary McFarland
+key: Am
+tempo: 180
+time: 3/4
+feel: Waltz
+
+A: Am7 | % | % | % | % | % | % | % | Gm7 | % | % | % | Am7 | Bm7 | Am7 | % | % | % |
+B: Am7 | % | Ab7 | % | G7 | % | F#m7 | % | Fmaj7 | % | Emaj7 | % |
+   Eb7alt | % | D7#11 | % | Db7 | % | Cmaj7#11 | % | % | % |

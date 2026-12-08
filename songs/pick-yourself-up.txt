@@ -1,0 +1,10 @@
+title: Pick Yourself Up
+composer: Jerome Kern
+key: F
+tempo: 220
+feel: Swing
+
+A: Gm7 C7 | Fmaj7 Bbmaj7 | Em7b5 A7b9 | Dm7 G7 | C7sus4 C7 | Am7 D7b9 | Gm7 C7 | Fmaj7 |
+A: Am7 D7 | Gmaj7 Cmaj7 | F#m7b5 B7b9 | Em7 A7 | D7sus4 D7 | Bm7 E7b9 | Am7 D7 | Gmaj7 |
+B: Abmaj7 | % | Ebm7 | Ab7 | Fmaj7/G | Cmaj9/G | Am7 D9 | Gm7 C7b9 |
+A: Gm7 C7 | Fmaj7 Bbmaj7 | Em7b5 A7b9 | Dm7 G7 | C7sus4 C7 | Am7 D7b9 | Gm7 C7 | Fmaj7 |

@@ -1,0 +1,10 @@
+title: Someone to Watch Over Me
+composer: George Gershwin / Ira Gershwin
+key: Ab
+tempo: 70
+feel: Ballad
+
+A: Abmaj7 Ab7 | Dm7b5 Dbdim7 | Cm7 Bdim7 | Bbm6 Bbm6 Cm7 F7#5 | Bbm7 Bbm7 Cm7 Db6 | Ddim7 Eb7sus4 | Cm7 F7 | Bbm7 Eb7 |
+A: Abmaj7 Ab7 | Dm7b5 Dbdim7 | Cm7 Bdim7 | Bbm6 Bbm6 Cm7 F7#5 | Bbm7 Bbm7 Cm7 Db6 | Ddim7 Eb7sus4 | Abmaj7 | Ebm7 Ab7 |
+B: Dbmaj7 | % | Dbmaj7 Ddim7 | Abmaj7/Eb | Dm7b5 | G7 | Cm7 F7b9 | Bbm7 Eb7b9 |
+A: Abmaj7 Ab7 | Dm7b5 Dbdim7 | Cm7 Bdim7 | Bbm6 Bbm6 Cm7 F7 | Bbm7 Bbm7 Cm7 Db6 | Ddim7 Eb7sus4 | Abmaj7 F7 | Bbm7 Eb7 |

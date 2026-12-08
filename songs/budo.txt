@@ -1,0 +1,10 @@
+title: Budo
+composer: Bud Powell / Miles Davis
+key: Ab
+tempo: 240
+feel: Swing
+
+A: Ab | % | Bbm7 | Eb7 | Db Ddim7 | Cm7b5 F7 | Bbm7 Eb7 | Ab Eb7 |
+A: Ab | % | Bbm7 | Eb7 | Db Ddim7 | Cm7b5 F7 | Bbm7 Eb7 | Ab |
+B: Cm7 | F7 | Bb | % | Dbm7 Gb7 | Cm7 F7 | Bm7 E7 | Bbm7 Eb7 |
+A: Ab | % | Bbm7 | Eb7 | Db Ddim7 | Cm7b5 F7 | Bbm7 Eb7 | Ab |

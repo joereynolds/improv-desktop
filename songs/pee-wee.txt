@@ -1,0 +1,10 @@
+title: Pee Wee
+composer: Tony Williams
+key: Db
+tempo: 130
+time: 3/4
+feel: Waltz
+
+A: Dbmaj7 | Eb/Db | F/Db | Dm7 | Eb7#9 | E7#9 | Gbmaj7#11 | % |
+B: G7sus4 | G7alt | F7sus4 | Dbmaj7#11 | Gbmaj7 | G7sus4 | G7alt | Fm9 Dbmaj7 |
+C: Gbmaj7#11 | Db7sus4 | F/Db | % | % |

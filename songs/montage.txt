@@ -1,0 +1,9 @@
+title: Montage
+composer: Stu Balcomb
+key: Gb
+tempo: 140
+feel: Bossa
+
+A: Am7 | D7 | Gmaj7 | G7 | Abm7 | Db7 | Gbmaj7 | Gb7 | Bmaj7 | Bm7 E7 | Bbm7 | Eb7 | Abm7 | Db7 | Gbmaj7 | Bb7 |
+# Last time: vamp to fade.
+Coda: Abm7 | Db7 | Gbmaj7 | A7#11 |

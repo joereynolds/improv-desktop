@@ -1,0 +1,10 @@
+title: Bebop
+composer: Dizzy Gillespie
+key: Fm
+tempo: 320
+feel: Swing
+
+A: Fm Edim7 | Fm Gb9 | Fm Gdim7 | Fm/Ab Gdim7 | Fm Edim7 | Fm Gb7 | Fm Gdim7 | Fm/Ab Gb7 Fm B7b9 |
+A: Fm Edim7 | Fm Gb9 | Fm Gdim7 | Fm/Ab Gdim7 | Fm Edim7 | Fm Gb7 | Fm Gdim7 | Fm C7 Fm C7 |
+B: Fm7 | Fm7 Bb7#5 | Ebmaj7 | % | Ebm7 | Ebm7 Ab7 | Dbmaj7 | Gm7b5 C7#5 |
+A: Fm Edim7 | Fm Gb7 | Fm Gdim7 | Fm/Ab Gdim7 | Fm Edim7 | Fm Gb7 | Fm Gdim7 | Fm C7 Fm Fm |

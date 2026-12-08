@@ -1,0 +1,10 @@
+title: Milano
+composer: John Lewis
+key: C
+tempo: 110
+feel: Swing
+
+A: Dm7 G7 | C Am7 | Dm7 G7 | C7 F#7 | F F Dm7 G7 | C A7 | Dm7 G7 | C A7 |
+A: Dm7 G7 | C Am7 | Dm7 G7 | C7 F#7 | F F Dm7 G7 | C A7 | Dm7 G7 | Gm7 C7 |
+B: F Fm | Em A7 | Dm7 G7 | C7 | F Fm | Em Am | F#m7b5 B7 | Em A7b9 |
+A: Dm7 G7 | C Am7 | Dm7 G7 | C7 F#7 | F F Dm7 G7 | C A7 | Dm7 G7 | C |

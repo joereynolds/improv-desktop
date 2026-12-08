@@ -1,0 +1,8 @@
+title: Slowly Gone, Bygone
+composer: Dave Samuels
+key: C
+tempo: 160
+feel: Bossa
+
+Intro: G7sus4 | % | % | % |
+A: E7 | Fmaj7 | B7 | Cmaj7 | C#dim7 | Dm7 | B7 | Cmaj7 | F#m7b5 | Fmaj7 | Cmaj7 | D7 | G7sus4 | % | % | % |

@@ -1,0 +1,10 @@
+title: Minor Mishap
+composer: Tommy Flanagan
+key: Bbm
+tempo: 220
+feel: Swing
+
+A: Bbm Gm7b5 | C7#5 F7#5 | Bbm Gm7b5 | C7#5 F7#5 | Bbm | Ebm Bbm6 | Gm7b5 | C7#5 |
+   Fm Gm7b5 | G7#5 C7#5 | Fm Dm7b5 | G7#5 C7#5 | Fm | Bbm Fm6 | G7#5 C7 | Fm |
+B: Fm7 | Bb7 | Ebmaj7 | % | Ebm7 | Ab7 | Dbmaj7 | C7#5 F7#5 |
+A: Bbm Gm7b5 | C7#5 F7#5 | Bbm Gm7b5 | C7#5 F7#5 | Bbm | Ebm Bbm6 | C7#5 F7#5 | Bbm |

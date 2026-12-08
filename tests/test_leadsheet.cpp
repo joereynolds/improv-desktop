@@ -472,7 +472,7 @@ private slots:
         // Back-tab past the setlist to the songs.
         QTest::keyClick(box, Qt::Key_Backtab);
         QTest::keyClick(box, Qt::Key_Backtab);
-        QCOMPARE(list->item(0)->text(), QString("502 Blues (Drinkin' and Drivin')"));
+        QCOMPARE(list->item(0)->text(), QString("500 Miles High"));
         shot(picker, "tune-picker-songs");
 
         // Searching covers every category, under headings.

@@ -1,0 +1,10 @@
+title: Affirmation
+composer: José Feliciano
+key: Em
+tempo: 110
+feel: Straight 8s
+
+A: Em9 | % | Bm7 | % | Em9 | % | Bm7 | % | Bm7 | Am7 D7 | Gmaj7 | % | E7 | % | A7sus4 | % |
+A: Em9 | % | Bm7 | % | Em9 | % | Bm7 | % | Bm7 | Am7 D7 | Gmaj7 | Gm7 | F#m7 F7 | Em7 Eb7 |
+B: Dmaj7 | % | Bbmaj7 | % | Bbmaj7 | % | % | % | A7sus4 | % |
+Coda: Bm7 | % | % | % | % | % | % | % |

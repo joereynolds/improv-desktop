@@ -1,0 +1,11 @@
+title: You Are the Sunshine of My Life
+composer: Stevie Wonder
+key: C
+tempo: 120
+feel: Straight 8s
+
+Intro: Cmaj7 | % | G7#5 | % |
+A: C | G/F | Em7 | A7b9 | Dm7 | G7 | C | Dm7 G7sus4 |
+A: C | G/F | Em7 | A7b9 | Dm7 | G7 | C | Dm7 G7sus4 |
+B: Cmaj7 | Dm7 G7 | Cmaj7 | Dm7 G7 | Cmaj7 | Dm7 G7 | Bm7b5 | E7alt |
+   Amaj7 | Bm7 E7 | Am AmMaj7 | Am7 | D7 | % | Dm7 | G7 |

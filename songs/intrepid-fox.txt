@@ -1,0 +1,9 @@
+title: Intrepid Fox
+composer: Freddie Hubbard
+key: Cm
+tempo: 260
+feel: Swing
+
+# Solo changes. The head adds sus4 chords moving in parallel.
+A: Cm7 | % | % | % | % | % | Bmaj7#11 | % | % | % | % | % |
+   Bb7sus4 | % | % | % | % | % | F7sus4 | % | % | % |

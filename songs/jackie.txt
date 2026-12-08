@@ -1,0 +1,7 @@
+title: Jackie
+composer: Hampton Hawes
+key: Bb
+tempo: 240
+feel: Swing
+
+A: Bb7 | Eb7 | Bb | % | Eb7 | % | Bb | G7 | Cm7 | F7 | Bb G7 | Cm7 F7b9 |

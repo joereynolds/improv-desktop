@@ -1,0 +1,10 @@
+title: Diane
+composer: Ernö Rapée / Lew Pollack
+key: Eb
+tempo: 140
+feel: Swing
+
+A: Fm7 | Bb7 | Ebmaj7 Ebmaj7/D | Cm7 | Fm7 | Bb7 | Ebmaj7 Ebmaj7/D | Gm7 C7 |
+B: Fm7 | Bb7 | Am7b5 | D7#5 | Gmaj7 | Am7 D7 | Gmaj7 C7#5 | Fm7 Bb7 |
+A: Fm7 | Bb7 | Ebmaj7 Ebmaj7/D | Cm7 | Fm7 | Bb7 | Ebmaj7 Ebmaj7/D | Gm7 C7 |
+C: Fm7 | Bb7 | Am7b5 | D7#5 | Gm7 C7 | Fm7 Bb7 | Eb | % |

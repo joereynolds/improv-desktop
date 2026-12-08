@@ -1,0 +1,11 @@
+title: Nimbus
+composer: Ron McClure
+key: Cm
+tempo: 130
+feel: Straight 8s
+
+# All chords Dorian.
+A: Cm7 | % | % | % | % | % | % | % |
+B: Ebm7 | % | % | % | % | % | % | % |
+C: F#m7 | % | % | % | % | % | % | % |
+D: Am7 | % | % | % | % | % | % | % |

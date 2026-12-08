@@ -1,0 +1,10 @@
+title: Red Cross
+composer: Charlie Parker
+key: Bb
+tempo: 220
+feel: Swing
+
+A: Bb | % | % | % | Bb | Bdim7 | Bb | % |
+A: Bb | % | % | % | Bb | Bdim7 | Bb | % |
+B: D7 | % | G7 | % | C7 | % | F7 | % |
+A: Bb | % | % | % | Bb | Bdim7 | Bb | % |

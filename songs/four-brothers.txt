@@ -1,0 +1,10 @@
+title: Four Brothers
+composer: Jimmy Giuffre
+key: Ab
+tempo: 220
+feel: Swing
+
+A: Bb7 | Bbm7 Eb7#5 | Ab | F7 | Bbm7 | Cm7 F7 | Bbm7 Eb7 | Ab |
+A: Bb7 | Bbm7 Eb7#5 | Ab | F7 | Bbm7 | Cm7 F7 | Bbm7 Eb7 | Ab |
+B: Dbm7 Gb7 | B | Em7 A7 | D | Dm7 G7 | C A7 | Dm7 G7 | Cm7 F7 |
+A: Bb7 | Bbm7 Eb7#5 | Ab | F7 | Bbm7 | Cm7 F7 | Bbm7 Eb7 | Ab |

@@ -1,0 +1,7 @@
+title: Played Twice
+composer: Thelonious Monk
+key: C
+tempo: 140
+feel: Swing
+
+A: Cmaj7 | Db7 | % | A7 | Cmaj7 | Db7 | Gm7 | C7 | F7 | % | % | % | Cmaj7 | Db7 | Db7 C7 | A7 Dmaj7 |

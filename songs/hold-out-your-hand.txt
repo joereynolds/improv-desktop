@@ -1,0 +1,9 @@
+title: Hold Out Your Hand
+composer: Steve Kuhn
+key: G
+tempo: 150
+feel: Straight 8s
+
+A: Gmaj7 | % | % | % | Em | % | Am | % | Bbmaj7 | % | Ebmaj7 | % | Dm | % | Cm7 | % | % | % |
+B: Dmaj7 | % | Bm | % | Em7 | % | Dm | % | Gm7 | C7 | Fmaj7 | % | Gmaj7 | % | Ebmaj7 | % |
+# Ending: vamp on Amaj7.

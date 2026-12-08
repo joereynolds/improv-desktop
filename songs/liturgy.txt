@@ -1,0 +1,10 @@
+title: Liturgy
+composer: Michael Gibbs
+key: A
+tempo: 150
+feel: Bossa
+
+A: F#dim7 | F#7 | % | Gdim7 | E7 | % | Bb7 | A | % |
+A: F#dim7 | F#7 | % | Gdim7 | E7 | % | Bb7 | A | % |
+B: Ebm7b5 | Dmaj7#11 | Dbm7b5 | Cmaj7#11 | Bm7b5 | Bb7#11 | A7sus4 | A |
+B: Ebm7b5 | Dmaj7#11 | Dbm7b5 | Cmaj7#11 | Bm7b5 | Bb7#11 | A7sus4 | A |

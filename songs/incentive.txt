@@ -1,0 +1,10 @@
+title: Incentive
+composer: Horace Silver
+key: C
+tempo: 200
+feel: Swing
+
+A: Dm7b5 | G7b9 | Cm7b5 | F7b9 | Bbm7b5 | Eb7b9 | Am7 | D9 | Dbmaj7 | C7b9 | Fm7 Fm7/Eb |
+   Dm7 G7 | Cmaj7 Am7 | Dm7 G7 | C6 | Bbm7 Eb9 |
+A: Dm7b5 | G7b9 | Cm7b5 | F7b9 | Bbm7b5 | Eb7b9 | Am7 | D9 | Dbmaj7 | C7b9 | Fm7 Fm7/Eb |
+   Bb9 Bdim7 | Cm7 F7b9 | Bbm7 Eb7sus4 | G7b9 | Abmaj9 |

@@ -1,0 +1,10 @@
+title: You Took Advantage of Me
+composer: Richard Rodgers / Lorenz Hart
+key: Eb
+tempo: 180
+feel: Swing
+
+A: Ebmaj7 Edim7 | Fm7 Bb7 | Gm7 Gbdim7 | Fm7 Bb7 | Ebmaj7 Eb7 | Abmaj7 Abm6 | Ebmaj7 Bb7 | Eb Bb7 |
+A: Ebmaj7 Edim7 | Fm7 Bb7 | Gm7 Gbdim7 | Fm7 Bb7 | Ebmaj7 Eb7 | Abmaj7 Abm6 | Ebmaj7 Bb7 | Eb Gm |
+B: Cm D7 | G7 C7 | F7 Bb7 | Ebmaj7 | Cm D7 | G7 C7 | F7 Bb7 | Fm7 Bb7 |
+A: Ebmaj7 Edim7 | Fm7 Bb7 | Gm7 Gbdim7 | Fm7 Bb7 | Ebmaj7 Eb7 | Abmaj7 Abm6 | Ebmaj7 Bb7 | Eb |

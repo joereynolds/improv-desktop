@@ -1,0 +1,7 @@
+title: Shutterbug
+composer: J.J. Johnson
+key: Gm
+tempo: 180
+feel: Swing
+
+A: Gm9 | % | % | % | Gm9 | % | % | % | Cm9 | % | % | % | Gm9 | % | % | % | Bbm7 Eb9 | Am7b5 D7#9 | Gm9 | % |

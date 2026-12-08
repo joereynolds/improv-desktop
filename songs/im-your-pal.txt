@@ -1,0 +1,11 @@
+title: I'm Your Pal
+composer: Steve Swallow
+key: C
+tempo: 80
+time: 3/4
+feel: Ballad
+
+A: C C A7/C# | Dm7 Dm7 G7#5/D# | C/E C/E Ab/Eb | Gmaj7 Am7 D7 |
+   Gmaj7 Gmaj7 Bb | F/Ab F/Ab D7/A | Gm7/Bb Bm7b5 E7 | Am Am FmMaj7/A |
+   Bbmaj7/A Bbmaj7/A Fm/Ab | D7/A D7/A Gm/Bb | A7/C# Dm Dm7/C | Bbmaj7 Bbmaj7 Fm/Ab |
+   C/G Dm7 G7 | C |

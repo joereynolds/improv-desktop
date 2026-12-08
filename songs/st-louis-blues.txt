@@ -1,0 +1,9 @@
+title: St. Louis Blues
+composer: W.C. Handy
+key: G
+tempo: 140
+feel: Swing
+
+# The two 12-bar blues strains only; the minor (habanera) strain is left out.
+A: G7 | C7 | G7 | % | C7 | % | G7 | % | D7 | C7 | G | Am7 D7 |
+B: G | % | G7 | % | C7 | % | G7 | E7#9 | Am7 | D7 | G | Am7 D7 |

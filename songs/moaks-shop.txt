@@ -1,0 +1,10 @@
+title: Moak's Shop
+composer: Wes Montgomery
+key: Ab
+tempo: 240
+feel: Swing
+
+A: Abmaj7 | Bbm7 Eb7 | Cm7 | Dbm7 Gb7 | Gm7 F7 | Bbm7 Eb7b9 | Ab | Bbm7 Eb7 |
+A: Abmaj7 | Bbm7 Eb7 | Cm7 | Dbm7 Gb7 | Gm7 F7 | Bbm7 Eb7b9 | Abmaj7 | Ab7 |
+B: Dbmaj7 | Ebm7 Ab7 | Dbmaj7 | Cm7 F | F7b9 Bbm | F7 | Bb7 | Eb7 |
+A: Abmaj7 | Bbm7 Eb7 | Cm7 | Dbm7 Gb7 | Gm7 F7 | Bbm7 Eb7b9 | Ab | Abmaj7 |

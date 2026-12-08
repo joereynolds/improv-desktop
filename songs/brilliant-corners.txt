@@ -1,0 +1,10 @@
+title: Brilliant Corners
+composer: Thelonious Monk
+key: Bb
+tempo: 80
+feel: Swing
+
+# 22 bars: 8 + 7 + 7. Monk plays alternate choruses double time.
+A: Bb Db7 | F#7 F7 | Bb Ab7 | Gb7 F7 | Bb Db7 | F#7 F7 | Bb | % |
+B: D7 | G7 Gb7 | B7 E7 | A7 | Ab7 | G7 Gb7 | F7 |
+A: Bb Db7 | F#7 F7 | Bb Ab7 | Gb7 F7 | Bb Db7 | F#7 F7 | Bb |

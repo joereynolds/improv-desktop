@@ -1,0 +1,12 @@
+title: Black Diamond
+composer: Roland Kirk
+key: Dm
+tempo: 160
+time: 3/4
+feel: Waltz
+
+# Bb/D stands in for the book's Dm7(#5).
+A: Dm7 | Bb/D | Dm6 | Bb/D | Gm7 | C7 | Fmaj7 | A7#5 |
+A: Dm7 | Bb/D | Dm6 | Bb/D | Gm7 | C7 | Fmaj7 |
+B: B7#5 | E7#5 | A7#5 | D7#5 | G7#5 | C7#5 | Gb7 | Fmaj7 | % |
+B: B7#5 | E7#5 | A7#5 | D7#5 | G7#5 | C7#5 | Gb7 | Fmaj7 | Fmaj7 Ab7 |

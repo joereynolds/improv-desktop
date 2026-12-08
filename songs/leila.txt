@@ -1,0 +1,10 @@
+title: Leila
+composer: Wes Montgomery
+key: F
+tempo: 220
+feel: Swing
+
+A: Gm7 C7 | Am7b5 D7b9 | Gm7 C7 | Fmaj7 Bbm7 | Bbm7 Eb7 | Abmaj7 Dbmaj7 | Gm7 C7#9 | Am7b5 D7b9 |
+A: Gm7 C7 | Am7b5 D7b9 | Gm7 C7 | Fmaj7 Bbm7 | Bbm7 Eb7 | Abmaj7 Dbmaj7 | Gm7 C7#9 | Am G7b9 |
+B: Cm7 F7b9 | Bbmaj7 | Cm7 F7 | Bbmaj7 | Dm7 G7 | Cmaj7 | Abm7 Db7 | Gm7 C7 |
+A: Gm7 C7 | Am7b5 D7b9 | Gm7 C7 | Fmaj7 Bbm7 | Bbm7 Eb7 | Abmaj7 Dbmaj7 | Gm7 C7#9 | Fmaj7 |

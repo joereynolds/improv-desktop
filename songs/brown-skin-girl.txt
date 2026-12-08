@@ -1,0 +1,8 @@
+title: Brown Skin Girl
+composer: Sonny Rollins
+key: D
+tempo: 200
+feel: Straight 8s
+
+A: D | % | A7 | D | D | % | A7 | D | D | D7 | G | G#dim7 | D/A | B7 | Em7 A7 | D |
+B: A7 | D | A7 | D | D | A7 | D | % |

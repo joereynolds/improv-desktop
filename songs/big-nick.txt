@@ -1,0 +1,10 @@
+title: Big Nick
+composer: John Coltrane
+key: G
+tempo: 150
+feel: Swing
+
+A: Gmaj7 E7 | Am7 D7 | Gmaj7 E7 | Am7 D7 | G Bdim7 | C7 C#dim7 | Gmaj7/D E7 | Am7 D7 |
+A: Gmaj7 E7 | Am7 D7 | Gmaj7 E7 | Am7 D7 | G Bdim7 | C7 C#dim7 | Gmaj7/D E7 | Am7 D7 |
+# Head only: tag the last two bars.
+Tag: Gmaj7 E7 | Am7 D7 |

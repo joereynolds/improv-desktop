@@ -1,0 +1,8 @@
+title: Out Back of the Barn
+composer: Gerry Mulligan
+key: C
+tempo: 180
+feel: Swing
+
+A: C7 | F7 | D7 G7 | C7 F#dim7 G7 G7 | C7 | F7 | D7 | G7 | C7 |
+B: C7 | F7 | Ab7 | C7 | Em7b5 A7 | D7 G7 | C7 Bb7 A7 A7 | D7 G7 | C7 G7 |

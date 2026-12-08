@@ -1,0 +1,11 @@
+title: Windows
+composer: Chick Corea
+key: Bbm
+tempo: 180
+time: 3/4
+feel: Waltz
+
+A: Bbm7 | % | % | % | Gm7b5 | % | % | C7 | Fm7 | % | % | % | Abm7 | % | % | % |
+   Ebmaj7 | % | % | % | % | % | % | % | G7 | Ab7 | G7 | Ab7 | G7 | Ab7 | G7 | Ab7 G7 |
+B: Cm7 | % | % | % | Am7b5 | % | D7 | % | Gm7 | % | C7 | % | Dm7 | G7 | Cm7 | F7 |
+Ending: Bbmaj7 | Cm7 |

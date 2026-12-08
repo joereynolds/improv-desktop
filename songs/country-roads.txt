@@ -1,0 +1,8 @@
+title: Country Roads
+composer: Gary Burton, Steve Swallow
+key: Bb
+tempo: 90
+feel: Funk
+
+# Solo changes. The head is written-out voicings over the same blues.
+A: Bb7 | Eb7 | Bb7 | % | Eb7 | % | Bb7 F7 | Bb7 G7 | Gb7 | F7 | Bb7 | % |

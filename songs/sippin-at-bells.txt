@@ -1,0 +1,7 @@
+title: Sippin' at Bells
+composer: Miles Davis
+key: F
+tempo: 200
+feel: Swing
+
+A: Fmaj7 | Bb7 | Fmaj7 | Gbm7 B7 | Bbmaj7 | Bbm7 Eb7 | Am7 | Abm7 | Gm7 | C7 | F | Gm7 Gb7 |

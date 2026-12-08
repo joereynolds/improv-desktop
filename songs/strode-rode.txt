@@ -1,0 +1,9 @@
+title: Strode Rode
+composer: Sonny Rollins
+key: Fm
+tempo: 240
+feel: Swing
+
+A: Fm7 | Gm7b5 C7#5 | Fm7 | Gm7b5 C7#5 | Fm7 | Gm7b5 C7#5 | Fm7 | Gm7b5 C7#5 | Db7 | C7#5 | Fm7 | % |
+B: Bbm7 | Eb7 | Fm7 | Gm7b5 C7#5 |
+A: Fm7 | Gm7b5 C7#5 | Fm7 | Gm7b5 C7#5 | Fm7 | Gm7b5 C7#5 | Fm7 | Gm7b5 C7#5 | Db7 | C7#5 | Fm7 | % |

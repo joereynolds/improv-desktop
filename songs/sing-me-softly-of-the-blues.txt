@@ -1,0 +1,10 @@
+title: Sing Me Softly of the Blues
+composer: Carla Bley
+key: A
+tempo: 80
+feel: Swing
+
+Intro: F7 Bb7 | Bb7 F7 | E7sus4 | E7 |
+A: A7 | D7 | A7 | D7 | C7 Gb7 | F7 | Bb7 F7 | E7sus4 |
+   A7alt | D7#9 | Bb7 F7 | E7 Bb7 | A7 Eb7 | F7 E7 |
+Ending: A7 D7 | F7 E7 A7 A7 |

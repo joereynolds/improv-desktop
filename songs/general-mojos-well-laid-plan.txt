@@ -1,0 +1,8 @@
+title: General Mojo's Well Laid Plan
+composer: Steve Swallow
+key: G
+tempo: 150
+feel: Bossa
+
+# G/B stands in for the book's Bm(b6).
+A: C | % | D7 | E7 | Am | % | % | Am | G | G | Bm | G/B | Bm6 | G/B | F/A | D7 | G | G7 |

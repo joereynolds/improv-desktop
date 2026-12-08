@@ -1,0 +1,8 @@
+title: On the Stairs
+composer: Pat Martino
+key: Gm
+tempo: 280
+feel: Swing
+
+A: Gm7 | % | % | % | % | % | % | % | Cm7 | % | % | % | Gm7 | % | % | % |
+B: D7#9 | % | % | % | Bb7 | % | % | % |

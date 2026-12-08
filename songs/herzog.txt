@@ -1,0 +1,9 @@
+title: Herzog
+composer: Bobby Hutcherson
+key: F
+tempo: 200
+feel: Swing
+
+A: F7 | % | % | % | % | % | % | % |
+B: Bm7 | % | % | % | C7sus4 | A7sus4 | % | C7sus4 | A7sus4 | % |
+C: Fm9 | % | % | % | % | % | % | % |

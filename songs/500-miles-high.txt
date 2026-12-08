@@ -1,0 +1,8 @@
+title: 500 Miles High
+composer: Chick Corea
+key: Em
+tempo: 200
+feel: Bossa
+
+A: Em7 | % | Gm7 | % | Bbmaj7 | % | Bm7b5 | E7#9 | Am9 | % | F#m7b5 | % |
+   Fm7 | % | Cm9 | % | B7alt | % |

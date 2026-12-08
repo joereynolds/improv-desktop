@@ -1,0 +1,10 @@
+title: Scotch and Soda
+composer: Dave Guard
+key: Eb
+tempo: 100
+feel: Swing
+
+A: Abmaj7 | Db9 | Eb6 | Gm7 C7 | F7 | Fm7 Bb7 | Dm | Abm G7 |
+A: Abmaj7 | Db9 | Eb6 | Gm7 C7 | F7 | Fm7 Bb7 | Eb9 Bbm7 | Eb9 Eb7#5 |
+B: Abmaj7 | % | Eb Eb Fm7 Bb7 | Ebmaj7 | F9 | % | Bb7 | Fm7 Bb7 |
+A: Abmaj7 | Db9 | Eb6 | Gm7 C7 | F7 | Fm7 Bb7 | Gm7 | C7 | Fm7 | Bb7 Ab7 Eb Eb |

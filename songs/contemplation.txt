@@ -1,0 +1,8 @@
+title: Contemplation
+composer: McCoy Tyner
+key: Cm
+tempo: 150
+time: 3/4
+feel: Waltz
+
+A: Cm | % | % | % | % | % | % | % | Abmaj7 | % | % | % | G7alt | % | % | % |

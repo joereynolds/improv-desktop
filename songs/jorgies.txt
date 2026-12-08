@@ -1,0 +1,10 @@
+title: Jorgie's
+composer: Donald Byrd
+key: Eb
+tempo: 130
+feel: Swing
+
+A: Fm7/Bb | % | % | % | Fm7/Bb | % | Bb7 | Bbm7 Eb7 |
+B: Abmaj7 | Dm7b5 G7 | Cm7 | F7 | Am7b5 | D7 | Gmaj7 C7#11 | Fm7 Bb7 |
+A: Fm7/Bb | % | % | % | Fm7/Bb | % | Bb7 | Bbm7 Eb7 |
+C: Abmaj7 | Dm7b5 G7 | Cm7 | Am7b5 D7 | Gm7 Gb7 | Fm7 Bb7 | Ebmaj7 | % |

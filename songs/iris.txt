@@ -1,0 +1,10 @@
+title: Iris
+composer: Wayne Shorter
+key: Db
+tempo: 140
+time: 3/4
+feel: Waltz
+
+# The book has Abmaj7#5 in bar 7 and Db-(b6) (here A/Db) in bar 14.
+A: Fm9 | % | Emaj7#11 | Gbmaj7#11 | Bb7#5 | Db7#11 | Abmaj7 | % |
+B: Cm7 | % | Db7#11 | Cm7 | Db7#11 | A/Db | Db7#11 | % |

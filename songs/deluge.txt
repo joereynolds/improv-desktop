@@ -1,0 +1,8 @@
+title: Deluge
+composer: Wayne Shorter
+key: Ebm
+tempo: 150
+feel: Swing
+
+A: Ebm7 | Emaj7#11 | Ebm7 | Emaj7#11 | Ebm7 | Emaj7#11 | Ebm7 | A7#11 |
+B: Ab7#11 | F#m7 B7 | Ebm7 | A7#11 | Ab7#11 | F#m7 B7 | Ebm7 | Emaj7#11 |

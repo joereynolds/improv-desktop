@@ -1,0 +1,9 @@
+title: Waltz for a Lovely Wife
+composer: Phil Woods
+key: C
+tempo: 180
+time: 3/4
+feel: Waltz
+
+A: Cmaj7 | Fmaj7 | F#m7b5 | Fm6 | C/E | Fmaj7 | F#m7b5 Gdim7 | E7/G# |
+   Am7 | Fmaj7 | Bm7b5 | E7 | Bbm7 Eb7 | Am7 D7 | Abm7 Db7 | Dm7 G7 |

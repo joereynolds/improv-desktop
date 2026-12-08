@@ -1,0 +1,8 @@
+title: Interplay
+composer: Bill Evans
+key: Fm
+tempo: 130
+feel: Swing
+
+# Minor blues: the book's solo changes.
+A: Fm6 | Bbm6 | Fm6 | F7alt | Bbm7 | % | Fm6 | Ab7 | Gm7b5 | C7#5 | Fm6 Dm7b5 | Dbmaj7 Gbmaj7 |

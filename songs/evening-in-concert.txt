@@ -1,0 +1,8 @@
+title: Evening in Concert
+composer: Joanne Brackeen
+key: Em
+tempo: 180
+feel: Swing
+
+A: Em | % | Am | % | Dm | % | Db7sus4b9 | % | Cm7 | % | Am7 | % | Db7 | % | Fm | % |
+B: Ebmaj7#11 | Gmaj7/D | Dm7 | % | Gm7 | % | Bb7 | % | Ebm7 | % | Gb7 | F/Eb |

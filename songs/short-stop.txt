@@ -1,0 +1,7 @@
+title: Short Stop
+composer: Shorty Rogers
+key: Bb
+tempo: 220
+feel: Swing
+
+A: Bb | Eb7 | Bb Bbaug | Fm7 Bb7 | Eb7 | Edim7 | Bb | G7 | Cm7 | Ab7 | Dm7 Dbmaj7 | Gbmaj7 B7 |

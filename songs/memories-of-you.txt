@@ -1,0 +1,10 @@
+title: Memories of You
+composer: Eubie Blake
+key: Eb
+tempo: 100
+feel: Ballad
+
+A: Eb Edim7 | Fm7 F#dim7 | Eb Cm7 | F7 | Eb Cm7 | Gm7 C9 | F7 Bb9 | Eb Fm7 Bb9 Bb9 |
+A: Eb Edim7 | Fm7 F#dim7 | Eb Cm7 | F7 | Eb Cm7 | Gm7 C9 | F7 Bb9 | Eb G7 |
+B: Cm | Fm | Cm | F9 | Eb | F9 | Bb6 F#m7 | Fm7 Bb7 |
+A: Eb Edim7 | Fm7 F#dim7 | Eb Cm7 | F7 | Eb Cm7 | Gm7 C9 | F7 Bb9 | Eb |

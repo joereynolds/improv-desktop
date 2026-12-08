@@ -1,0 +1,7 @@
+title: Chasin' the Trane
+composer: John Coltrane
+key: F
+tempo: 280
+feel: Swing
+
+A: F | C7 | Dm | Cm7 F7 | Bb | F7 | Bb | F | Gm7 | C7 | F | % |

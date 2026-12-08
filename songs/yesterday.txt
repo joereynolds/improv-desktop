@@ -1,0 +1,12 @@
+title: Yesterday
+composer: John Lennon / Paul McCartney
+key: F
+tempo: 76
+feel: Ballad
+
+Intro: F G | Bb F |
+A: F | Em7 A7 | Dm Dm Dm Dm/C | Bbmaj7 C7 | F F F Em | Dm7 G7 | Bb F |
+A: F | Em7 A7 | Dm Dm Dm Dm/C | Bbmaj7 C7 | F F F Em | Dm7 G7 | Bb F |
+B: Em7 A7 | Dm C Bbmaj7 Bbmaj7 | C7 | Fmaj7 | Em7 A7 | Dm C Bbmaj7 Bbmaj7 | C7 | F |
+A: F | Em7 A7 | Dm Dm Dm Dm/C | Bbmaj7 C7 | F F F Em | Dm7 G7 | Bb F |
+Ending: Dm G | Bb F |

@@ -1,0 +1,7 @@
+title: Careless Love
+composer: Traditional
+key: F
+tempo: 110
+feel: Swing
+
+A: F | C7 | F | Gm7 C7 | F | F#dim7 | Gm7 | C7 | F | F7 F7/Eb | Bb | D7 | F D7#9 | Gm7 C7 | F | Gm7 C7 |

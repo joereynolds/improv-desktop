@@ -1,0 +1,8 @@
+title: Duff
+composer: Hampton Hawes
+key: Bb
+tempo: 180
+feel: Swing
+
+A: Bb | Eb7 | Bb | Bb7 | Eb7 | % | Bb | Dm7 Db7 | Cm7 | F7 | Bb Bb7 | Eb Ebm |
+Ending: Eb F7b9 |

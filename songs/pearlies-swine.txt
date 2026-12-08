@@ -1,0 +1,8 @@
+title: Pearlie's Swine
+composer: Steve Kuhn
+key: Bm
+tempo: 130
+feel: Straight 8s
+
+A: Bm | % | G#m7b5 | C#7 | F#m | % | % | Em7 | % | % | E7 | F#m | % |
+B: Bm | % | % | % | G#m7b5 | C#7 | B7#11 | % | Dmaj7 | % | F#m | % | % |

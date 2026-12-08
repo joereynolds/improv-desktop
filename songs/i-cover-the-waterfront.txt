@@ -1,0 +1,10 @@
+title: I Cover the Waterfront
+composer: Johnny Green
+key: Ab
+tempo: 80
+feel: Ballad
+
+A: Bb7 | Bbm7 Eb7 | Abmaj7 Db7 | Cm7 Bdim7 | Bbm7 | Gb F7 E7 Eb7 | Abmaj7 | Adim7 |
+A: Bb7 | Bbm7 Eb7 | Abmaj7 Db7 | Cm7 Bdim7 | Bbm7 | Gb F7 E7 Eb7 | Abmaj7 Dbm7 | Abmaj7 Adim7 |
+B: Bbm7 Eb7 | Abmaj7 Adim7 | Bbm7 Eb7 | Abmaj7 | Cm7 F7 | Bbmaj7 Bdim7 | Cm7 F7 | Bbm7 Eb7 |
+A: Bb7 | Bbm7 Eb7 | Abmaj7 Db7 | Cm7 Bdim7 | Bbm7 | Gb F7 E7 Eb7 | Abmaj7 | Adim7 |

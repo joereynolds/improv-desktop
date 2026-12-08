@@ -1,0 +1,7 @@
+title: Teenie's Blues
+composer: Oliver Nelson
+key: F
+tempo: 160
+feel: Swing
+
+A: F7#9 | D7#9 | F7#9 | G7#5 | Bb7#9 | B7#9 D7#9 | F7#9 | A7 | C7#9 | D7#9 | F7#9 | D7#9 |

@@ -1,0 +1,9 @@
+title: Look to the Sky
+composer: Antonio Carlos Jobim
+key: Eb
+tempo: 130
+feel: Bossa
+
+A: Ebmaj7 | % | Ebm7 | Ab7 | Ebmaj7 | % | Gm7 | C7b9 | Fm7 | % | Abm7 | Db7 | Gm7 | Gbdim7 | Fm7 | Bb7alt |
+B: Ebmaj7 | % | Ebm7 | Ab7 | Ebmaj7 | % | Gm7 | C7b9 | Fm7 | % | Abm7 | Db7 | Gbmaj7 | Emaj7#11 | Ebmaj7 | % |
+Coda: Ebmaj7 | Gm7 C7b9 | Fm7 | Emaj7#11 | Ebmaj7 | Abm7 Db9 | Gbmaj7 | Emaj7#11 | Ebmaj7 | % |

@@ -1,0 +1,10 @@
+title: Airmail Special
+composer: Charlie Christian
+key: C
+tempo: 280
+feel: Swing
+
+A: C | % | % | % | % | % | % | % |
+A: C | % | % | % | % | % | % | % |
+B: Cdim7 | % | Cdim7 | % | Cdim7 Bdim7 | Bbdim7 | Ab9 | G9 |
+A: C | % | % | % | % | % | % | % |

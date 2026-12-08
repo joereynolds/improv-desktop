@@ -1,0 +1,10 @@
+title: Confessin' (That I Love You)
+composer: Doc Daugherty / Al J. Neiburg / Ellis Reynolds
+key: G
+tempo: 120
+feel: Swing
+
+A: G D7#5 | Bm | G | E7 | A7 | D7 | G | C D7 |
+A: G D7#5 | Bm | G | E7 | A7 | D7 | G C | G |
+B: G7 | % | C | % | A7 | % | Am | D7 |
+A: G D7#5 | Bm | G | E7 | A7 | D7 | G D7 | G |

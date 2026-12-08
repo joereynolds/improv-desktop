@@ -1,0 +1,12 @@
+title: La Fiesta
+composer: Chick Corea
+key: E
+tempo: 200
+time: 3/4
+feel: Waltz
+
+# Solos are on the E Spanish Phrygian vamp (A).
+A: E | F | G F | E | E | F | G F | E | E | F | G F | E |
+B: Amaj7 C#7 | Dmaj7 D#dim7 | Amaj7/E F#7 | F#m7 B7 | E7 Amaj7 | D/F# Dmaj7 | C#m7 F#7 | Bm7 | E7 |
+A: E | F | G F | E |
+Ending: Amaj7 Dmaj7 | % |

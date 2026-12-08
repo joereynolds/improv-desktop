@@ -1,0 +1,10 @@
+title: Kids Are Pretty People
+composer: Thad Jones
+key: Dm
+tempo: 120
+feel: Swing
+
+A: Dm7 A7 | Dm Dm Cm7 F7 | Bb7 A7 | Dm7 G7 | Fmaj7/C A7 | Dm Dm/C | Bm7b5 E7 | A7 |
+A: Dm7 A7 | Dm Dm Cm7 F7 | Bb7 A7 | Dm G7 | Fmaj7/C A7 | Dm Bm7b5 | F/C C7 | F A7 |
+B: Dm Bbmaj7 | Gm Ebmaj7 | Cm7 F7 | Bbmaj7 Eb7 | F/C | Eb/C | F/C | A7#9 |
+A: Dm7 A7 | Dm Dm Cm7 F7 | Bb7 A7#5 | Dm G9 | C7 F7 | Bb7 Eb7 | Em7b5 A7 | Dm7 |

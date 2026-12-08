@@ -1,0 +1,11 @@
+title: Pithecanthropus Erectus
+composer: Charles Mingus
+key: Fm
+tempo: 180
+feel: Swing
+
+A: Fm | Dbmaj7 | Gm7b5 | C7b9 | Fm | Dm7 | Eb7 | Ab7 |
+   Gm7b5 | C7#9 | Fm7 | Dbmaj7 | Abm7 | Db7 | Gbmaj7 | Gm7b5 C7b9 |
+# B is an open solo fill on Fm7; C comes in on cue.
+B: Fm7 | % |
+C: Gm7b5 | % | C7 | % |

@@ -1,0 +1,10 @@
+title: A Flower Is a Lonesome Thing
+composer: Billy Strayhorn
+key: Db
+tempo: 60
+feel: Ballad
+
+A: B7#11 | % | % | % | Bb7 Eb7 | Ab7 Db7 | F#m7 Eb7 | Dmaj7 |
+A: B7#11 | % | % | % | Bb7 Eb7 | Ab7 Db7 | F#m7 Eb7 | Db6 |
+B: Ebm7 Ab7 | Dbmaj7 | Em7b5 A7#11 | Dmaj7 | Db6 | Dmaj7 Eb7#11 | Bb7#5 Eb7 | Gbmaj7 Ab7#11 |
+A: B7#11 | % | % | % | Bb7 Eb7 | Ab7 Db7 | F#m7 Eb7 Dmaj7 Dmaj7 | Dbmaj7 |

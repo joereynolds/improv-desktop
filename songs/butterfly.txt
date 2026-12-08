@@ -1,0 +1,9 @@
+title: Butterfly
+composer: Herbie Hancock
+key: Fm
+tempo: 96
+feel: Funk
+
+# Intro: vamp Fm7 | Am7.
+A: Fm7 | Am7 | Fm7 | Dm7 | Fm7 | Am7 | Fm7 | Dm7 |
+B: Bb7sus4 | % | % | Bb9 | Bbm7 | % | Eb7#9 | % | Ab7sus4 | % |

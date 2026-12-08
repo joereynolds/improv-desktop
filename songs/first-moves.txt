@@ -1,0 +1,9 @@
+title: First Moves
+composer: Sonny Rollins
+key: Dm
+tempo: 110
+feel: Straight 8s
+
+A: Dm7 | % | % | % | % | % | % | % |
+B: G7 | % | % | % | % | % | % | % |
+A: Dm7 | % | % | % | % | % | % | % |

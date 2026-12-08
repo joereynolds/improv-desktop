@@ -1,0 +1,8 @@
+title: A Day in Vienna
+composer: Slide Hampton
+key: Cm
+tempo: 220
+feel: Bossa
+
+A: Cm7 | % | % | % | % | % | % | % | Bbm7 | % | % | % | Cm7 | % | Dbm7 | % |
+A: Cm7 | % | % | % | % | % | % | % | Bbm7 | % | % | % | Cm7 | % | Dbm7 | % |

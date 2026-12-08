@@ -1,0 +1,11 @@
+title: What Was
+composer: Chick Corea
+key: A
+tempo: 240
+time: 3/4
+feel: Waltz
+
+Intro: G#m | % | Amaj7 | % | Bmaj7 | Bmaj7 Amaj7 | A G#m | F#m G#m |
+A: Amaj7 | % | G#m9 | % | Amaj7 | % | G#m9 | % | Amaj7 | % | Bmaj7 | % | D#7 | % | Dmaj7#11 | % |
+   Fm7b5 | Bb7 | D#7 | % |
+B: Abmaj7 | Eb7/G | Gbm7 | Emaj7 Dmaj7 | C#maj7 | C7 | Fmaj7 | % | Fm6 | % | Bb7 | % | D#7 | % | % | % |

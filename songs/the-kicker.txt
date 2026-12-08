@@ -1,0 +1,7 @@
+title: The Kicker
+composer: Joe Henderson
+key: Bb
+tempo: 260
+feel: Swing
+
+A: Bb9 | % | % | Em7 | Eb9 | Ab9 | Dbmaj7 | % | Cm7b5 | F7 | Bbm7 | F7#5 |

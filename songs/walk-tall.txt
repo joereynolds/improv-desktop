@@ -1,0 +1,9 @@
+title: Walk Tall
+composer: Joe Zawinul / Jim Rein / Esther Marrow
+key: G
+tempo: 100
+feel: Funk
+
+A: G7 C7 | G7 C7 | G7 C7 | G7 C7 |
+B: Bm7 | Em7 | D7sus4 | Am7 Bm7 Cmaj7 Cmaj7 | Bm7 | Em7 | Am7 | D7sus4 | % |
+Vamp: G7 C7 | G7 C7 |

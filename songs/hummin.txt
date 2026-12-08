@@ -1,0 +1,9 @@
+title: Hummin'
+composer: Nat Adderley
+key: F
+tempo: 110
+feel: Funk
+
+# The head sits on F7 throughout; the solos are on an F blues.
+Head: F7 | % | % | % | % | % | % | % | % | % | % | % | % | % | % | % |
+Solos: F7 | Bb7 | F7 | % | Bb7 | % | F7 | % | C7 | Bb7 | F7 | C7 |

@@ -1,0 +1,10 @@
+title: Slow Hot Wind
+composer: Henry Mancini
+key: Fm
+tempo: 120
+feel: Bossa
+
+A: Fm7 | % | % | F7 | Bbm7 | Gm7b5 C7#5 | Fm7 | G7#5 C7#9 |
+A: Fm7 | % | % | F7 | Bbm7 | Gm7b5 C7#5 | Fm7 | % |
+B: Dbmaj7#11 | Cmaj7 | Bmaj7 | % | Bm7 E7 | Amaj7 | Abmaj7#11 | G7#5 C7#9 |
+A: Fm7 | % | % | F7 | Bbm7 | Gm7b5 C7#5 | Fm7 | % |

@@ -1,0 +1,10 @@
+title: Till There Was You
+composer: Meredith Willson
+key: Eb
+tempo: 80
+feel: Ballad
+
+A: Ebmaj7 | Edim7 | Fm7 | Db7 | Gm7 Gbdim7 | Fm7 Bb7 | Ebmaj7 Gbmaj7 | Bmaj7 Emaj7 |
+A: Ebmaj7 | Edim7 | Fm7 | Db7 | Gm7 Gbdim7 | Fm7 Bb7 | Ebmaj7 Abm7 | Ebmaj7 |
+B: Abmaj7 | Adim7 | Ebmaj7 | C7 | Fm7 | % | % | Bb7#5 |
+A: Ebmaj7 | Edim7 | Fm7 | Db7 | Gm7 Gbdim7 | Fm7 Bb7 | Ebmaj7 Gbmaj7 | Bmaj7 Emaj7 |

@@ -1,0 +1,8 @@
+title: El Gaucho
+composer: Wayne Shorter
+key: F
+tempo: 150
+feel: Bossa
+
+A: Fmaj7 | Ebmaj7 | Dm7 Bb7 | Bm7b5 C7 | Fm9 | Gbmaj7 | Fm9 | Gbmaj7 Ebmaj7 |
+B: Ebmaj7/Db | % | Cm9 | Dm9 | Cm9 | Dm9 Em9 | Em9 | % | % | % |

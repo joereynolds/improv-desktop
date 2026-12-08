@@ -1,0 +1,9 @@
+title: Make Someone Happy
+composer: Jule Styne
+key: Bb
+tempo: 120
+feel: Swing
+
+A: Bbmaj7 Bbaug | Bb6 | Bbmaj7 Bbaug | Bb6 | Fm7 | % | % | Bb7 | Ebmaj7 Ebaug | Eb6 | Ebm6 | Cm7b5 F7b9 | Bbmaj7 Bb6 | Dm7 G7 | Cm7 | F7 |
+A: Bbmaj7 Bbaug | Bb6 | Bbmaj7 Bbaug | Bb6 | Fm7 | % | % | Bb7 | Ebmaj7 Ebaug | Eb6 | Ebm6 | Cm7b5 F7b9 |
+   Bb | Bbmaj7 | Dm7 | G7 | Cm7 | F7 | Dm7 | G7b9 | Cm7 | F7 | Bb6 | Cm7 F7 |

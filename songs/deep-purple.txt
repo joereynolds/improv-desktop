@@ -1,0 +1,10 @@
+title: Deep Purple
+composer: Peter DeRose
+key: F
+tempo: 90
+feel: Ballad
+
+A: F | Cdim7 | Gm | Am C9 | Fmaj7 F6 | Fmaj7 Cm6 | D7 C | Fm Fm Dbmaj7 D7 |
+B: Gm Ddim7 Gm6 Gm6 | Bbm Bbm6 | Am7 Cdim7 F6 F6 | Ddim7 | Gm7 Gdim7 C7 C7 | C9 C7#5 | F D7 Ebdim7 Ebdim7 | C9 |
+A: F | Cdim7 | Gm | Am C9 | Fmaj7 F6 | Fmaj7 Cm6 | D7 C | Fm Fm Dbmaj7 D7 |
+C: Gm Ddim7 Gm6 Gm6 | Bbm Bbm6 | Am7 Cdim7 F6 F6 | Ddim7 | Bb6 | Bbm6 C7 | Gm7 Gm7 C7 C7 | F | Bb9 | F |

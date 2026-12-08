@@ -1,0 +1,10 @@
+title: Mahjong
+composer: Wayne Shorter
+key: Fm
+tempo: 160
+feel: Bossa
+
+# Intro: drums, then Fm7 on cue. Section B swings.
+A: Fm7 | % | % | % | % | % | % | % | Dbmaj7 | % | % | % | % | % | % | % |
+B: D7#9 | Ebm7 Ab7 | Dbmaj7 | Dbm7 Gb7 |
+A: Fm7 | % | % | % | % | % | % | % |

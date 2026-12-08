@@ -1,0 +1,11 @@
+title: Gemini
+composer: Jimmy Heath
+key: Eb
+tempo: 220
+time: 3/4
+feel: Waltz
+
+# The Eb and Db sections sit over an Eb pedal.
+A: Eb | Db | Eb | Db | Eb | Db | Eb | Db |
+B: Ebm9 | Ab9 | Ebm9 | Ab9 | Eb | Db | Eb Eb Gb7 | C7#9 |
+C: F7b9 | % | % | Bb7 B7#9 Bb7#9 | Eb | Db | Eb | Db |

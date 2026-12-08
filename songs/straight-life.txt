@@ -1,0 +1,9 @@
+title: Straight Life
+composer: Freddie Hubbard
+key: Bb
+tempo: 260
+feel: Swing
+
+Intro: Bb7 | Ab7 | Bb7 | Ab7 |
+A: Bb7 | Ab7 | Bb7 | Ab7 | Bb7 | Ab7 | Bb7 | Ab7 | Bb7 | Ab7 | Bb7 | Ab7 |
+   Bb | Ab7 | Bb7 | Ab7 | Bb7 | Ab7 | Bb7 | Ab7 | Bb7 | Ab7 | Bb7 | Ab7 |

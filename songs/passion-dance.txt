@@ -1,0 +1,9 @@
+title: Passion Dance
+composer: McCoy Tyner
+key: F
+tempo: 260
+feel: Straight 8s
+
+# Solos are on F7sus4. Section B sits over a Bb pedal.
+A: F7sus4 | % | % | % | % | % | % | % |
+B: Bb7sus4 | % | % | % | % | % | % | % | % | % | % | % | C7#11 | % |

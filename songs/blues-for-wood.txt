@@ -1,0 +1,7 @@
+title: Blues for Wood
+composer: Woody Shaw
+key: Fm
+tempo: 200
+feel: Swing
+
+A: Fm | % | % | % | Db7#11 | % | Fm | % | Db7#11 | Bmaj7#11 | Gm7b5 C7#9 | Fm |

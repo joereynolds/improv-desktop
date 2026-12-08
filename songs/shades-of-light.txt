@@ -1,0 +1,8 @@
+title: Shades of Light
+composer: Hubert Laws
+key: C
+tempo: 160
+feel: Swing
+
+A: Am7 D7 | Fm7 Bb7 | Gb7 G7 | Ab7 | Am7 D7 | Fm7 Bb7 | Bm7 | E7 Eb7 |
+   Abmaj7 G7 | F#m7 B7 | Emaj7 F#m7 | G#m7 Am7 | Dm7 | G7 | Cmaj7 | E7 |

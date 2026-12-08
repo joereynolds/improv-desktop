@@ -1,0 +1,11 @@
+title: Katrina Ballerina
+composer: Woody Shaw
+key: Gm
+tempo: 200
+feel: Swing
+
+A: Gm | F7 | Ebmaj7 | F7 | Abmaj7#11 | Gbmaj7#11 | Gm Abm | D7#9 |
+A: Gm | F7 | Ebmaj7 | F7 | Abmaj7#11 | Gbmaj7#11 | Am7b5 D7#9 | Gm |
+B: Abmaj7 | Bb7#11 | Abmaj7 | Bb7#11 | Abmaj7 | Bb7#11 | Abmaj7 | Bb7#11 |
+   Amaj7 | B7#11 | Amaj7 | B7#11 | Dm Cm | Cm Bbm | Bbm Abm | D7#9 |
+A: Gm | F7 | Ebmaj7 | F7 | Abmaj7#11 | Gbmaj7#11 | Am7b5 D7#9 | Gm |
