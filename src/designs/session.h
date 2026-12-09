@@ -36,6 +36,8 @@ public:
     void start();
     void stop();
     void toggle() { playing_ ? stop() : start(); }
+    // Play on to the end of the form (or the current chord), then stop and emit finished().
+    void finishAtEnd();
     bool isPlaying() const { return playing_; }
 
     // Dealer's choice: randomise mode/progression/key/meter/tempo. Restarts if playing.
@@ -96,6 +98,7 @@ signals:
     void tempoChanged(double bpm);
     void started();
     void stopped(const QString& message); // message: e.g. "Logged 12m of practice"
+    void finished();                      // after finishAtEnd(), once playback has stopped
     void error(const QString& message);
 
 private:

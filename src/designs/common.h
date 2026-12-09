@@ -24,7 +24,7 @@ struct Feel {
 inline const QVector<Feel>& feels()
 {
     static const QVector<Feel> f = {
-        {"Swing", CompStyle::Charleston, BassStyle::Walking, DrumStyle::Swing, 0.64},
+        {"Swing", CompStyle::Charleston, BassStyle::RootFifth, DrumStyle::Swing, 0.64},
         {"Ballad", CompStyle::Sustain, BassStyle::Root, DrumStyle::Off, 0.6},
         {"Bossa", CompStyle::Bossa, BassStyle::RootFifth, DrumStyle::Bossa, 0.5},
         {"Funk", CompStyle::Funk, BassStyle::Root, DrumStyle::Funk, 0.5},

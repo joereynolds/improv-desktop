@@ -11,6 +11,12 @@ Session::Session(QObject* parent)
 {
     connect(engine_, &AudioEngine::beat, this, &Session::onBeat);
     connect(engine_, &AudioEngine::chordChanged, this, &Session::onChord);
+    connect(engine_, &AudioEngine::finished, this, [this] {
+        if (!playing_)
+            return;
+        stop();
+        emit finished();
+    });
     connect(engine_, &AudioEngine::tempoChanged, this, [this](double bpm) {
         liveBpm_ = bpm;
         emit tempoChanged(bpm);
@@ -120,6 +126,12 @@ void Session::stop()
         timing.bpm = liveBpm_;
     emit stopped(secs >= 30 ? QString("Logged %1 of practice").arg(formatDuration(secs)) : QString());
     emit chordChanged();
+}
+
+void Session::finishAtEnd()
+{
+    if (playing_)
+        engine_->synth()->finishAtEnd();
 }
 
 void Session::deal(int minBpm, int maxBpm)

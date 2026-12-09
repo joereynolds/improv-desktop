@@ -24,6 +24,7 @@ signals:
     void beat(const EngineEvent& ev);
     void chordChanged(const EngineEvent& ev);
     void tempoChanged(double bpm);
+    void finished(); // the synth reached the end asked for by finishAtEnd()
     void statusChanged(const QString& text);
 
 private:

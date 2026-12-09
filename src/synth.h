@@ -37,7 +37,7 @@ struct MixSettings {
     float melody = 0.6f;   // call-and-response phrases and guide tones
     DrumStyle drumStyle = DrumStyle::Off;
     CompStyle comp = CompStyle::Sustain;
-    BassStyle bassStyle = BassStyle::Root;
+    BassStyle bassStyle = BassStyle::RootFifth;
     bool gapEnabled = false; // gap trainer: play N bars, then silence M bars
     int gapPlayBars = 3;
     int gapMuteBars = 1;
@@ -88,6 +88,9 @@ public:
     void startPlayback(const PracticeSettings& practice, const TimingSettings& timing, const MixSettings& mix,
                        const TrainerSettings& trainer);
     void stopPlayback();
+    // Keep playing to the end of the form (or, without a progression, the end of the current chord on a
+    // bar line), then stop and post a Stopped event.
+    void finishAtEnd();
     bool isPlaying() const;
 
     void setTiming(const TimingSettings& timing);     // tempo/swing now, meter at the next chord
@@ -160,6 +163,7 @@ private:
 
     // Sequencer state
     bool playing_ = false;
+    bool finishing_ = false; // finishAtEnd() was asked for
     double samplesToTick_ = 0.0;
     bool nextTickOffbeat_ = false;
     int countInBeatsLeft_ = 0;

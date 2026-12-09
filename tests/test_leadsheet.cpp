@@ -253,6 +253,36 @@ private slots:
         QSettings().clear();
     }
 
+    // The tempo ramp is a toolbar box; the default bass is root & fifth, and old saved walking bass moves over once.
+    void tempoRampAndDefaultBass()
+    {
+        QSettings().clear();
+        {
+            QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+            auto* s = w->findChild<Session*>();
+            QCOMPARE(s->mix.bassStyle, BassStyle::RootFifth);
+            auto* ramp = w->findChild<QCheckBox*>("tempoRamp");
+            QVERIFY(ramp);
+            QVERIFY(!ramp->isChecked());
+            ramp->click();
+            QVERIFY(s->trainer.enabled);
+            w->close();
+        }
+        {
+            QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+            QVERIFY(w->findChild<QCheckBox*>("tempoRamp")->isChecked());
+            QVERIFY(w->findChild<Session*>()->trainer.enabled);
+        }
+        QSettings().clear();
+        {
+            QSettings st;
+            st.setValue("leadsheet/bassStyle", int(BassStyle::Walking));
+        }
+        QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+        QCOMPARE(w->findChild<Session*>()->mix.bassStyle, BassStyle::RootFifth);
+        QSettings().clear();
+    }
+
     // Setlist: add songs from the picker, reorder them, then practise it: each song in turn for N choruses.
     void setlist()
     {

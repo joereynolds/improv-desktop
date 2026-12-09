@@ -78,6 +78,7 @@ void SynthDevice::startPlayback(const PracticeSettings& practice, const TimingSe
         callPhase_ = 0;
         lastGuideMidi_ = 64;
         currentGuide_ = {};
+        finishing_ = false;
         playing_ = true;
     }
     QMutexLocker elock(&eventMutex_);
@@ -89,6 +90,7 @@ void SynthDevice::stopPlayback()
     {
         QMutexLocker lock(&mutex_);
         playing_ = false;
+        finishing_ = false;
         muted_ = false;
         releaseKind(VoiceKind::Piano);
         releaseKind(VoiceKind::Bass);
@@ -99,6 +101,13 @@ void SynthDevice::stopPlayback()
     }
     QMutexLocker elock(&eventMutex_);
     events_.clear();
+}
+
+void SynthDevice::finishAtEnd()
+{
+    QMutexLocker lock(&mutex_);
+    if (playing_)
+        finishing_ = true;
 }
 
 bool SynthDevice::isPlaying() const
@@ -323,8 +332,25 @@ void SynthDevice::onBeat(int frameOffset)
         return;
     }
 
-    if (beatsLeftInChord_ <= 0)
+    if (beatsLeftInChord_ <= 0) {
+        // Finishing: stop once the last chord has had its full length, on a bar line, and in a
+        // progression only when the next chord would start the form again.
+        if (finishing_ && hasCurrent_ && beatInBar_ == 0 && (queue_.empty() || queue_.front().step <= 0)) {
+            playing_ = false;
+            finishing_ = false;
+            releaseKind(VoiceKind::Piano);
+            releaseKind(VoiceKind::Bass);
+            releaseKind(VoiceKind::Lead);
+            releaseKind(VoiceKind::Guide);
+            releaseKind(VoiceKind::Drone);
+            droneRoot_ = -1;
+            EngineEvent ev;
+            ev.type = EngineEventType::Stopped;
+            postEvent(std::move(ev), frameOffset);
+            return;
+        }
         startNextChord(frameOffset);
+    }
 
     if (beatInBar_ == 0) {
         const int cycle = std::max(1, mix_.gapPlayBars) + std::max(1, mix_.gapMuteBars);

@@ -103,6 +103,44 @@ private slots:
         QVERIFY(peak <= 1.0f);
     }
 
+    // Asked to finish mid-form, the synth plays to the end of the progression, then stops.
+    void finishAtEndCompletesTheForm()
+    {
+        Fixture fx;
+        PracticeSettings p;
+        p.mode = Mode::FixedProgression;
+        p.progression = 0; // Dm7 G7 Cmaj7(2 bars): 4 bars a pass
+        TimingSettings t;
+        t.bpm = 120;
+        t.countInBars = 0;
+        fx.synth.startPlayback(p, t, MixSettings{}, TrainerSettings{});
+        Render first = render(fx.synth, 2.25); // into bar 2 (G7)
+        fx.synth.finishAtEnd();
+        Render rest = render(fx.synth, 10.0);
+        QVERIFY(!fx.synth.isPlaying());
+
+        int beats = 0, stops = 0, lastBar = -1;
+        QStringList chords;
+        for (const auto* r : {&first, &rest})
+            for (const auto& e : r->events) {
+                if (e.type == EngineEventType::Beat) {
+                    ++beats;
+                    lastBar = e.bar;
+                    QCOMPARE(stops, 0);
+                } else if (e.type == EngineEventType::ChordChange && !e.preview) {
+                    chords << theory::chordName(e.current.chord);
+                } else if (e.type == EngineEventType::Stopped) {
+                    ++stops;
+                }
+            }
+        QCOMPARE(stops, 1);
+        QCOMPARE(chords, (QStringList{"Dm7", "G7", "Cmaj7"}));
+        QCOMPARE(beats, 16); // every beat of the 4-bar form, nothing of the next pass
+        QCOMPARE(lastBar, 3);
+        // The release dies away to silence.
+        QVERIFY(rms(rest.mono, rest.mono.size() - kRate, rest.mono.size()) < 1e-4);
+    }
+
     void oddMeterGrouping()
     {
         Fixture fx;

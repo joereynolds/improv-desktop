@@ -97,6 +97,7 @@ void AudioEngine::pollEvents()
             emit tempoChanged(ev.bpm);
             break;
         case EngineEventType::Stopped:
+            emit finished();
             break;
         }
     }

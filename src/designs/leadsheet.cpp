@@ -2357,7 +2357,13 @@ public:
             QSettings st;
             st.beginGroup("leadsheet");
             s_->load(st);
-            showGuides_ = st.value("showGuides", true).toBool();
+            // Root & fifth replaced walking as the default bass; move saved settings over once.
+            if (!st.value("bassRootFifthDefault", false).toBool()) {
+                if (s_->mix.bassStyle == BassStyle::Walking)
+                    s_->mix.bassStyle = BassStyle::RootFifth;
+                st.setValue("bassRootFifthDefault", true);
+            }
+            showGuides_ =st.value("showGuides", true).toBool();
             showNumerals_ = st.value("showNumerals", false).toBool();
         }
 
@@ -2398,6 +2404,16 @@ public:
             bannerPause_->setText("Resume");
             if (!m.isEmpty())
                 statusLabel_->setText(m + ".");
+        });
+        // A routine exercise whose time is up has played to the end of its form: pause, then move on.
+        connect(s_, &Session::finished, this, [this] {
+            if (!inRoutine() || remainingMs_ > 0)
+                return;
+            const int at = index_;
+            QTimer::singleShot(1500, this, [this, at] {
+                if (inRoutine() && index_ == at && !s_->isPlaying())
+                    nextExercise();
+            });
         });
         connect(s_, &Session::error, this, [this](const QString& m) { statusLabel_->setText(m); });
 
@@ -2652,6 +2668,15 @@ private:
         });
         tb->addWidget(call_);
 
+        ramp_ = new QCheckBox("tempo ramp");
+        ramp_->setObjectName("tempoRamp");
+        ramp_->setFocusPolicy(Qt::NoFocus);
+        connect(ramp_, &QCheckBox::toggled, this, [this](bool on) {
+            s_->trainer.enabled = on;
+            changed();
+        });
+        tb->addWidget(ramp_);
+
         instrument_ = new QComboBox;
         for (const auto& ins : instruments())
             instrument_->addItem(QString(ins.name).section(' ', 0, 0) + " part", ins.transpose);
@@ -2734,7 +2759,7 @@ private:
         cycleAction_->setVisible(prog || scale);
         {
             const QSignalBlocker b1(quality_), b2(cycle_), b3(tempo_), b4(feel_), b6(guides_), b7(call_),
-                b8(instrument_), b9(numerals_), b10(pattern_), b11(rhythm_), b12(apply_);
+                b8(instrument_), b9(numerals_), b10(pattern_), b11(rhythm_), b12(apply_), b13(ramp_);
             quality_->setCurrentIndex(s_->practice.quality);
             cycle_->setChecked(m == Mode::CycledProgression || (scale && m == Mode::CycledChord));
             pattern_->setCurrentIndex(s_->practice.scalePattern);
@@ -2768,6 +2793,11 @@ private:
             guides_->setChecked(showGuides_);
             numerals_->setChecked(showNumerals_);
             call_->setChecked(s_->trainer.callResponse);
+            ramp_->setChecked(s_->trainer.enabled);
+            ramp_->setToolTip(QString("Speeds up by %1 BPM every %2 bars, up to %3 BPM (Settings → Trainers to change)")
+                                  .arg(s_->trainer.step)
+                                  .arg(s_->trainer.everyBars)
+                                  .arg(s_->trainer.maxBpm));
             instrument_->setCurrentIndex(std::max(0, instrument_->findData(s_->transpose)));
         }
         if (settings_ && settings_->isVisible())
@@ -3162,8 +3192,11 @@ private:
             remainingMs_ -= dt;
         const qint64 secs = std::max<qint64>(0, (remainingMs_ + 999) / 1000);
         bannerClock_->setText(QString("%1:%2").arg(secs / 60).arg(secs % 60, 2, 10, QChar('0')));
-        if (remainingMs_ <= 0)
-            nextExercise();
+        // Time's up: play on to the end of the form rather than cutting off mid-phrase.
+        if (remainingMs_ <= 0 && s_->isPlaying()) {
+            s_->finishAtEnd();
+            bannerGoal_->setText("Time's up. Play it out to the end of the form…");
+        }
     }
 
     void restoreAfterRoutine()
@@ -3213,7 +3246,7 @@ private:
     QComboBox *quality_, *key_, *feel_, *instrument_;
     QAction *qualityAction_, *keyLabel_, *keyAction_, *cycleAction_, *patternAction_, *rhythmAction_, *applyAction_;
     QComboBox *pattern_, *rhythm_, *apply_;
-    QCheckBox *cycle_, *guides_, *numerals_, *call_;
+    QCheckBox *cycle_, *guides_, *numerals_, *call_, *ramp_;
     QSpinBox* tempo_;
     QLabel* statusLabel_;
     SettingsDialog* settings_ = nullptr;
