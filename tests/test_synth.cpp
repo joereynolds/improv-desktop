@@ -338,6 +338,40 @@ private slots:
         QVERIFY(rms(r.mono, 96000 + 30000, 192000) < 1e-3);
     }
 
+    // A song's melody plays when asked (and only then), in time, without clipping.
+    void songMelodyPlays()
+    {
+        auto play = [](bool on, double seconds) {
+            Fixture fx;
+            PracticeSettings p;
+            p.mode = Mode::FixedProgression;
+            p.progression = kSongProgression;
+            p.song = "birth-of-the-blues";
+            p.key = 0;
+            TimingSettings t;
+            t.bpm = 120; // 2 s per bar
+            t.countInBars = 0;
+            MixSettings m; // only the melody is audible
+            m.comp = CompStyle::Off;
+            m.bassStyle = BassStyle::Off;
+            m.click = 0.0f;
+            m.playMelody = on;
+            fx.synth.startPlayback(p, t, m, TrainerSettings{});
+            return render(fx.synth, seconds);
+        };
+        const Render on = play(true, 12.0);
+        for (float s : on.mono) {
+            QVERIFY(std::isfinite(s));
+            QVERIFY(std::abs(s) <= 1.0f);
+        }
+        QVERIFY(rms(on.mono, 0, kRate) > 0.005); // E4, a half note
+        // Bar 6 opens with a quarter rest after bar 5's half notes, then the line comes back in.
+        const double rest = rms(on.mono, size_t(10.3 * kRate), size_t(10.5 * kRate));
+        const double after = rms(on.mono, size_t(10.6 * kRate), size_t(11.0 * kRate));
+        QVERIFY2(after > 3 * rest, qPrintable(QString("rest %1, after %2").arg(rest).arg(after)));
+        QVERIFY(rms(play(false, 2.0).mono, 0, 2 * kRate) < 1e-4); // off: silence
+    }
+
     void guideTonesFollowTheLine()
     {
         Fixture fx;

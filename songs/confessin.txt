@@ -4,7 +4,12 @@ key: G
 tempo: 120
 feel: Swing
 
+# Melody: public domain (published 1930).
 A: G D7#5 | Bm | G | E7 | A7 | D7 | G | C D7 |
+melody: D4e E4e F#4e G4e F#4q D4q | F#4q F#4h. | D4e E4e F#4e G4e F#4q D4q | F#4w | E4e F#4e G4e B4e A4q G4q | A4q A4q A4e G4e F#4q | G4w | E4e G4e E4e G4e B4e B4q re |
 A: G D7#5 | Bm | G | E7 | A7 | D7 | G C | G |
+melody: D4e E4e F#4e G4e F#4q D4q | F#4q F#4h. | D4e E4e F#4e G4e F#4q D4q | F#4w | E4e F#4e G4e B4e A4q G4q | A4q A4q A4e G4e F#4q | G4w~ | G4q rq rh |
 B: G7 | % | C | % | A7 | % | Am | D7 |
+melody: F4e G4e A4e C5e B4q F4q | A4q A4h. | G4e A4e B4e C5e B4q G4q | A4w | A4e B4e C#5e D5e C#5q G4q | B4q B4h. | A4e B4e C5e E5e C5q B4q | A4w |
 A: G D7#5 | Bm | G | E7 | A7 | D7 | G D7 | G |
+melody: D4e E4e F#4e G4e F#4q D4q | F#4q F#4h. | D4e E4e F#4e G4e F#4q D4q | F#4w | E4e F#4e G4e B4e A4q G4q | A4q A4q A4e G4e F#4q | G4h rh | rw |

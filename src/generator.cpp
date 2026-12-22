@@ -20,6 +20,11 @@ Generator::Generator(const PracticeSettings& settings, int beatsPerBar, quint32 
             if (const Song* song = findSong(s_.song)) {
                 steps_ = song->steps; // relative to the song's key, so it plays in any key
                 progressionName_ = song->title;
+                songKey_ = song->key;
+                barQuarters_ = song->barQuarters();
+                beatsPerQuarter_ = beatsPerBar_ / barQuarters_;
+                for (const auto& n : melody::sounding(song->melody, barQuarters_))
+                    melody_.push_back({n.start, {n.length, n.semis}});
             } else {
                 error_ = QString("Song not found: \"%1\"").arg(s_.song);
                 steps_ = templates.first().steps;
@@ -48,6 +53,18 @@ Generator::Generator(const PracticeSettings& settings, int beatsPerBar, quint32 
         for (int i = 0; i < theory::qualities().size(); ++i)
             s_.randomQualities.push_back(i);
     }
+}
+
+QVector<LeadNote> Generator::melodyBetween(double fromBar, double bars, int key) const
+{
+    // Notes that start under this chord, moved to the key being played.
+    QVector<LeadNote> out;
+    const double from = fromBar * barQuarters_, to = (fromBar + bars) * barQuarters_;
+    const int shift = melody::shiftTo(songKey_, theory::mod12(key));
+    for (const auto& [start, rest] : melody_)
+        if (start >= from - 1e-6 && start < to - 1e-6)
+            out.push_back({(start - from) * beatsPerQuarter_, rest.first * beatsPerQuarter_, 60 + songKey_ + rest.second + shift});
+    return out;
 }
 
 int Generator::nextInterval()
@@ -95,6 +112,8 @@ ChordEvent Generator::next()
         ev.progressionName = progressionName_;
         ev.progression = steps_;
         ev.step = stepIndex_;
+        if (!melody_.isEmpty())
+            ev.melody = melodyBetween(barPos_, step.bars, key);
         const bool isForm = std::any_of(steps_.begin(), steps_.end(), [](const ProgressionStep& s) { return !s.section.isEmpty(); });
         const QString passWord = isForm ? "Chorus" : "Pass";
         if (s_.mode == Mode::CycledProgression) {

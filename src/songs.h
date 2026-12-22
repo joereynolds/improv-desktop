@@ -8,6 +8,7 @@
 #include <QStringList>
 #include <QVector>
 
+#include "melody.h"
 #include "progressions.h"
 
 struct Song {
@@ -20,7 +21,10 @@ struct Song {
     int beatsPerBar = 4, beatUnit = 4;
     QVector<int> grouping; // e.g. 3+2 for Take Five; empty = default
     QString feel;          // e.g. "Swing", "Bossa", "Ballad"; empty = not given
+    int keyLetter = 0;     // the key's letter as written (0 = C … 6 = B), for spelling the melody
     QVector<ProgressionStep> steps; // offsets are semitones above `key`
+    QVector<melody::Bar> melody;    // the lead line, one entry per bar; empty = no melody
+    double barQuarters() const { return beatsPerBar * 4.0 / beatUnit; }
     QString source;        // where it was loaded from (resource path or file)
     QString error;         // non-empty if the file couldn't be read
 };

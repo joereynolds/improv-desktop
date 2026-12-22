@@ -163,6 +163,9 @@ struct Bar {
     bool pencil = false; // revealed "next" chord, not yet played
     QVector<scales::Note> notes; // scale practice: this bar's notes (empty name = rest)
     bool improvise = false;      // scale practice: a bar to improvise in, after the pattern
+    // Songs with a melody: this bar's notes, and each one spelled in the key being played.
+    QVector<melody::Note> tune;
+    QVector<scales::Note> tuneSpelled;
 };
 
 // The tune selector mixes progressions and exercises.
@@ -203,6 +206,7 @@ public:
     std::function<void(QRectF)> onFollow;
     bool showGuides = true;
     bool showNumerals = false; // Roman numerals above the chords (off: work them out yourself)
+    bool showMelody = false;   // the song's melody on a staff under the chords (songs that have one)
     QString title, subtitle;
 
     void rebuild()
@@ -280,7 +284,24 @@ protected:
     double top() const { return kTop + (scaleMode() ? kScaleRow : 0); }
 
     // Staff rows are taller, to leave room for ledger lines, beams and the degrees underneath.
-    double lineHeight() const { return scaleMode() ? 150 : kLine; }
+    double lineHeight() const { return scaleMode() ? 150 : kLine + (melodyMode() ? kMelody : 0); }
+
+    // A song with a melody, shown under the chords.
+    static constexpr double kMelody = 104;
+    const Song* melodySong() const
+    {
+        if (scaleMode() || !isProgression() || s_->practice.progression != kSongProgression)
+            return nullptr;
+        const Song* song = findSong(s_->practice.song);
+        return song && !song->melody.isEmpty() ? song : nullptr;
+    }
+    bool melodyMode() const { return showMelody && melodySong(); }
+    // The chord part of a bar (the whole bar, unless a melody staff sits under it).
+    QRectF chordRect(int i) const
+    {
+        const QRectF r = barRect(i);
+        return melodyMode() ? QRectF(r.left(), r.top(), r.width(), kLine) : r;
+    }
 
     QRectF barRect(int i) const
     {
@@ -318,7 +339,7 @@ protected:
 
         // Final double bar / repeat (scale staves draw their own).
         if (!bars_.isEmpty() && !scaleMode()) {
-            const QRectF r = barRect(int(bars_.size()) - 1);
+            const QRectF r = chordRect(int(bars_.size()) - 1);
             const double y0 = r.top() + 30, y1 = r.bottom() - 18;
             p.setPen(QPen(kInk, 1.4));
             p.drawLine(QPointF(r.right() - 7, y0), QPointF(r.right() - 7, y1));
@@ -347,9 +368,11 @@ protected:
             return;
         }
         const Bar& b = bars_[i];
-        const QRectF r = barRect(i);
+        const QRectF r = chordRect(i);
         const double y0 = r.top() + 30, y1 = r.bottom() - 18;
         const QRectF cell(r.left(), y0, r.width(), y1 - y0);
+        if (melodyMode())
+            drawMelodyBar(p, i, cur);
 
         if (i == cur) {
             // Highlighter stroke, slightly uneven.
@@ -839,6 +862,220 @@ private:
                 bars_.push_back({{"%"}, {}, {}, {}, {}, false, {}});
             pos += steps[i].bars;
         }
+        fillMelody(key);
+    }
+
+    // The song's melody, bar by bar, spelled for the instrument in the key being played.
+    void fillMelody(int key)
+    {
+        const Song* song = melodySong();
+        if (!song || !showMelody)
+            return;
+        const QString tonic = s_->note(key);
+        const int shift = melody::shiftTo(song->key, key) + s_->transpose;
+        int lo = INT_MAX, hi = INT_MIN;
+        for (int i = 0; i < bars_.size() && i < song->melody.size(); ++i) {
+            Bar& b = bars_[i];
+            b.tune = song->melody[i];
+            for (const melody::Note& n : b.tune) {
+                scales::Note sp;
+                if (!n.rest) {
+                    const melody::Spelled w = melody::spell(n, song->key, song->keyLetter, tonic, shift);
+                    sp = {w.name, {}, w.midi};
+                    const int step = staffStep(sp, 0);
+                    lo = std::min(lo, step);
+                    hi = std::max(hi, step);
+                }
+                b.tuneSpelled << sp;
+            }
+        }
+        // Whole octaves, so the tune sits on the staff with as few ledger lines as it can.
+        staffShift_ = lo <= hi ? int(std::lround((middleStep() - (lo + hi) / 2.0) / 7.0)) : 0;
+    }
+
+    // The melody under a bar's chords: a staff with the notes placed by time.
+    void drawMelodyBar(QPainter& p, int i, int cur)
+    {
+        const Bar& b = bars_[i];
+        const QRectF full = barRect(i);
+        const double top = full.top() + kLine + 1.6 * kSp, bottom = top + 4 * kSp;
+        const bool firstInLine = i % perLine_ == 0;
+        const bool last = i == bars_.size() - 1;
+
+        const double x0 = firstInLine ? full.left() - 56 : full.left();
+        p.setPen(QPen(kInk, 1.0));
+        for (int l = 0; l < 5; ++l)
+            p.drawLine(QPointF(x0, top + l * kSp), QPointF(full.right(), top + l * kSp));
+        if (firstInLine) {
+            if (s_->bassClef)
+                drawGlyph(p, QString::fromUtf8("𝄢"), QPointF(x0 + 4, top - 0.1 * kSp), 3.3 * kSp, kInk);
+            else
+                drawGlyph(p, QString::fromUtf8("𝄞"), QPointF(x0 + 4, top - 1.6 * kSp), 7.0 * kSp, kInk);
+        }
+        p.setPen(QPen(kInk, 1.4));
+        p.drawLine(QPointF(full.left(), top), QPointF(full.left(), bottom));
+        p.drawLine(QPointF(full.right(), top), QPointF(full.right(), bottom));
+        if (last) {
+            p.setPen(QPen(kInk, 4));
+            p.drawLine(QPointF(full.right(), top), QPointF(full.right(), bottom));
+        }
+        if (b.tune.isEmpty())
+            return;
+
+        const Song* song = melodySong();
+        const double barQ = song ? song->barQuarters() : 4.0;
+        const double left = full.left() + 16, width = full.width() - 30;
+        auto xOf = [&](const melody::Note& n) { return left + n.start / barQ * width + 6; };
+        // The note you're on, in red (to the beat).
+        double nowQ = -1;
+        if (i == cur && !s_->isCountIn())
+            nowQ = s_->beatInBar() * barQ / std::max(1, s_->beatsPerBar()) + 1e-6;
+        auto isNow = [&](const melody::Note& n) { return nowQ >= n.start && nowQ < n.start + n.length; };
+        const double stem = 3.4 * kSp;
+
+        // Stem ends, kept for beams.
+        QVector<QPointF> ends(b.tune.size());
+        QVector<bool> ups(b.tune.size());
+        QHash<int, int> inForce; // staff step → accidental, for the bar
+        for (int k = 0; k < b.tune.size(); ++k) {
+            const melody::Note& n = b.tune[k];
+            const QColor ink = isNow(n) ? kRed : kInk;
+            const double x = xOf(n);
+            if (n.rest) {
+                const char* g = n.value == 1 ? "𝄻" : n.value == 2 ? "𝄼" : n.value == 4 ? "𝄽" : n.value == 8 ? "𝄾" : "𝄿";
+                const double h = n.value <= 2 ? 0.55 * kSp : n.value == 4 ? 2.6 * kSp : n.value == 8 ? 1.8 * kSp : 2.4 * kSp;
+                const double y = n.value == 1 ? top + kSp : n.value == 2 ? top + 1.45 * kSp : n.value == 4 ? top + 0.7 * kSp : top + 1.2 * kSp;
+                const QString glyph = QString::fromUtf8(g);
+                drawGlyph(p, glyph, QPointF(x - glyphWidth(glyph, h) / 2, y), h, kPencil);
+                continue;
+            }
+            const scales::Note& sp = b.tuneSpelled[k];
+            const int step = staffStep(sp, staffShift_);
+            const double y = stepY(bottom, step);
+            p.setPen(QPen(kInk, 1.0));
+            for (int st = bottomStep() + 10; st <= step; st += 2)
+                p.drawLine(QPointF(x - kHeadRx - 3, stepY(bottom, st)), QPointF(x + kHeadRx + 3, stepY(bottom, st)));
+            for (int st = bottomStep() - 2; st >= step; st -= 2)
+                p.drawLine(QPointF(x - kHeadRx - 3, stepY(bottom, st)), QPointF(x + kHeadRx + 3, stepY(bottom, st)));
+            const int acc = accidentalOf(sp.name);
+            if (inForce.value(step, 0) != acc) {
+                inForce[step] = acc;
+                const char* g = acc == -2 ? "𝄫" : acc == -1 ? "♭" : acc == 1 ? "♯" : acc == 2 ? "𝄪" : "♮";
+                const double h = acc == -1 || acc == -2 ? 2.3 * kSp : acc == 2 ? 1.0 * kSp : 2.7 * kSp;
+                const double yTop = acc == -1 || acc == -2 ? y - 1.75 * kSp : y - h / 2;
+                const QString glyph = QString::fromUtf8(g);
+                drawGlyph(p, glyph, QPointF(x - kHeadRx - 2.5 - glyphWidth(glyph, h), yTop), h, ink);
+            }
+            // Notehead: open for halves and wholes.
+            p.save();
+            p.translate(x, y);
+            p.rotate(-20);
+            if (n.value <= 2) {
+                p.setPen(QPen(ink, 1.6));
+                p.setBrush(Qt::NoBrush);
+                p.drawEllipse(QPointF(0, 0), kHeadRx - 0.6, kHeadRy - 0.6);
+            } else {
+                p.setPen(Qt::NoPen);
+                p.setBrush(ink);
+                p.drawEllipse(QPointF(0, 0), kHeadRx, kHeadRy);
+            }
+            p.restore();
+            p.setPen(Qt::NoPen);
+            p.setBrush(ink);
+            for (int d = 0; d < n.dots; ++d)
+                p.drawEllipse(QPointF(x + kHeadRx + 4 + d * 4.5, step % 2 == bottomStep() % 2 ? y - kSp / 2 : y), 1.6, 1.6);
+            const bool up = step < middleStep();
+            ups[k] = up;
+            ends[k] = QPointF(up ? x + kHeadRx - 0.7 : x - kHeadRx + 0.7, up ? y - stem : y + stem);
+            if (n.value >= 2) {
+                p.setPen(QPen(kInk, 1.2));
+                p.drawLine(QPointF(ends[k].x(), y), ends[k]);
+            }
+            // Tie to the next note.
+            if (n.tie) {
+                const double xEnd = k + 1 < b.tune.size() ? xOf(b.tune[k + 1]) - 4 : full.right() + 6;
+                QPainterPath arc;
+                const double d = up ? 1 : -1, yy = y + d * (kHeadRy + 3);
+                arc.moveTo(x + 5, yy);
+                arc.quadTo((x + xEnd) / 2, yy + d * 9, xEnd, yy);
+                p.setPen(QPen(kInk, 1.3));
+                p.setBrush(Qt::NoBrush);
+                p.drawPath(arc);
+            }
+        }
+
+        // Eighths and shorter: beamed within each beat, otherwise flagged.
+        int k = 0;
+        while (k < b.tune.size()) {
+            const melody::Note& n = b.tune[k];
+            if (n.rest || n.value < 8) {
+                ++k;
+                continue;
+            }
+            const int beat = int(std::floor(n.start + 1e-6));
+            int end = k + 1;
+            while (end < b.tune.size() && !b.tune[end].rest && b.tune[end].value >= 8 &&
+                   int(std::floor(b.tune[end].start + 1e-6)) == beat)
+                ++end;
+            p.setPen(Qt::NoPen);
+            p.setBrush(kInk);
+            if (end - k == 1) {
+                const QPointF e = ends[k];
+                const double d = ups[k] ? 1 : -1;
+                for (int f = 0; f < (n.value >= 16 ? 2 : 1); ++f) {
+                    const QPointF e2 = e + QPointF(0, d * f * 0.8 * kSp);
+                    QPainterPath flag;
+                    flag.moveTo(e2);
+                    flag.cubicTo(e2 + QPointF(2, d * 6), e2 + QPointF(9, d * 10), e2 + QPointF(6, d * 20));
+                    flag.cubicTo(e2 + QPointF(7, d * 12), e2 + QPointF(3, d * 9), e2 + QPointF(0, d * 7));
+                    flag.closeSubpath();
+                    p.drawPath(flag);
+                }
+            } else {
+                // One direction for the group, from its average height; a flat beam past the furthest note.
+                double avg = 0;
+                for (int j = k; j < end; ++j)
+                    avg += staffStep(b.tuneSpelled[j], staffShift_);
+                const bool up = avg / (end - k) < middleStep();
+                double beamY = up ? 1e9 : -1e9;
+                for (int j = k; j < end; ++j) {
+                    const double y = stepY(bottom, staffStep(b.tuneSpelled[j], staffShift_));
+                    beamY = up ? std::min(beamY, y - stem) : std::max(beamY, y + stem);
+                }
+                p.setPen(QPen(kInk, 1.2));
+                for (int j = k; j < end; ++j) {
+                    const double y = stepY(bottom, staffStep(b.tuneSpelled[j], staffShift_));
+                    const double x = xOf(b.tune[j]) + (up ? kHeadRx - 0.7 : -kHeadRx + 0.7);
+                    p.drawLine(QPointF(x, y), QPointF(x, beamY));
+                    ends[j] = QPointF(x, beamY);
+                }
+                p.setPen(Qt::NoPen);
+                const double t = (up ? 1 : -1) * 0.48 * kSp;
+                auto beam = [&](int a, int c, double off) {
+                    const QPointF pa = ends[a] + QPointF(0, off), pc = ends[c] + QPointF(0, off);
+                    p.drawPolygon(QPolygonF{pa, pc, pc + QPointF(0, t), pa + QPointF(0, t)});
+                };
+                beam(k, end - 1, 0);
+                for (int j = k; j + 1 < end; ++j) // second beam between neighbouring sixteenths
+                    if (b.tune[j].value >= 16 && b.tune[j + 1].value >= 16)
+                        beam(j, j + 1, (up ? 1 : -1) * 0.8 * kSp);
+                if (b.tune[k].triplet) {
+                    p.setPen(kInk);
+                    p.setFont(serif(11, false, true));
+                    const QPointF mid = (ends[k] + ends[end - 1]) / 2;
+                    p.drawText(QRectF(mid.x() - 10, up ? mid.y() - 17 : mid.y() + 3, 20, 14), Qt::AlignCenter, QString::number(b.tune[k].tuplet));
+                }
+            }
+            k = end;
+        }
+        // Quarter-note triplets: a bracketed 3 over each group of three.
+        for (int j = 0; j + 2 < b.tune.size(); ++j)
+            if (b.tune[j].tuplet == 3 && b.tune[j].value <= 4 && std::fmod(b.tune[j].start + 1e-6, 2.0) < 1e-3) {
+                p.setPen(kInk);
+                p.setFont(serif(11, false, true));
+                const double xa = xOf(b.tune[j]), xb = xOf(b.tune[j + 2]);
+                p.drawText(QRectF((xa + xb) / 2 - 10, top - 2.4 * kSp, 20, 14), Qt::AlignCenter, "3");
+            }
     }
 
     void journalChord(const ChordEvent& e)
@@ -2365,6 +2602,7 @@ public:
             }
             showGuides_ =st.value("showGuides", true).toBool();
             showNumerals_ = st.value("showNumerals", false).toBool();
+            showMelody_ = st.value("showMelody", true).toBool();
         }
 
         sheet_ = new Sheet(s_);
@@ -2447,6 +2685,7 @@ protected:
         s_->save(st);
         st.setValue("showGuides", showGuides_);
         st.setValue("showNumerals", showNumerals_);
+        st.setValue("showMelody", showMelody_);
         QMainWindow::closeEvent(e);
     }
 
@@ -2649,6 +2888,17 @@ private:
         });
         tb->addWidget(guides_);
 
+        melody_ = new QCheckBox("melody");
+        melody_->setObjectName("melody");
+        melody_->setFocusPolicy(Qt::NoFocus);
+        melody_->setToolTip("Write the song's melody on a staff under the chords and play it (songs marked ♪ in the tune\n"
+                            "picker). The Melody volume in Settings → Band sets how loud it is.");
+        connect(melody_, &QCheckBox::toggled, this, [this](bool on) {
+            showMelody_ = on;
+            changed();
+        });
+        melodyAction_ = tb->addWidget(melody_);
+
         numerals_ = new QCheckBox("numerals");
         numerals_->setObjectName("numerals");
         numerals_->setFocusPolicy(Qt::NoFocus);
@@ -2740,6 +2990,8 @@ private:
         s_->apply();
         sheet_->showGuides = showGuides_;
         sheet_->showNumerals = showNumerals_;
+        sheet_->showMelody = showMelody_;
+        s_->mix.playMelody = showMelody_;
         {
             const QSignalBlocker b(key_);
             key_->clear();
@@ -2758,8 +3010,12 @@ private:
         keyAction_->setVisible(m != Mode::RandomChord && m != Mode::DealersChoice);
         cycleAction_->setVisible(prog || scale);
         {
+            const Song* song = prog && s_->practice.progression == kSongProgression ? findSong(s_->practice.song) : nullptr;
+            melodyAction_->setVisible(song && !song->melody.isEmpty());
+        }
+        {
             const QSignalBlocker b1(quality_), b2(cycle_), b3(tempo_), b4(feel_), b6(guides_), b7(call_),
-                b8(instrument_), b9(numerals_), b10(pattern_), b11(rhythm_), b12(apply_), b13(ramp_);
+                b8(instrument_), b9(numerals_), b10(pattern_), b11(rhythm_), b12(apply_), b13(ramp_), b14(melody_);
             quality_->setCurrentIndex(s_->practice.quality);
             cycle_->setChecked(m == Mode::CycledProgression || (scale && m == Mode::CycledChord));
             pattern_->setCurrentIndex(s_->practice.scalePattern);
@@ -2792,6 +3048,7 @@ private:
             tune_->setText(name);
             guides_->setChecked(showGuides_);
             numerals_->setChecked(showNumerals_);
+            melody_->setChecked(showMelody_);
             call_->setChecked(s_->trainer.callResponse);
             ramp_->setChecked(s_->trainer.enabled);
             ramp_->setToolTip(QString("Speeds up by %1 BPM every %2 bars, up to %3 BPM (Settings → Trainers to change)")
@@ -2818,6 +3075,8 @@ private:
             d << theory::noteName(s.key) + (s.minor ? " minor" : "");
             if (s.beatsPerBar != 4 || s.beatUnit != 4)
                 d << QString("%1/%2").arg(s.beatsPerBar).arg(s.beatUnit);
+            if (!s.melody.isEmpty())
+                d << "♪ melody";
             out.push_back({s.title, d.join(" · "), kCatSongs, QPoint(SongTune, i)});
         }
         const auto& t = progressionTemplates();
@@ -3238,6 +3497,7 @@ private:
     Sheet* sheet_;
     bool showGuides_ = true;
     bool showNumerals_ = false;
+    bool showMelody_ = true; // songs' melodies: shown on a staff and played (where a song has one)
     QPushButton* play_;
     QPushButton* tune_;
     QPushButton* themeButton_;
@@ -3245,8 +3505,9 @@ private:
     QPoint currentTune_;
     QComboBox *quality_, *key_, *feel_, *instrument_;
     QAction *qualityAction_, *keyLabel_, *keyAction_, *cycleAction_, *patternAction_, *rhythmAction_, *applyAction_;
+    QAction* melodyAction_ = nullptr;
     QComboBox *pattern_, *rhythm_, *apply_;
-    QCheckBox *cycle_, *guides_, *numerals_, *call_, *ramp_;
+    QCheckBox *cycle_, *guides_, *numerals_, *call_, *ramp_, *melody_;
     QSpinBox* tempo_;
     QLabel* statusLabel_;
     SettingsDialog* settings_ = nullptr;

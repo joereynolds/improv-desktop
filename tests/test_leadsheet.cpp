@@ -539,6 +539,68 @@ private slots:
     }
 
     // Songs from songs/ appear in the Tune menu and load with their own key, tempo, meter and feel.
+    // A song with a melody: the "melody" box shows it on a staff under the chords and plays it, in any key.
+    void melody()
+    {
+        QSettings().clear();
+        QScopedPointer<QMainWindow> w(designs::createLeadSheetWindow());
+        w->resize(1300, 900);
+        w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        auto* s = w->findChild<Session*>();
+        auto* tune = w->findChild<QPushButton*>("tune");
+        auto* box = w->findChild<QCheckBox*>("melody");
+        QVERIFY(box);
+        tune->click();
+        auto* picker = w->findChild<QFrame*>("tunePicker");
+        QTRY_VERIFY(picker->isVisible());
+        QTest::keyClicks(picker->findChild<QLineEdit*>("tuneSearch"), "birth of the");
+        QTest::keyClick(picker->findChild<QLineEdit*>("tuneSearch"), Qt::Key_Return);
+        QCOMPARE(s->practice.song, QString("birth-of-the-blues"));
+        QTRY_VERIFY(box->isVisible());
+        QVERIFY(box->isChecked()); // on by default
+        QVERIFY(s->mix.playMelody);
+        QTest::qWait(100);
+        shot(w.get(), "melody-birth-of-the-blues");
+
+        // It plays: the first chord carries the first bar's notes, at concert pitch (E4 F4 G4 G4 in C).
+        s->timing.countInBars = 0;
+        s->timing.bpm = 200;
+        s->start();
+        QTRY_VERIFY_WITH_TIMEOUT(s->hasChord(), 6000);
+        QVERIFY(!s->current().melody.isEmpty());
+        QCOMPARE(s->current().melody.first().midi, 64);
+        QTest::qWait(400);
+        shot(w.get(), "melody-playing");
+        s->stop();
+
+        // In another key (E♭ for a B♭ player reads F), the melody moves with the chords.
+        s->practice.key = 3;
+        s->transpose = 2;
+        emit s->chordChanged();
+        QTest::qWait(100);
+        shot(w.get(), "melody-bb-instrument");
+        s->transpose = 0;
+
+        // Off: no staff, and nothing played.
+        box->click();
+        QVERIFY(!s->mix.playMelody);
+        QTest::qWait(100);
+        shot(w.get(), "melody-off");
+
+        // A song without a melody hides the box.
+        tune->click();
+        QTRY_VERIFY(picker->isVisible());
+        QTest::keyClicks(picker->findChild<QLineEdit*>("tuneSearch"), "autumn le");
+        QTest::keyClick(picker->findChild<QLineEdit*>("tuneSearch"), Qt::Key_Return);
+        QTRY_VERIFY(!box->isVisible());
+
+        // The choice is remembered.
+        w->close();
+        QSettings st;
+        QCOMPARE(st.value("leadsheet/showMelody", true).toBool(), false);
+    }
+
     void songs()
     {
         QSettings().clear();

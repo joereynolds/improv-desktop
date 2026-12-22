@@ -26,6 +26,7 @@ add_library(improvcore STATIC
   src/rhythm.cpp
   src/practicelog.cpp
   src/songs.cpp
+  src/melody.cpp
   src/setlist.cpp
   src/scales.cpp
 )

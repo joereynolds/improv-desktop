@@ -4,7 +4,12 @@ key: C
 tempo: 110
 feel: Swing
 
+# Melody: public domain (published 1926). The pickup is at the end of the last bar, so it leads into each chorus.
 A: C C#dim7 | Dm7 Ebdim7 | Em7 E7 | F6 F#dim7 | G7 F6 Em7 Ebm7 | Dm7 G7 | C6 Am7 | Dm7 Db7 |
+melody: E4h F4e G4q G4e | F4h A4e A4q G4e~ | G4h C5e B4q A4e~ | A4h D5e C5q B4e~ | B4h B4h | rq B4e B4e~ B4e C5e D5q | C5w~ | C5q G4q Gb4q F4q |
 A: C C#dim7 | Dm7 Ebdim7 | Em7 E7 | F6 F#dim7 | G7 F6 Em7 Ebm7 | Dm7 G7 | C6 Dbmaj7 | C6 F7 |
+melody: E4h F4e G4q G4e | F4h A4e A4q G4e~ | G4h C5e B4q A4e~ | A4h D5e C5q B4e~ | B4h B4h | rq B4e B4e~ B4e C5e D5q | C5w~ | C5h B4e C5e D5e D#5e |
 B: E7 Bm7b5 | E7 Bm7b5 | E7 F7 | E7 | Em7 A7 | Em7 A7 | Am7/D D7 | G7 |
+melody: E5h D5e B4e D5e B4e~ | B4h D5e B4e D5e B4e~ | B4h B4h~ | B4h B4e C5e D5e D#5e | E5h C#5e A4e C#5e A4e~ | A4h C#5e A4e C#5e A4e~ | A4h A4h~ | A4q G4q Gb4q F4q |
 A: C C#dim7 | Dm7 Ebdim7 | Em7 E7 | F6 F#dim7 | G7 F6 Em7 Ebm7 | Dm7 G7 | C | Dm7 G7 |
+melody: E4h F4e G4q G4e | F4h A4e A4q G4e~ | G4h C5e B4q A4e~ | A4h D5e C5q B4e~ | B4h B4h | rq B4e B4e~ B4e C5e D5q | C5w~ | C5q G4q Gb4q F4q |

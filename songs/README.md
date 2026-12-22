@@ -4,7 +4,9 @@ Each file here is one tune: its chord changes and a few details. They're built i
 under **Songs** in the lead sheet's tune picker. You can play any song in any key.
 
 Corrections and new songs are welcome. Fix a chord, add a file, open a pull request. These are
-chord changes only: no melodies or lyrics.
+chord changes, plus the melody for a few public-domain tunes (published in 1930 or earlier). Don't
+add the melody or lyrics of a song that's still in copyright here; put it in your own songs folder
+(below), which isn't shipped.
 
 ## Format
 
@@ -43,6 +45,24 @@ C: F#m7b5 | B7b9 | Em7 Eb7 | Dm7 Db7 | Cmaj7 | F#m7b5 B7b9 | Em6 | % |
 - Spellings: `Cmaj7`, `CΔ`, `Cm7`, `C-7`, `C7`, `Cm7b5`, `Cø`, `Cdim7`, `C°7`, `C6`, `Cm6`,
   `CmMaj7`, `C7alt`, `C7b9`, `C7#11`, `C7sus4`, `Cmaj7#11`, `C9`, `Cm9`, `Cmaj9`, `C`, `Cm`, `C+`.
   Flats and sharps can be `b`/`#` or `♭`/`♯`. Slash bass notes (`Ebmaj7/G`) are accepted but not played.
+
+**Melody** (optional): a `melody:` line after a chord line gives the tune for those bars, one bar
+between each `|`, written in the song's key. The lead sheet shows it on a staff under the chords and
+plays it when the **melody** box is ticked, in whatever key you choose.
+
+```
+A: Dm7 | G7 | Cmaj7 | % |
+melody: F4q E4q D4q C4q | B3h. G3q | E4w~ | E4h rh |
+```
+
+- A note is a letter, an optional `#`/`b` (or `##`/`bb`), an octave (`C4` is middle C) and a length:
+  `w` whole, `h` half, `q` quarter, `e` eighth, `s` sixteenth. `r` and a length is a rest (`rq`).
+- After the length: `.` or `..` to dot it, `3` for a triplet (`C5e3 D5e3 E5e3` fills one beat), `5`,
+  `6` or `7` for those tuplets in the time of four (five `s5` sixteenths fill one beat), and `~` to
+  tie it into the next note.
+- Each bar must add up to the bar's length, and the melody must have as many bars as the chords.
+  Lines can cover any number of bars, and the bars of all `melody:` lines are read in order.
+- Write a pickup at the end of the last bar, so it leads into the next chorus.
 
 ## Your own songs
 

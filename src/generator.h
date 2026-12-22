@@ -39,6 +39,13 @@ struct PracticeSettings {
     bool drone = false;        // backing is a drone on the chord root instead of piano, bass and drums
 };
 
+// A melody note under a chord: beats from the chord's start, as it sounds (MIDI, concert pitch).
+struct LeadNote {
+    double start = 0;
+    double length = 1;
+    int midi = 60;
+};
+
 struct ChordEvent {
     theory::Chord chord;
     int beats = 4;
@@ -49,6 +56,7 @@ struct ChordEvent {
     QString progressionName;
     QVector<ProgressionStep> progression;
     int step = -1;
+    QVector<LeadNote> melody; // songs with a melody: the notes that start under this chord
 };
 
 class Generator {
@@ -66,6 +74,11 @@ private:
     int beatsPerBar_;
     QRandomGenerator rng_;
     QVector<ProgressionStep> steps_;
+    QVector<LeadNote> melodyBetween(double fromBar, double bars, int key) const;
+    int songKey_ = 0;
+    double beatsPerQuarter_ = 1;
+    double barQuarters_ = 4;
+    QVector<QPair<double, QPair<double, int>>> melody_; // (start, (length, semis)) in quarters, from the song
     QString progressionName_;
     int baseKey_ = 0;
     int transpose_ = 0;

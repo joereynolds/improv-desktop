@@ -34,7 +34,8 @@ struct MixSettings {
     float bass = 0.7f;
     float click = 0.6f;
     float drums = 0.6f;
-    float melody = 0.6f;   // call-and-response phrases and guide tones
+    float melody = 0.6f;   // call-and-response phrases, guide tones and songs' melodies
+    bool playMelody = false; // play songs' melodies (lead lines), where a song has one
     DrumStyle drumStyle = DrumStyle::Off;
     CompStyle comp = CompStyle::Sustain;
     BassStyle bassStyle = BassStyle::RootFifth;
@@ -109,7 +110,7 @@ protected:
     qint64 writeData(const char*, qint64) override { return -1; }
 
 private:
-    enum class VoiceKind { Piano, Bass, Click, Lead, Guide, Kick, Snare, Hat, Ride, Rim, Drone };
+    enum class VoiceKind { Piano, Bass, Click, Lead, Guide, Kick, Snare, Hat, Ride, Rim, Drone, Tune };
     struct Voice {
         bool active = false;
         VoiceKind kind = VoiceKind::Piano;
@@ -135,6 +136,7 @@ private:
     void playDrums(bool onBeatTick);
     void playLead(bool onBeatTick);
     void playGuideTone();
+    void scheduleMelody(int frameOffset);
     void noteOn(VoiceKind kind, int midi, float velocity, double holdSeconds);
     void releaseKind(VoiceKind kind);
     float renderSample();
@@ -191,6 +193,14 @@ private:
     double random01() { return (nextRandom() >> 8) * (1.0 / 16777216.0); }
 
     std::array<Voice, 64> voices_;
+
+    // Melody notes waiting to sound later in the current beat.
+    struct PendingNote {
+        double samplesLeft = 0;
+        int midi = 60;
+        double holdSeconds = 0.5;
+    };
+    std::vector<PendingNote> pendingMelody_;
 
     QMutex eventMutex_;
     std::vector<EngineEvent> events_;

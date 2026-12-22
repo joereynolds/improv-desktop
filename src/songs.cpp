@@ -6,6 +6,7 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 
 namespace {
@@ -72,6 +73,7 @@ Song parseSong(const QString& text, const QString& id)
     song.title = id;
     bool haveKey = false;
     QStringList chordLines;
+    QVector<QPair<int, QString>> melodyLines; // (line number, text), parsed once the key and meter are known
 
     // Header lines are "name: value" with a known lowercase name; everything else that isn't blank or a
     // "#" comment line is chords. Section markers like "A:" or "Bridge:" are left for the progression parser.
@@ -84,6 +86,10 @@ Song parseSong(const QString& text, const QString& id)
         if (line.isEmpty() || line.startsWith('#'))
             continue;
         const auto m = header.match(line);
+        if (m.hasMatch() && m.captured(1) == "melody") {
+            melodyLines.push_back({n + 1, m.captured(2)});
+            continue;
+        }
         if (m.hasMatch() && kHeaders.contains(m.captured(1))) {
             const QString name = m.captured(1), value = m.captured(2).trimmed();
             if (name == "title") {
@@ -101,6 +107,7 @@ Song parseSong(const QString& text, const QString& id)
                     return song;
                 }
                 song.key = chord->root;
+                song.keyLetter = std::max(0, int(QString("CDEFGAB").indexOf(k.trimmed().left(1).toUpper())));
                 const QString q = theory::qualities()[chord->quality].id;
                 song.minor = minorWord || (q.startsWith('m') && !q.startsWith("maj"));
                 haveKey = true;
@@ -145,8 +152,10 @@ Song parseSong(const QString& text, const QString& id)
         song.error = parsed.error;
         return song;
     }
-    if (!haveKey)
+    if (!haveKey) {
         song.key = parsed.steps.first().offset;
+        song.keyLetter = std::max(0, int(QString("CDEFGAB").indexOf(chordLines.first().trimmed().left(1))));
+    }
     if (!song.grouping.isEmpty()) {
         int sum = 0;
         for (int g : song.grouping)
@@ -159,6 +168,20 @@ Song parseSong(const QString& text, const QString& id)
     song.steps = parsed.steps;
     for (auto& s : song.steps)
         s.offset = theory::mod12(s.offset - song.key);
+
+    // The melody: every bar of the tune, in order.
+    for (const auto& [line, text] : melodyLines) {
+        const QString err = melody::parse(text, song.key, song.keyLetter, song.barQuarters(), song.melody);
+        if (!err.isEmpty()) {
+            song.error = QString("line %1: %2").arg(line).arg(err);
+            return song;
+        }
+    }
+    const int bars = int(std::lround(songBars(song)));
+    if (!song.melody.isEmpty() && song.melody.size() != bars) {
+        song.error = QString("the melody has %1 bars but the chords have %2").arg(song.melody.size()).arg(bars);
+        return song;
+    }
     return song;
 }
 

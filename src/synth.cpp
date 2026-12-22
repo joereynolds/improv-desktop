@@ -97,6 +97,8 @@ void SynthDevice::stopPlayback()
         releaseKind(VoiceKind::Lead);
         releaseKind(VoiceKind::Guide);
         releaseKind(VoiceKind::Drone);
+        releaseKind(VoiceKind::Tune);
+        pendingMelody_.clear();
         droneRoot_ = -1;
     }
     QMutexLocker elock(&eventMutex_);
@@ -343,6 +345,8 @@ void SynthDevice::onBeat(int frameOffset)
             releaseKind(VoiceKind::Lead);
             releaseKind(VoiceKind::Guide);
             releaseKind(VoiceKind::Drone);
+            releaseKind(VoiceKind::Tune);
+            pendingMelody_.clear();
             droneRoot_ = -1;
             EngineEvent ev;
             ev.type = EngineEventType::Stopped;
@@ -376,6 +380,7 @@ void SynthDevice::onBeat(int frameOffset)
     playComp(true);
     playDrums(true);
     playLead(true);
+    scheduleMelody(frameOffset);
 
     EngineEvent ev;
     ev.type = EngineEventType::Beat;
@@ -392,6 +397,25 @@ void SynthDevice::onBeat(int frameOffset)
     if (++beatInBar_ >= timing_.beatsPerBar) {
         beatInBar_ = 0;
         ++barIndex_;
+    }
+}
+
+// Songs' melodies: the notes starting in this beat, each at its place within it. An off-beat eighth is
+// swung like the rest of the band.
+void SynthDevice::scheduleMelody(int)
+{
+    if (!mix_.playMelody || current_.melody.isEmpty())
+        return;
+    const double spb = secondsPerBeat() * sampleRate_;
+    for (const LeadNote& n : current_.melody) {
+        if (n.start < beatInChord_ - 1e-6 || n.start >= beatInChord_ + 1 - 1e-6)
+            continue;
+        double frac = n.start - beatInChord_;
+        if (std::abs(frac - 0.5) < 1e-6)
+            frac = timing_.swing;
+        // Hold for most of the written length, so repeated notes are heard as separate notes.
+        const double hold = std::max(0.06, n.length * secondsPerBeat() * 0.92 - 0.02);
+        pendingMelody_.push_back({frac * spb, n.midi, hold}); // counted from this frame
     }
 }
 
@@ -725,7 +749,7 @@ float SynthDevice::noise()
 
 void SynthDevice::noteOn(VoiceKind kind, int midi, float velocity, double holdSeconds)
 {
-    if (kind == VoiceKind::Bass || kind == VoiceKind::Lead || kind == VoiceKind::Guide)
+    if (kind == VoiceKind::Bass || kind == VoiceKind::Lead || kind == VoiceKind::Guide || kind == VoiceKind::Tune)
         releaseKind(kind); // monophonic
     Voice* slot = nullptr;
     for (auto& v : voices_) {
@@ -817,9 +841,10 @@ float SynthDevice::renderSample()
                 v.active = false;
             break;
         case VoiceKind::Lead:
+        case VoiceKind::Tune:
         case VoiceKind::Guide: {
             // A soft, flute-like voice with delayed vibrato. Guide tones are mellower and quieter.
-            const bool lead = v.kind == VoiceKind::Lead;
+            const bool lead = v.kind != VoiceKind::Guide;
             const double attackTime = lead ? 0.015 : 0.06;
             const double attack = v.t < attackTime ? v.t / attackTime : 1.0;
             env = attack * (0.75 + 0.25 * std::exp(-v.t * 3.0));
@@ -917,6 +942,16 @@ qint64 SynthDevice::readData(char* data, qint64 maxlen)
             while (samplesToTick_ <= 0.0)
                 tick(int(f));
             samplesToTick_ -= 1.0;
+            for (auto it = pendingMelody_.begin(); it != pendingMelody_.end();) {
+                if (it->samplesLeft <= 0.0) {
+                    if (!muted_)
+                        noteOn(VoiceKind::Tune, it->midi, 0.9f, it->holdSeconds);
+                    it = pendingMelody_.erase(it);
+                } else {
+                    it->samplesLeft -= 1.0;
+                    ++it;
+                }
+            }
         }
         const float s = renderSample();
         for (int c = 0; c < channels_; ++c) {

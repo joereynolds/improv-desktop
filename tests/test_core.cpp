@@ -564,6 +564,88 @@ private slots:
         QVERIFY(missing.next().beats > 0); // still plays something
     }
 
+    // Melody lines: parsed per bar, checked against the meter and the chords, spelled in any key.
+    void songMelody()
+    {
+        const Song s = parseSong("key: C\n"
+                                 "A: C | Dm7 G7 | C |\n"
+                                 "melody: E4q. F#4e G4h~ | G4e3 A4e3 Bb4e3 rq C5h | rw\n",
+                                 "x");
+        QVERIFY2(s.error.isEmpty(), qPrintable(s.error));
+        QCOMPARE(s.melody.size(), 3);
+        const melody::Bar& b = s.melody[0];
+        QCOMPARE(b.size(), 3);
+        QCOMPARE(b[0].semis, 4);    // E above C
+        QCOMPARE(b[0].length, 1.5); // dotted quarter
+        QCOMPARE(b[1].start, 1.5);
+        QCOMPARE(b[1].semis, 6);    // F♯
+        QVERIFY(b[2].tie);
+        QVERIFY(s.melody[1][0].triplet);
+        QCOMPARE(s.melody[1][0].tuplet, 3);
+        {
+            // Quintuplets: five sixteenths in one beat.
+            const Song q = parseSong("A: C |\nmelody: C5s5 D5s5 E5s5 F5s5 G5s5 C5q C5h |", "x");
+            QVERIFY2(q.error.isEmpty(), qPrintable(q.error));
+            QCOMPARE(q.melody[0][4].tuplet, 5);
+            QVERIFY(qAbs(q.melody[0][5].start - 1.0) < 1e-9);
+        }
+        QCOMPARE(s.melody[1][0].length, 1.0 / 3);
+        QCOMPARE(s.melody[1][2].semis, 10); // B♭
+        QVERIFY(s.melody[1][3].rest);
+        QVERIFY(s.melody[2][0].rest);
+
+        // The tie joins G4h into the next bar's first G (a triplet eighth).
+        const auto sounding = melody::sounding(s.melody, 4);
+        QCOMPARE(sounding[2].start, 2.0);
+        QCOMPARE(sounding[2].length, 2.0 + 1.0 / 3);
+        QCOMPARE(sounding.size(), 6); // E F♯ G~G A B♭ C, less the tied G
+
+        // Spelling: the melody moves the shortest way and keeps its letters.
+        QCOMPARE(melody::shiftTo(0, 3), 3);   // C → E♭: up a minor 3rd
+        QCOMPARE(melody::shiftTo(0, 7), -5);  // C → G: down a 4th
+        QCOMPARE(melody::shiftTo(0, 6), 6);   // a tritone goes up
+        QCOMPARE(melody::spell(b[0], 0, 0, "E♭", 3).name, QString("G"));
+        QCOMPARE(melody::spell(b[0], 0, 0, "E♭", 3).midi, 67);
+        QCOMPARE(melody::spell(b[1], 0, 0, "E♭", 3).name, QString("A"));
+        QCOMPARE(melody::spell(s.melody[1][2], 0, 0, "E♭", 3).name, QString("D♭"));
+        QCOMPARE(melody::spell(b[0], 0, 0, "F♯", 6).name, QString("A♯"));
+        QCOMPARE(melody::spell(b[1], 0, 0, "G♭", 6).name, QString("C"));
+        QCOMPARE(melody::spell(b[0], 0, 0, "G", -5).midi, 59); // B3
+
+        // Mistakes are reported.
+        QVERIFY(parseSong("A: C | C |\nmelody: C4w | C4h |", "x").error.contains("bar 2"));
+        QVERIFY(!parseSong("A: C | C |\nmelody: C4w |", "x").error.isEmpty()); // too few bars
+        QVERIFY(!parseSong("A: C |\nmelody: H4w |", "x").error.isEmpty());
+        QVERIFY(!parseSong("A: C |\nmelody: C4x |", "x").error.isEmpty());
+        QVERIFY(!parseSong("time: 3/4\nA: C |\nmelody: C4w |", "x").error.isEmpty());
+        QVERIFY(parseSong("time: 3/4\nA: C |\nmelody: C4h. |", "x").error.isEmpty());
+
+        // A song's chords carry their notes, in beats from the chord, at sounding pitch in the chosen key.
+        const Song* blues = findSong("birth-of-the-blues");
+        QVERIFY(blues && !blues->melody.isEmpty());
+        PracticeSettings p;
+        p.mode = Mode::FixedProgression;
+        p.progression = kSongProgression;
+        p.song = "birth-of-the-blues";
+        p.key = 0;
+        Generator g(p, 4, 1);
+        ChordEvent c = g.next(); // C: E4h
+        QCOMPARE(c.melody.size(), 1);
+        QCOMPARE(c.melody[0].midi, 64);
+        QCOMPARE(c.melody[0].length, 2.0);
+        ChordEvent dim = g.next(); // C♯°7: F4e G4q G4e
+        QCOMPARE(dim.melody.size(), 3);
+        QCOMPARE(dim.melody[1].start, 0.5);
+        QCOMPARE(dim.melody[1].midi, 67);
+        p.key = 3; // E♭: everything up a minor 3rd
+        Generator up(p, 4, 1);
+        QCOMPARE(up.next().melody[0].midi, 67);
+        // Songs without a melody have none.
+        p.song = "autumn-leaves";
+        Generator none(p, 4, 1);
+        QVERIFY(none.next().melody.isEmpty());
+    }
+
     void dealerProducesValidSessions()
     {
         QRandomGenerator rng(7);
